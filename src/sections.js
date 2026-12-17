@@ -69,6 +69,11 @@ function initActiveNavHighlighting() {
     });
   };
 
+  setActive('home');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight * 0.45) setActive('home');
+  }, { passive: true });
+
   new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
