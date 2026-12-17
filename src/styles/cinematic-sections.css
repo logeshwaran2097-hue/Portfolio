@@ -1,0 +1,1135 @@
+/* ==========================================================================
+   UNIFIED CINEMATIC DESIGN SYSTEM — LOGESHWARAN G PORTFOLIO
+   Continuous dark-crimson movie language across every HTML & WebGL scene:
+   Primary #050505 | Secondary #0A0505 | Red #FF2020 | Crimson #450808 | Gold #D4AF37
+   ========================================================================== */
+
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0A0505;
+  --accent-red: #FF2020;
+  --accent-crimson: #450808;
+  --accent-gold: #D4AF37;
+  --text-primary: #FFFFFF;
+  --text-secondary: #BFC3C9;
+}
+
+/* Global scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+.scroll-progress__bar {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #FF2020 0%, #FF5555 65%, #D4AF37 100%);
+  box-shadow: 0 0 12px rgba(255, 32, 32, 0.85);
+  transition: width 0.08s linear;
+}
+
+/* Compact 9-item nav */
+.hdr__nav ul {
+  gap: clamp(0.65rem, 1.35vw, 1.35rem);
+}
+.hdr__nav a {
+  font-size: clamp(0.66rem, 0.78vw, 0.78rem);
+  white-space: nowrap;
+}
+
+/* Continuous dark-crimson stage base (100% opaque so fixed homepage never bleeds through) */
+.flow {
+  position: relative;
+  z-index: 10;
+}
+.c-sec {
+  position: relative;
+  z-index: 12;
+  overflow: hidden;
+  padding: clamp(4.5rem, 8.5vw, 7.5rem) clamp(1.25rem, 5vw, 4rem);
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 18%, rgba(69, 8, 8, 0.45) 0%, rgba(10, 5, 5, 0.96) 55%, #050505 100%);
+  border-top: 1px solid rgba(255, 32, 32, 0.16);
+}
+.c-sec--alt {
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 50%, rgba(69, 8, 8, 0.36) 0%, #0A0505 60%, #050505 100%);
+}
+.c-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #050505 0%, transparent 14%, transparent 86%, #050505 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.c-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Giant watermarked background typography */
+.c-bgword {
+  position: absolute;
+  top: clamp(1rem, 4vw, 3rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: Anton, sans-serif;
+  font-size: clamp(4.5rem, 16vw, 15rem);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 32, 32, 0.065);
+  -webkit-text-stroke: 1px rgba(255, 32, 32, 0.14);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Scroll-triggered cinematic reveal */
+.c-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.c-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.c-eyebrow {
+  font-family: Oswald, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #FF2020;
+  margin-bottom: 0.65rem;
+}
+.c-heading {
+  font-family: Anton, sans-serif;
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.c-lead {
+  color: #BFC3C9;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.72;
+}
+
+/* ==========================================================================
+   SCENE 02 — ABOUT ME ("BEYOND THE CODE") — DEDICATED CINEMATIC STAGE
+   ========================================================================== */
+#about {
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at 26% 48%, rgba(120, 14, 14, 0.34) 0%, rgba(30, 5, 5, 0.72) 42%, #050505 78%),
+    radial-gradient(ellipse 100% 90% at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.88) 100%);
+}
+.about-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(300px, 1.08fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.about-figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: clamp(410px, 60vh, 600px);
+}
+.about-figure::before {
+  content: '';
+  position: absolute;
+  width: 86%;
+  height: 82%;
+  bottom: 4%;
+  background: radial-gradient(circle, rgba(255, 32, 32, 0.38) 0%, rgba(69, 8, 8, 0.18) 46%, transparent 74%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+.about-figure::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  width: 72%;
+  height: 26px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(255, 32, 32, 0.12) 48%, transparent 74%);
+  pointer-events: none;
+}
+.about-figure img {
+  position: relative;
+  z-index: 2;
+  max-height: clamp(410px, 60vh, 600px);
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1.08) contrast(1.04) drop-shadow(0 0 28px rgba(255, 32, 32, 0.34));
+}
+.about-holo {
+  position: relative;
+  padding: 1.5rem 1.75rem 1.5rem clamp(1.25rem, 2.5vw, 2.25rem);
+  background: linear-gradient(135deg, rgba(10, 5, 6, 0.86) 0%, rgba(5, 5, 5, 0.72) 100%);
+  border-left: 2px solid rgba(255, 32, 32, 0.55);
+}
+.about-holo p {
+  color: #BFC3C9;
+  line-height: 1.75;
+  margin-top: 0.9rem;
+}
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 32, 32, 0.22);
+}
+.about-pillar {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(255, 32, 32, 0.65);
+}
+.about-pillar__val {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  color: #FFFFFF;
+  text-shadow: 0 0 22px rgba(255, 32, 32, 0.35);
+}
+.about-pillar__lbl {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #BFC3C9;
+}
+
+/* ==========================================================================
+   SCENE 04 — CINEMATIC EDUCATION ("THE FOUNDATION OF MY FUTURE")
+   ========================================================================== */
+.edu-stage {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(320px, 1.28fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+  margin-top: 2.2rem;
+}
+.edu-hero-card {
+  position: relative;
+  padding: 1.5rem 0 1.75rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+  margin-bottom: 2rem;
+}
+.edu-hero-card__deg {
+  font-family: Anton, sans-serif;
+  font-size: clamp(1.45rem, 2.8vw, 2.25rem);
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+}
+.edu-hero-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  margin-top: 0.65rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.edu-pathway {
+  position: relative;
+  padding-left: 2rem;
+  display: grid;
+  gap: 1.65rem;
+}
+.edu-pathway::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, #FF2020 0%, rgba(255, 32, 32, 0.5) 65%, #D4AF37 100%);
+  box-shadow: 0 0 14px rgba(255, 32, 32, 0.75);
+}
+.edu-node {
+  position: relative;
+  padding: 0.25rem 0 0.25rem 0.5rem;
+}
+.edu-node::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #050505;
+  border: 2px solid #FF2020;
+  box-shadow: 0 0 14px rgba(255, 32, 32, 0.9);
+}
+.edu-node--future::before {
+  border-color: #D4AF37;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.85);
+}
+.edu-node small {
+  font-family: Oswald, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FF2020;
+}
+.edu-node--future small {
+  color: #D4AF37;
+}
+.edu-node h4 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0.2rem 0 0.3rem;
+}
+.edu-node p {
+  color: #BFC3C9;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SCENE 06 — PROJECT EXHIBITION ("IDEAS INTO REALITY")
+   ========================================================================== */
+.proj-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  perspective: 1200px;
+}
+.proj-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 0;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 25%), rgba(255, 36, 36, 0.14) 0%, transparent 58%),
+    linear-gradient(155deg, rgba(25, 6, 6, 0.92) 0%, rgba(5, 5, 7, 0.98) 100%);
+  border: 1px solid rgba(255, 36, 36, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 36px rgba(69, 8, 8, 0.22);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s,
+              box-shadow 0.45s;
+}
+.proj-card:hover {
+  transform: translateY(-6px) translateZ(14px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  border-color: rgba(255, 36, 36, 0.78);
+  box-shadow: 0 32px 75px rgba(255, 36, 36, 0.18), inset 0 0 42px rgba(255, 36, 36, 0.14);
+}
+.proj-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 36, 36, 0.28);
+  background: #050507;
+}
+.proj-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.proj-card:hover .proj-card__img {
+  transform: scale(1.06);
+}
+.proj-card__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.proj-card:hover .proj-card__sheen {
+  transform: translateX(120%);
+}
+.proj-card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 5, 7, 0.84);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-family: Oswald, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F5F0E8;
+}
+.proj-card__body {
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+/* ==========================================================================
+   SCENE 07 — EXPERIENCE EXHIBITION ("BEYOND THE CLASSROOM")
+   ========================================================================== */
+.exp-rails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 2.5rem;
+}
+.exp-rail {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  background: linear-gradient(135deg, rgba(69, 8, 8, 0.22) 0%, rgba(5, 5, 5, 0.92) 70%);
+  border-left: 2px solid #FF2020;
+  border-top: 1px solid rgba(255, 32, 32, 0.18);
+  transition: border-color 0.3s, transform 0.35s;
+}
+.exp-rail:hover {
+  transform: translateY(-4px);
+  border-top-color: rgba(255, 32, 32, 0.55);
+}
+.exp-rail small {
+  font-family: Oswald, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.exp-rail h3 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0.35rem 0 0.75rem;
+}
+.exp-rail ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+.exp-rail li {
+  color: #BFC3C9;
+  font-size: 0.92rem;
+  padding-left: 1rem;
+  position: relative;
+}
+.exp-rail li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  background: #FF2020;
+}
+
+/* ==========================================================================
+   SCENE 08 — ENTREPRENEURSHIP ("LB DIGITAL CREATIONS")
+   ========================================================================== */
+.lbdc-stage {
+  position: relative;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid rgba(212, 175, 55, 0.4);
+  border-bottom: 1px solid rgba(255, 32, 32, 0.35);
+  background:
+    radial-gradient(ellipse 65% 60% at 85% 25%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 65% at 15% 75%, rgba(255, 32, 32, 0.18) 0%, transparent 65%),
+    rgba(10, 5, 5, 0.85);
+}
+.lbdc-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+.lbdc-crest__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  font-family: Anton, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
+}
+.lbdc-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0;
+}
+.lbdc-preview {
+  padding: 1rem 1.1rem;
+  background: rgba(5, 5, 5, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+.lbdc-preview small {
+  display: block;
+  font-family: Oswald, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.lbdc-preview strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: Anton, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SCENE 09 — PROBLEM SOLVING ("ENGINEERING THE WAY I THINK")
+   ========================================================================== */
+.ps-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(240px, 0.85fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem) 0;
+  border: 0;
+  background: transparent;
+}
+.algo-holo-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem 0.75rem 1rem;
+}
+.algo-holo-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 175, 55, 0.65);
+  box-shadow: 0 0 22px rgba(255, 41, 41, 0.25);
+  animation: algoSpin 14s linear infinite;
+}
+@keyframes algoSpin {
+  to { transform: rotate(360deg); }
+}
+.algo-holo-label {
+  font-family: Oswald, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B5B5B5;
+}
+.algo-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+.algo-ctrl-btn {
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(18, 8, 10, 0.85);
+  color: #F5F1EA;
+  font-family: Oswald, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.algo-ctrl-btn:hover {
+  background: #FF2929;
+  border-color: #FF2929;
+}
+.id-node__badge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 0.35rem;
+  border-radius: 50%;
+  background: rgba(255, 41, 41, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  font-family: Anton, sans-serif;
+  font-size: 0.72rem;
+  color: #D4AF37;
+}
+.id-node__cta {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FF2929;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.id-node:hover .id-node__cta { opacity: 1; }
+.ps-terminal {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(5, 5, 5, 0.9);
+  border-left: 2px solid #FF2020;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #BFC3C9;
+  line-height: 1.65;
+}
+.ps-terminal span {
+  color: #FF2020;
+}
+.ps-algos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.ps-algos span {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 32, 32, 0.3);
+  font-family: Oswald, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SCENE 10 — MOVIE CREDITS IN FINALE
+   ========================================================================== */
+.fin__credits {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 32, 32, 0.25);
+  font-family: Oswald, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #BFC3C9;
+}
+.fin__credits strong {
+  display: block;
+  margin: 0.25rem 0;
+  font-family: Anton, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .about-stage,
+  .edu-stage,
+  .proj-grid,
+  .exp-rails,
+  .ps-stage,
+  .lbdc-studio {
+    grid-template-columns: 1fr;
+  }
+  .about-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lbdc-previews {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scene 07 Hackathon Counters */
+.hack-counters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.hack-counter {
+  padding: 1.35rem 1.5rem;
+  background: linear-gradient(145deg, rgba(53, 8, 8, 0.42) 0%, rgba(5, 5, 5, 0.94) 100%);
+  border: 1px solid rgba(255, 41, 41, 0.3);
+}
+.hack-counter--total {
+  border-color: rgba(212, 175, 55, 0.55);
+}
+.hack-counter__val {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  line-height: 1;
+  color: #F5F1EA;
+}
+.hack-counter--total .hack-counter__val { color: #D4AF37; }
+.hack-counter__lbl {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #B5B5B5;
+}
+
+/* Scene 08 LBDC Studio */
+.lbdc-studio {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.lbdc-device-stage {
+  position: relative;
+  perspective: 1100px;
+}
+.lbdc-ring {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 0 42px rgba(212, 175, 55, 0.14);
+  pointer-events: none;
+}
+.lbdc-mockup {
+  margin: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: #050505;
+  transform: rotateY(-6deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lbdc-mockup:hover { transform: rotateY(0deg) scale(1.02); }
+.lbdc-mockup img { width: 100%; display: block; }
+.lbdc-mockup figcaption {
+  padding: 0.65rem 0.9rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+
+/* Scene 09 Algorithm Lab & Identity Network */
+.algo-pill {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 41, 41, 0.32);
+  background: rgba(15, 6, 6, 0.8);
+  color: #F5F1EA;
+  font-family: Oswald, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.algo-pill.is-active, .algo-pill:hover {
+  background: #FF2929;
+  border-color: #FF2929;
+  color: #FFFFFF;
+}
+.algo-lab {
+  background: rgba(5, 5, 7, 0.94);
+  border: 1px solid rgba(255, 41, 41, 0.35);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.algo-lab__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(255, 41, 41, 0.22);
+  font-family: Oswald, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.algo-lab__head small { color: #B5B5B5; }
+#algoCanvas { width: 100%; height: auto; display: block; }
+
+/* ==========================================================================
+   SCENE 07 — THE INNOVATION ARENA (3D Spatial Layout + Central 16 Core)
+   ========================================================================== */
+.arena-stage {
+  display: grid;
+  grid-template-columns: minmax(270px, 1fr) minmax(230px, 0.72fr) minmax(270px, 1fr);
+  grid-template-areas:
+    "ul core ur"
+    "ll core lr";
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  align-items: center;
+  margin-top: 2.25rem;
+  perspective: 1200px;
+}
+.arena-screen--ul { grid-area: ul; transform: rotateY(7deg); }
+.arena-screen--ur { grid-area: ur; transform: rotateY(-7deg); }
+.arena-screen--ll { grid-area: ll; transform: rotateY(7deg); }
+.arena-screen--lr { grid-area: lr; transform: rotateY(-7deg); }
+.arena-core { grid-area: core; }
+
+.arena-screen {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(24, 7, 8, 0.9) 0%, rgba(5, 5, 7, 0.96) 100%);
+  border: 1px solid rgba(255, 41, 41, 0.28);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s,
+              opacity 0.3s,
+              box-shadow 0.4s;
+}
+.arena-stage.is-hovering .arena-screen:not(:hover) {
+  opacity: 0.58;
+}
+.arena-screen:hover {
+  transform: translateZ(24px) scale(1.025) rotateY(0deg);
+  border-color: rgba(212, 175, 55, 0.8);
+  box-shadow: 0 28px 66px rgba(255, 41, 41, 0.2), 0 0 26px rgba(212, 175, 55, 0.18);
+  z-index: 6;
+}
+.arena-screen__media {
+  position: relative;
+  background: #050507;
+  border-bottom: 1px solid rgba(255, 41, 41, 0.22);
+}
+.arena-screen__viz {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.arena-screen__tag {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: Oswald, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D4AF37;
+  background: rgba(5, 5, 7, 0.82);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+.arena-screen__body {
+  padding: 1rem 1.2rem 1.2rem;
+}
+.arena-screen__body small {
+  font-family: Oswald, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.arena-screen__body h3 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0.25rem 0 0.55rem;
+}
+.arena-screen__body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.arena-screen__body li {
+  color: #B5B5B5;
+  font-size: 0.86rem;
+  padding-left: 0.85rem;
+  position: relative;
+}
+.arena-screen__body li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 4px;
+  height: 4px;
+  background: #FF2929;
+}
+
+.arena-core {
+  position: relative;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.arena-core__ring {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 175, 55, 0.65);
+  box-shadow: 0 0 40px rgba(255, 41, 41, 0.24);
+  animation: algoSpin 18s linear infinite;
+  pointer-events: none;
+}
+.arena-core__num {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-size: clamp(3.6rem, 6vw, 5.2rem);
+  line-height: 1;
+  color: #D4AF37;
+  text-shadow: 0 0 32px rgba(212, 175, 55, 0.35);
+}
+.arena-core__lbl {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F5F1EA;
+}
+.arena-core__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 41, 41, 0.28);
+}
+.arena-core__split strong {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-size: 1.85rem;
+  color: #FFFFFF;
+}
+.arena-core__split span {
+  display: block;
+  font-family: Oswald, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B5B5B5;
+}
+
+@media (max-width: 1020px) {
+  .arena-stage {
+    grid-template-columns: 1fr;
+    grid-template-areas: "core" "ul" "ur" "ll" "lr";
+  }
+  .arena-screen--ul, .arena-screen--ur, .arena-screen--ll, .arena-screen--lr {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   SCENE 01 — HERO BOOKEND (55:45 Twin of Final Scene)
+   ========================================================================== */
+.hero-bookend-wrap {
+  background: radial-gradient(ellipse 75% 60% at 74% 48%, rgba(69, 8, 8, 0.36) 0%, #050505 72%);
+}
+.hero-bookend {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(5rem, 9vh, 6.5rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 4vh, 3rem);
+}
+.hero-bookend__grid {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(300px, 1.22fr) minmax(260px, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.hero-bookend__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.9rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.hero-bookend__right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: clamp(380px, 66vh, 620px);
+}
+.hero-bookend__char {
+  max-height: clamp(380px, 66vh, 620px);
+}
+.hero-anim {
+  opacity: 1;
+  visibility: visible;
+  animation: heroRiseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.1s) both;
+}
+@keyframes heroRiseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-bookend .fin-line > span {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  animation: heroMaskIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes heroMaskIn {
+  from { opacity: 0; filter: blur(6px); transform: translateY(28px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.hero-bookend__char {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+}
+@media (max-width: 900px) {
+  .hero-bookend__grid { grid-template-columns: 1fr; }
+  .hero-bookend__right { min-height: 340px; }
+  .hero-bookend__char { max-height: 360px; }
+}
+
+.stage-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.id-net-stage {
+  position: relative;
+  max-width: 1040px;
+  height: 460px;
+  margin: 2rem auto 0;
+}
+.id-net-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.id-net-stage.is-hovering .id-node:not(.is-focus) {
+  opacity: 0.45;
+}
+.id-net-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: Anton, sans-serif;
+  font-size: 1.4rem;
+  color: #FFFFFF;
+  background: radial-gradient(circle, #350808 0%, #050505 80%);
+  border: 2px solid #D4AF37;
+  box-shadow: 0 0 28px rgba(255, 41, 41, 0.45);
+}
+.id-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  background: rgba(10, 5, 6, 0.92);
+  border: 1px solid rgba(255, 41, 41, 0.38);
+  text-decoration: none;
+  color: #F5F1EA;
+  min-width: 165px;
+  text-align: center;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.id-node:hover {
+  transform: translate(-50%, -54%) scale(1.04);
+  border-color: #D4AF37;
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
+}
+.id-node strong { display: block; font-family: Oswald, sans-serif; font-size: 0.84rem; letter-spacing: 0.08em; }
+.id-node span { display: block; font-size: 0.7rem; color: #B5B5B5; }
+.id-node--1 { left: 17%; top: 22%; }
+.id-node--2 { left: 50%; top: 13%; }
+.id-node--3 { left: 83%; top: 22%; }
+.id-node--4 { left: 17%; top: 78%; }
+.id-node--5 { left: 50%; top: 87%; }
+.id-node--6 { left: 83%; top: 78%; }
+
+/* Scene 10 Contact Glass & Finale Left-Aligned Non-Overlapping Closing */
+.contact-glass {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  background: linear-gradient(155deg, rgba(25, 6, 6, 0.78) 0%, rgba(5, 5, 7, 0.94) 100%);
+  border: 1px solid rgba(255, 41, 41, 0.28);
+  border-radius: 4px;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
+}
+
+@media (min-width: 901px) {
+  .fin__closing {
+    left: clamp(2rem, 6vw, 5.5rem);
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+    max-width: 46vw;
+  }
+  .fin__actions { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .hack-counters { grid-template-columns: 1fr; }
+  .id-net-stage {
+    height: auto;
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+  }
+  .id-net-canvas, .id-net-core { display: none; }
+  .id-node {
+    position: static;
+    transform: none;
+    flex: 0 0 220px;
+    scroll-snap-align: center;
+  }
+}

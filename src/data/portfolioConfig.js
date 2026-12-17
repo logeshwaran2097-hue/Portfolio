@@ -1,0 +1,447 @@
+// Centralized Portfolio Data Configuration for Logeshwaran G
+
+const offlineHackathons = 6;
+const onlineHackathons = 10;
+
+export const PORTFOLIO_CONFIG = {
+  achievements: {
+    offlineHackathons,
+    onlineHackathons,
+    totalHackathons: offlineHackathons + onlineHackathons,
+    leetcodeProblems: '100+',
+    coreTechnologies: 17,
+    entrepreneurialVentures: 1,
+    teamName: 'AI Thinkers',
+  },
+  personal: {
+    name: 'Logeshwaran G',
+    monogram: 'LG',
+    wordmark: 'LOGESHWARAN',
+    primaryTitle: 'AI & Data Science Student | AI Developer | Backend Developer',
+    secondaryRoles: [
+      'Software Developer',
+      'AI Application Developer',
+      'Aspiring AI Engineer',
+      'Founder of LB Digital Creations',
+    ],
+    animatedRoleLabels: [
+      'AI Developer',
+      'Backend Developer',
+      'Software Developer',
+      'Problem Solver',
+      'Founder — LBDC',
+    ],
+    heroSubtitle: 'Building Intelligence. Engineering Solutions.',
+    heroDescription:
+      'AI & Data Science student passionate about developing intelligent software, scalable backend systems and meaningful digital experiences.',
+    email: 'logeshwaran2097@gmail.com',
+    phone: '+91 6381366088',
+    phoneHref: 'tel:+916381366088',
+    showPhone: true, // Set to false before deployment if you want to hide the public phone number
+    languages: ['English', 'Tamil'],
+    careerObjective:
+      'Seeking opportunities to apply AI, Python, backend engineering and problem-solving skills through internships, hackathons and real-world software projects.',
+    portraitWebp: 'public/media/Logeshwaran_G_FullBody.webp',
+    portraitPng: 'public/media/fullbody_cutout.png',
+    portraitPacked: 'public/media/fullbody_packed.png',
+    resumePdf: 'public/resume/Logeshwaran_G_Premium_Resume.pdf',
+    resumeFilename: 'Logeshwaran_G_Premium_Resume.pdf',
+  },
+
+  about: {
+    heading: 'Beyond the Code',
+    paragraphs: [
+      'I am Logeshwaran G, an Artificial Intelligence and Data Science student focused on building real-world software solutions.',
+      'I have hands-on experience in Python, backend APIs, RAG and LLM applications, Natural Language Processing, databases and web development.',
+      'Through academic projects, hackathons and collaborative development, I continuously explore how artificial intelligence can solve practical challenges.',
+      'I am also the founder and operator of LB Digital Creations, where I explore entrepreneurship through event-focused websites and interactive digital experiences.',
+      'My current focus is developing deeper expertise in AI engineering, backend systems and problem solving.',
+    ],
+    stats: [
+      { value: '100+', label: 'LeetCode Problems', numeric: 100, suffix: '+' },
+      { value: '4', label: 'Featured Projects', numeric: 4, suffix: '' },
+      { value: '17', label: 'Core Technologies', numeric: 17, suffix: '' },
+      { value: '1', label: 'Entrepreneurial Venture', numeric: 1, suffix: '' },
+    ],
+  },
+
+  technologies: [
+    // Programming (4)
+    {
+      name: 'Python',
+      category: 'Programming',
+      code: 'PY',
+      description: 'Primary language for AI engineering, RAG pipelines, NLP workflows, and backend APIs.',
+    },
+    {
+      name: 'C',
+      category: 'Programming',
+      code: 'C',
+      description: 'Foundational systems programming, memory concepts, and algorithmic problem solving.',
+    },
+    {
+      name: 'Java',
+      category: 'Programming',
+      code: 'JV',
+      description: 'Object-oriented programming, data structures, and structured application logic.',
+    },
+    {
+      name: 'SQL',
+      category: 'Programming',
+      code: 'SQL',
+      description: 'Relational querying, joins, schema modeling, and data integrity management.',
+    },
+    // Backend development (2)
+    {
+      name: 'FastAPI',
+      category: 'Backend Development',
+      code: 'FA',
+      description: 'High-performance asynchronous Python APIs for AI services and multi-agent backends.',
+    },
+    {
+      name: 'Flask',
+      category: 'Backend Development',
+      code: 'FL',
+      description: 'Lightweight Python web services, authentication flows, and database-backed portals.',
+    },
+    // Frontend development (2)
+    {
+      name: 'React.js',
+      category: 'Frontend Development',
+      code: 'RE',
+      description: 'Component-driven interactive web interfaces and dynamic state management.',
+    },
+    {
+      name: 'Tailwind CSS',
+      category: 'Frontend Development',
+      code: 'TW',
+      description: 'Utility-first styling for responsive, modern, and high-contrast user interfaces.',
+    },
+    // Artificial intelligence (4)
+    {
+      name: 'Retrieval-Augmented Generation (RAG)',
+      category: 'Artificial Intelligence',
+      code: 'RAG',
+      description: 'Document retrieval pipelines grounding LLM responses in verified knowledge bases.',
+    },
+    {
+      name: 'Natural Language Processing (NLP)',
+      category: 'Artificial Intelligence',
+      code: 'NLP',
+      description: 'Text classification, emotion detection, priority prediction, and multilingual AI.',
+    },
+    {
+      name: 'Large Language Model Applications',
+      category: 'Artificial Intelligence',
+      code: 'LLM',
+      description: 'Prompt-driven AI assistants, mentoring workflows, and intelligent automation.',
+    },
+    {
+      name: 'Multi-Agent AI',
+      category: 'Artificial Intelligence',
+      code: 'AGT',
+      description: 'Coordinated agentic workflows for autonomous reasoning and dispute resolution.',
+    },
+    // Databases and caching (2)
+    {
+      name: 'PostgreSQL',
+      category: 'Databases & Caching',
+      code: 'PG',
+      description: 'Reliable relational persistence for examination, academic, and case-management systems.',
+    },
+    {
+      name: 'Redis',
+      category: 'Databases & Caching',
+      code: 'RD',
+      description: 'In-memory caching and fast key-value data structures for responsive backends.',
+    },
+    // Developer tools and deployment (3)
+    {
+      name: 'Git/GitHub',
+      category: 'Developer Tools & Deployment',
+      code: 'GIT',
+      description: 'Version control, repository management, and collaborative team workflows.',
+    },
+    {
+      name: 'Docker',
+      category: 'Developer Tools & Deployment',
+      code: 'DCK',
+      description: 'Containerized environments for consistent development and deployment.',
+    },
+    {
+      name: 'Vercel',
+      category: 'Developer Tools & Deployment',
+      code: 'VCL',
+      description: 'Fast static and full-stack web deployment with preview workflows.',
+    },
+  ],
+
+  journey: [
+    {
+      year: '2025',
+      key: 'Beginning My Engineering Journey',
+      status: 'Completed / Active',
+      lines: ['Started B.Tech AI & DS', 'V.S.B. Engineering College'],
+      description:
+        'Started B.Tech in Artificial Intelligence and Data Science at V.S.B. Engineering College, Karur.',
+    },
+    {
+      year: 'Phase 02',
+      key: 'Programming Foundations',
+      status: 'Academic Development',
+      lines: ['Python, C, Java, SQL', 'DSA & Problem Solving'],
+      description:
+        'Developing skills in Python, C, Java, SQL, data structures and problem solving.',
+    },
+    {
+      year: 'Phase 03',
+      key: 'Building Real Software',
+      status: 'Project Development',
+      lines: ['Backend & Databases', 'AI-Assisted Platforms'],
+      description:
+        'Exploring backend development, database integration, authentication, web applications and AI-assisted learning platforms.',
+    },
+    {
+      year: 'Phase 04',
+      key: 'Team AI Thinkers',
+      status: 'My Team · Hackathon',
+      lines: ['github.com/aithinkers2529', 'AI & Agentic AI'],
+      description:
+        'Collaborating with Team AI Thinkers (github.com/aithinkers2529) in national-level hackathon activities involving AI, Agentic AI, prototype development and technical presentations.',
+    },
+    {
+      year: 'Phase 05',
+      key: 'Startup · LB Digital Creations',
+      status: 'My Startup · Founder',
+      lines: ['lbdigitalcreations.in', 'Event Websites & Invites'],
+      description:
+        'Founder and operator of LB Digital Creations, my startup building event websites, animated invitations and personalized digital experiences.',
+    },
+    {
+      year: '2029 Goal',
+      key: 'Future AI Engineer',
+      status: 'Future Goal',
+      lines: ['Expected Graduation', 'AI & Backend Systems'],
+      description:
+        'Expected B.Tech graduation and continued development toward AI engineering, backend development and real-world software solutions.',
+    },
+  ],
+
+  education: {
+    degree: 'Bachelor of Technology — Artificial Intelligence & Data Science',
+    institution: 'V.S.B. Engineering College, Karur',
+    duration: '2025–2029',
+    affiliation: 'Anna University, Chennai',
+    status: 'Currently Pursuing',
+    milestones: [
+      { period: '2025', title: 'Admission & Core Foundations', detail: 'Enrolled in B.Tech AI & DS; programming in C, Python, and computing fundamentals.' },
+      { period: '2025–2026', title: 'Data Structures, Databases & Web', detail: 'Java, SQL, PostgreSQL, Flask/FastAPI APIs, React.js, and 100+ LeetCode problems.' },
+      { period: '2026–Present', title: 'AI Engineering & Multi-Agent Systems', detail: 'Hands-on prototypes in RAG, NLP, LLM applications, and national hackathon teamwork.' },
+      { period: '2029 (Expected)', title: 'B.Tech Graduation Goal', detail: 'Transitioning into full-time AI Engineering & Backend Software Development.' },
+    ],
+  },
+
+  projects: [
+    {
+      id: 'quantum-mentor',
+      poster: 'public/projects/quantummentor.webp',
+      animId: 'p03_build',
+      number: '01',
+      title: 'QuantumMentor',
+      category: 'AI-Powered Education',
+      filterGroup: 'Education',
+      secondaryFilter: 'Artificial Intelligence',
+      status: 'Prototype',
+      tech: ['Python', 'AI / LLM', 'Interactive Learning', 'Quantum Simulation'],
+      description:
+        'An AI-assisted quantum learning platform designed to provide interactive educational experiences for students and instructors.',
+      features: [
+        'Student and instructor roles',
+        'Learning modules',
+        'Interactive quizzes',
+        'Educational games',
+        'Quantum circuit simulation',
+        'AI mentor',
+        'Progress tracking',
+        'Certificates',
+      ],
+      previewLabel: 'Illustrative Interface Preview — QuantumMentor Learning Studio',
+      previewMetrics: ['Student & Instructor Roles', 'Circuit Simulator + AI Mentor', 'Quiz Gate & Certificates'],
+    },
+    {
+      id: 'online-exam-system',
+      poster: 'public/projects/examination-system.webp',
+      animId: 'p01_timeless',
+      number: '02',
+      title: 'Online Examination System',
+      category: 'Full-Stack Web Application',
+      filterGroup: 'Web Development',
+      secondaryFilter: 'Web Development',
+      status: 'Academic Build',
+      tech: ['Python', 'Flask', 'PostgreSQL'],
+      description:
+        'A software platform for managing online examinations, student accounts, examination administration and automated results.',
+      features: [
+        'Student and administrator modules',
+        'Authentication',
+        'OTP workflow',
+        'Timed examinations',
+        'Automated evaluation',
+        'Result management',
+      ],
+      previewLabel: 'Illustrative Interface Preview — Examination & OTP Portal',
+      previewMetrics: ['Flask + PostgreSQL', 'OTP Auth & Timed Exams', 'Automated Result Engine'],
+    },
+    {
+      id: 'cx-intelligence',
+      poster: 'public/projects/cx-intelligence.webp',
+      animId: 'p04_driven',
+      number: '03',
+      title: 'CX Intelligence & Autonomous Dispute Resolution',
+      category: 'Artificial Intelligence and Agentic AI',
+      filterGroup: 'Artificial Intelligence',
+      secondaryFilter: 'Artificial Intelligence',
+      status: 'Platform Concept / Prototype',
+      tech: ['Python', 'FastAPI', 'NLP', 'RAG', 'Multi-Agent AI'],
+      description:
+        'An AI platform concept designed to improve customer complaint understanding and support intelligent dispute resolution.',
+      features: [
+        'Complaint classification',
+        'Emotion detection',
+        'Priority prediction',
+        'Knowledge retrieval',
+        'Multi-agent workflows',
+      ],
+      previewLabel: 'Illustrative Interface Preview — Agentic Triage Concept',
+      previewMetrics: ['Emotion & Priority NLP', 'RAG Policy Retrieval', 'FastAPI Multi-Agent Flow'],
+    },
+    {
+      id: 'ai-robo-twin',
+      poster: 'public/projects/ai-robo-twin.webp',
+      animId: 'p11_cleaner',
+      number: '04',
+      title: 'AI Robo Twin',
+      category: 'Digital Twin and Artificial Intelligence',
+      filterGroup: 'Digital Twin',
+      secondaryFilter: 'Artificial Intelligence',
+      status: 'Concept',
+      tech: ['Artificial Intelligence', 'Digital Twin', 'Anomaly Detection', 'Predictive Maintenance'],
+      description:
+        'A digital-twin concept for intelligent robot monitoring, anomaly detection and predictive maintenance.',
+      features: [
+        'Robot performance monitoring',
+        'Anomaly detection',
+        'Predictive maintenance',
+        'Intelligent monitoring',
+        'Digital twin visualization',
+      ],
+      previewLabel: 'Illustrative Interface Preview — Digital Twin Telemetry Concept',
+      previewMetrics: ['Telemetry Monitoring', 'Anomaly Detection', 'Predictive Maintenance'],
+    },
+  ],
+
+  experiences: [
+    {
+      title: 'AI Thinkers — National-Level Hackathon',
+      tag: 'My Team · Hackathon',
+      teamUrl: 'https://github.com/aithinkers2529',
+      points: [
+        'AI and Agentic AI problem solving',
+        'Prototype development',
+        'Technical presentation',
+        'Team-based innovation',
+      ],
+    },
+    {
+      title: 'Collaborative Development',
+      tag: 'Team Engineering',
+      points: [
+        'Frontend and backend development',
+        'AI integration',
+        'Database integration',
+        'Deployment planning',
+      ],
+    },
+    {
+      title: 'Git and GitHub',
+      tag: 'Version Control',
+      points: [
+        'Repository management',
+        'Version control',
+        'Collaborative development workflows',
+      ],
+    },
+    {
+      title: 'AI-Assisted Development',
+      tag: 'Modern Workflow',
+      points: [
+        'Antigravity IDE',
+        'Rapid prototyping',
+        'AI-assisted software implementation',
+      ],
+    },
+  ],
+
+  entrepreneurship: {
+    heading: 'Building Beyond Boundaries',
+    brand: 'LB Digital Creations',
+    tagline: 'Turning Moments into Digital Memories.',
+    role: 'Founder / Operator — Logeshwaran G',
+    website: 'https://lbdigitalcreations.in',
+    description:
+      'LB Digital Creations focuses on building event-based websites, interactive invitations and personalized digital experiences.',
+    services: [
+      'Event Websites',
+      'Animated Digital Invitations',
+      'Personalized Website Design',
+      'Interactive Digital Experiences',
+      'WhatsApp Invitation Links',
+      'QR-Based Access',
+      '3D Design (Upcoming)',
+      'Motion Graphics (Upcoming)',
+      'Motion Transformation (Upcoming)',
+    ],
+  },
+
+  problemSolving: {
+    heading: 'Engineering the Way I Think',
+    count: 100,
+    display: '100+ LeetCode Problems',
+    description:
+      'Practicing Data Structures and Algorithms, logical thinking and application-oriented programming.',
+    url: 'https://leetcode.com/u/Lonely_Boy/',
+  },
+
+  socials: [
+    {
+      name: 'GitHub',
+      handle: 'github.com/logeshwaran2097-hue',
+      url: 'https://github.com/logeshwaran2097-hue',
+    },
+    {
+      name: 'LinkedIn',
+      handle: 'linkedin.com/in/logeshwaran-g-15bb0538b',
+      url: 'https://linkedin.com/in/logeshwaran-g-15bb0538b',
+    },
+    {
+      name: 'LeetCode',
+      handle: 'leetcode.com/u/Lonely_Boy/',
+      url: 'https://leetcode.com/u/Lonely_Boy/',
+    },
+    {
+      name: 'Talentely',
+      handle: 'lms.talentely.com/in/dc4f0c4a...',
+      url: 'https://lms.talentely.com/in/dc4f0c4a-cdee-426b-ad99-e6f5b0265572',
+    },
+    {
+      name: 'Team AI Thinkers',
+      handle: 'github.com/aithinkers2529',
+      url: 'https://github.com/aithinkers2529',
+    },
+    {
+      name: 'LB Digital Creations (Startup)',
+      handle: 'lbdigitalcreations.in',
+      url: 'https://lbdigitalcreations.in',
+    },
+  ],
+};

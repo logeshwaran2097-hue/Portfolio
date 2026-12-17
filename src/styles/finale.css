@@ -1,0 +1,429 @@
+/* ==========================================================================
+   The finale — the closing shot.
+   Deep black + dark red + crimson + cream. The furnace canvas sits behind a
+   giant GIREESH set in real type (Anton, stretched to the reference's
+   ultra-tall poster proportions, wearing the extracted grunge), the man's
+   canvas rides in front of the title, and the editorial captions + the quiet
+   functional row hold the edges.
+   ========================================================================== */
+
+/* Two frames of one closing scene: the pinned stage holds frame 1 (the
+   GIREESH composition) while the extra scroll room drives frame 2 sliding in
+   from the left over it. */
+.fin {
+  position: relative;
+  height: 240svh;
+  background: #000;
+}
+
+.fin__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+.fin__stage1 {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+#finBack,
+#finMan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#finBack { z-index: 1; }
+#finMan { z-index: 3; pointer-events: none; }
+
+/* dims frame 1 as frame 2 advances over it */
+.fin__dim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Frame 2 — the supplied still, full-bleed, entering from the LEFT under
+   scroll control (boot6 writes its transform). Its leading edge throws a
+   soft shadow onto frame 1, and a grain veil keeps it in the film's stock.
+   -------------------------------------------------------------------------- */
+.fin__frame2 {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  margin: 0;
+  transform: translate3d(-104%, 0, 0);
+  will-change: transform, filter;
+  pointer-events: none;
+  box-shadow: 42px 0 110px rgba(0, 0, 0, 0.62);
+  background: #0a0203;
+}
+.fin__frame2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  display: block;
+  user-select: none;
+}
+.fin__frame2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../public/tex/grain.png') repeat;
+  background-size: 340px;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial captions — cream letterspaced, red punctuation.
+   -------------------------------------------------------------------------- */
+
+.f-cap {
+  position: absolute;
+  margin: 0;
+  z-index: 4;
+  font-family: var(--ui);
+  font-size: clamp(8px, 0.72vw, 12px);
+  font-weight: 400;
+  line-height: 2.1;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(233, 220, 208, 0.72);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1s ease calc(var(--li, 0) * 0.15s),
+              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--li, 0) * 0.15s);
+  pointer-events: none;
+}
+.fin.is-caps .f-cap { opacity: 1; transform: none; }
+
+.f-cap--tl {
+  top: clamp(22px, 6vh, 58px);
+  left: clamp(24px, 3.6vw, 62px);
+  padding-left: 1.2em;
+  border-left: 2px solid #b3271d;
+}
+.f-cap--quote {
+  top: 38%;
+  left: clamp(24px, 3.2vw, 56px);
+  font-size: clamp(10px, 0.92vw, 15px);
+  letter-spacing: 0.34em;
+  color: rgba(240, 230, 220, 0.88);
+}
+.f-cap--quote::after {
+  content: '';
+  display: block;
+  width: 2.1em;
+  height: 2px;
+  margin-top: 1.5em;
+  background: #b3271d;
+}
+.f-cap--blw {
+  bottom: clamp(64px, 11vh, 110px);
+  left: clamp(24px, 3.6vw, 62px);
+  padding-left: 1.2em;
+  border-left: 2px solid #b3271d;
+}
+.f-cap--tr {
+  top: clamp(22px, 6vh, 58px);
+  right: clamp(24px, 3.6vw, 62px);
+}
+.f-cap--tr::after,
+.f-cap--br::after {
+  content: '';
+  display: block;
+  width: 1.8em;
+  height: 2px;
+  margin-top: 1.2em;
+  background: #b3271d;
+}
+.f-cap--br {
+  bottom: clamp(64px, 11vh, 110px);
+  right: clamp(24px, 3.6vw, 62px);
+}
+
+/* --------------------------------------------------------------------------
+   The functional row — a real footer, whispering. Sits on the bottom edge
+   without breaking the frame.
+   -------------------------------------------------------------------------- */
+
+.fin__bar {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px clamp(20px, 3.6vw, 62px) 16px;
+  font-family: var(--ui);
+  font-size: clamp(8px, 0.66vw, 11px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(216, 186, 174, 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fin.is-bar .fin__bar { opacity: 1; transform: none; }
+
+.fin__bar a {
+  color: rgba(233, 220, 208, 0.7);
+  text-decoration: none;
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+.fin__bar a:hover,
+.fin__bar a:focus-visible {
+  color: #f4ecdd;
+  text-shadow: 0 0 14px rgba(220, 60, 40, 0.55);
+  outline: none;
+}
+.fin__soc {
+  display: flex;
+  gap: 2.4em;
+}
+.fin__c { font-size: inherit; letter-spacing: 0.24em; }
+
+/* --------------------------------------------------------------------------
+   Portrait + fallbacks
+   -------------------------------------------------------------------------- */
+
+.fin.is-portrait .f-cap--tr,
+.fin.is-portrait .f-cap--tl,
+.fin.is-portrait .f-cap--blw { display: none; }
+.fin.is-portrait .f-cap--quote { top: auto; bottom: 24vh; }
+.fin.is-portrait .fin__bar {
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+.fin.is-fallback #finBack,
+.fin.is-fallback #finMan { display: none; }
+.fin.is-fallback {
+  background: #000 url('../../public/fin/plate.jpg') center / cover no-repeat;
+}
+.fin.is-set .f-cap,
+.fin.is-set .fin__bar { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .f-cap, .fin__bar { transition-duration: 0.01ms; transition-delay: 0s; }
+}
+
+/* ==========================================================================
+   CINEMATIC FINALE STAGE (Non-overlapping Left Text / Right Character)
+   ========================================================================== */
+.fin-stage {
+  position: relative;
+  z-index: 12;
+  background: radial-gradient(ellipse 75% 60% at 74% 48%, rgba(69, 8, 8, 0.36) 0%, #050505 72%);
+  border-top: 1px solid rgba(255, 41, 41, 0.22);
+  overflow: hidden;
+  padding: clamp(4rem, 7vh, 6rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 4vh, 3rem);
+}
+.fin-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.fin-stage__wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.fin-stage__grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.15fr) minmax(260px, 0.85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.fin-stage__headline {
+  margin: 0.4rem 0 0;
+  font-family: Anton, sans-serif;
+  font-size: clamp(2.6rem, 5.8vw, 5.2rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  color: #F5F1EA;
+}
+.fin-line {
+  display: block;
+  overflow: hidden;
+}
+.fin-line > span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(38px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.85s ease,
+              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fin-line:nth-child(2) > span { transition-delay: 0.14s; }
+.fin-line:nth-child(3) > span { transition-delay: 0.28s; }
+.fin-stage.is-on .fin-line > span {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+.fin-stage__gold {
+  background: linear-gradient(90deg, #FF2929 0%, #FFB84D 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fin-anim {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease 0.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+.fin-stage.is-on .fin-anim {
+  opacity: 1;
+  transform: none;
+}
+.fin-stage__sub {
+  margin: 1.15rem 0 0;
+  max-width: 52ch;
+  color: #B5B5B5;
+  line-height: 1.7;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+}
+.fin-stage__strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.65rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 41, 41, 0.22);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+.fin-stage__strip strong {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  color: #FFFFFF;
+}
+.fin-stage__strip span {
+  display: block;
+  font-family: Oswald, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+.fin-stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.65rem;
+}
+.fin-stage__right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: clamp(360px, 60vh, 580px);
+}
+.fin-stage__platform {
+  position: absolute;
+  bottom: 4px;
+  width: 78%;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: radial-gradient(ellipse at center, rgba(255, 41, 41, 0.22) 0%, rgba(0, 0, 0, 0.9) 72%);
+  box-shadow: 0 0 36px rgba(255, 41, 41, 0.25);
+}
+.fin-stage__char {
+  position: relative;
+  z-index: 2;
+  max-height: clamp(360px, 62vh, 580px);
+  width: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: translate3d(calc(32px + var(--px, 0px)), var(--py, 0px), 0);
+  filter: brightness(1.08) drop-shadow(0 0 28px rgba(255, 41, 41, 0.34));
+  transition: opacity 1s ease 0.2s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.fin-stage.is-on .fin-stage__char {
+  opacity: 1;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+}
+.fin-stage__footer {
+  margin-top: clamp(2.5rem, 5vh, 4rem);
+}
+.fin-stage__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #FF2929 30%, #D4AF37 70%, transparent 100%);
+  margin-bottom: 1.5rem;
+}
+.fin-stage__credits {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.fin-stage__credits span {
+  display: block;
+  font-family: Oswald, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: #B5B5B5;
+}
+.fin-stage__credits strong {
+  display: block;
+  margin: 0.25rem 0;
+  font-family: Anton, sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.16em;
+  color: #FFFFFF;
+}
+.fin-stage__credits small {
+  font-family: Oswald, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: #D4AF37;
+}
+.fin-stage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: Oswald, sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B5B5B5;
+}
+.fin-stage__bar a {
+  color: #F5F1EA;
+  text-decoration: none;
+}
+.fin-stage__bar a:hover { color: #FF2929; }
+
+@media (max-width: 900px) {
+  .fin-stage__grid { grid-template-columns: 1fr; }
+  .fin-stage__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fin-stage__bar { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fin-line > span, .fin-anim, .fin-stage__char { transition: none; opacity: 1; transform: none; filter: none; }
+}
