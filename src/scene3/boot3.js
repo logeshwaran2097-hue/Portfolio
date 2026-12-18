@@ -37,6 +37,7 @@ export async function initChrono() {
   const chrono = new Chrono(canvas, gl,
     glFront ? { canvas: frontCanvas, gl: glFront } : null);
   await chrono.load();
+  section.classList.add('has-webgl');
 
   function setTarget(u) {
     chrono.targetU = Math.max(0, Math.min(YEARS.length - 1, u));

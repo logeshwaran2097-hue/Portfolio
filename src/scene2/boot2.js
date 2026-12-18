@@ -1,329 +1,81 @@
-// Scene two: Restored original procedural WebGL Technology Universe.
-// Uses Universe (cards, ribbon, particles, shaders2) on a sticky full-screen
-// WebGL canvas with hover tooltip and click-to-open cinematic modal.
+// Technology Universe: progressive 3D DOM architecture, original environmental
+// shader on capable desktops, and a lightweight Canvas/CSS atmosphere elsewhere.
+// DOM panels and the original portrait never depend on GPU initialization.
+import { createGL, program, unitQuad, texture, upload, bind, loadImage } from '../gl/renderer.js';
+import { V2_FULL, F2_ENV, F2_RING } from '../gl/shaders2.js';
+const clamp = (v, a=0, b=1) => Math.max(a,Math.min(b,v));
+const smooth = v => {v=clamp(v);return v*v*(3-2*v);};
+const damp = (v,to,dt,k=7) => v+(to-v)*(1-Math.exp(-dt*k));
+const phaseNames=['01 / UNIVERSE ACTIVATION','02 / TECHNOLOGY FORMATION','03 / INTERACTIVE ORBIT','04 / ENERGY TRANSFORMATION','05 / SCENE TRANSITION'];
 
-import { createGL } from '../gl/renderer.js';
-import { Universe } from './universe.js';
-import { CHAR_STATES } from './characterController.js';
-
-const TECH_INFO = {
-  python: {
-    name: 'Python',
-    category: 'Programming',
-    skills: ['Python'],
-    purpose: 'Core language for AI engineering, RAG pipelines, NLP workflows, and scalable backend APIs.',
-    howUsed: 'Used across backend APIs, NLP classification pipelines, automated examination evaluation, and AI agent orchestration.',
-    projects: ['QuantumMentor', 'CX Intelligence & Autonomous Dispute Resolution', 'Online Examination System'],
-  },
-  fastapi: {
-    name: 'FastAPI',
-    category: 'Backend Development',
-    skills: ['FastAPI'],
-    purpose: 'High-performance asynchronous Python REST APIs powering AI services and multi-agent backends.',
-    howUsed: 'Builds typed, async REST endpoints for AI inference, RAG retrieval, and multi-agent complaint triage.',
-    projects: ['CX Intelligence & Autonomous Dispute Resolution'],
-  },
-  flask: {
-    name: 'Flask',
-    category: 'Backend Development',
-    skills: ['Flask'],
-    purpose: 'Lightweight Python web services, OTP authentication workflows, and database-backed portals.',
-    howUsed: 'Powers server-side routing, role-based access, OTP verification, and automated exam result processing.',
-    projects: ['Online Examination System'],
-  },
-  react: {
-    name: 'React.js',
-    category: 'Frontend Development',
-    skills: ['React.js'],
-    purpose: 'Component-driven interactive web interfaces and dynamic state management.',
-    howUsed: 'Used to build responsive dashboards, interactive learning modules, and custom event web applications.',
-    projects: ['QuantumMentor', 'LB Digital Creations'],
-  },
-  tailwind: {
-    name: 'Tailwind CSS',
-    category: 'Frontend Development',
-    skills: ['Tailwind CSS'],
-    purpose: 'Utility-first styling for responsive, modern, high-contrast user interfaces.',
-    howUsed: 'Rapidly styles clean, mobile-first layouts and interactive components across web apps.',
-    projects: ['QuantumMentor', 'LB Digital Creations'],
-  },
-  systems: {
-    name: 'C · Java · SQL',
-    category: 'Programming Foundations',
-    skills: ['C', 'Java', 'SQL'],
-    purpose: 'Systems programming in C, OOP and data structures in Java, and relational querying with SQL.',
-    howUsed: 'Foundation for DSA problem solving (100+ LeetCode problems), memory-aware logic, and structured database queries.',
-    projects: ['Online Examination System'],
-  },
-  rag: {
-    name: 'RAG & LLM Applications',
-    category: 'Artificial Intelligence',
-    skills: ['Retrieval-Augmented Generation (RAG)', 'Large Language Model Applications'],
-    purpose: 'Document retrieval pipelines and prompt-driven LLM applications grounded in verified knowledge bases.',
-    howUsed: 'Combines semantic document retrieval with LLM reasoning to provide grounded AI mentorship and dispute resolution.',
-    projects: ['QuantumMentor', 'CX Intelligence & Autonomous Dispute Resolution'],
-  },
-  nlp: {
-    name: 'Natural Language Processing (NLP)',
-    category: 'Artificial Intelligence',
-    skills: ['Natural Language Processing (NLP)'],
-    purpose: 'Complaint classification, emotion detection, priority prediction, and multilingual AI applications.',
-    howUsed: 'Extracts intent, sentiment, and urgency from unstructured text for intelligent routing.',
-    projects: ['CX Intelligence & Autonomous Dispute Resolution'],
-  },
-  multiagent: {
-    name: 'Multi-Agent AI',
-    category: 'Artificial Intelligence',
-    skills: ['Multi-Agent AI'],
-    purpose: 'Coordinated agentic workflows for autonomous reasoning and intelligent dispute resolution.',
-    howUsed: 'Orchestrates specialized AI agents for classification, retrieval, and decision support.',
-    projects: ['CX Intelligence & Autonomous Dispute Resolution', 'AI Robo Twin'],
-  },
-  postgres: {
-    name: 'PostgreSQL',
-    category: 'Databases & Caching',
-    skills: ['PostgreSQL'],
-    purpose: 'Reliable relational persistence for examination systems, academic portals, and case management.',
-    howUsed: 'Stores structured user accounts, timed exam submissions, and transactional records.',
-    projects: ['Online Examination System'],
-  },
-  redis: {
-    name: 'Redis',
-    category: 'Databases & Caching',
-    skills: ['Redis'],
-    purpose: 'In-memory caching and fast key-value data structures for responsive backend systems.',
-    howUsed: 'Accelerates session/OTP caching and reduces latency for repeated API queries.',
-    projects: ['Online Examination System', 'CX Intelligence & Autonomous Dispute Resolution'],
-  },
-  devops: {
-    name: 'Git/GitHub · Docker · Vercel',
-    category: 'Developer Tools & Deployment',
-    skills: ['Git/GitHub', 'Docker', 'Vercel'],
-    purpose: 'Collaborative version control, containerized environments, and automated cloud deployments.',
-    howUsed: 'Manages version-controlled branches, reproducible containers, and fast static/full-stack deployments.',
-    projects: ['QuantumMentor', 'LB Digital Creations'],
-  },
-};
-
-export async function initUniverse() {
-  const section = document.getElementById('universe');
-  const canvas = document.getElementById('uniCanvas');
-  const tooltip = document.getElementById('uniTooltip');
-  const modal = document.getElementById('uniModal');
-  const modalBody = document.getElementById('uniModalBody');
-  const modalClose = document.getElementById('uniModalClose');
-  if (!section || !canvas) return null;
-
-  const gl = createGL(canvas);
-  if (!gl) {
-    section.classList.add('is-fallback', 'is-on');
-    return null;
+async function atmosphere(canvas, section) {
+  let gl, pr, ring, quad, grain;
+  try {
+    gl=createGL(canvas); if(!gl) return null;
+    pr=program(gl,V2_FULL,F2_ENV,'technology atmosphere');
+    ring=program(gl,V2_FULL,F2_RING,'technology halo');
+    quad=unitQuad(gl); grain=texture(gl,{wrap:'repeat'});
+    upload(gl,grain,await loadImage('public/tex/grain.png'));
+    if(gl.isContextLost()) return null;
+    section.dataset.renderer='webgl2';
+  } catch(e) { console.warn('[universe] using CSS atmosphere:',e.message); return null; }
+  function draw(t,w,h,p,x,y,energy) {
+    if(gl.isContextLost()) return;
+    gl.viewport(0,0,w,h); gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindVertexArray(quad);
+    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(pr.p);
+    gl.uniform1i(pr.u.uGrain,bind(gl,grain,0));gl.uniform2f(pr.u.uRes,w,h);
+    gl.uniform1f(pr.u.uTime,t);gl.uniform1f(pr.u.uAspect,w/h);gl.uniform1f(pr.u.uWake,.75+.25*p);gl.uniform1f(pr.u.uBurst,energy);
+    gl.uniform2f(pr.u.uCore,.5+x*.025,.47+y*.025);gl.uniform3f(pr.u.uStroke,.5+.36*Math.cos(t*.43),.65+.18*Math.sin(t*.43),energy*.65);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(ring.p);gl.uniform2f(ring.u.uRes,w,h);
+    gl.uniform1f(ring.u.uTime,t);gl.uniform1f(ring.u.uAspect,w/h);gl.uniform1f(ring.u.uLife,.75);gl.uniform1f(ring.u.uBurst,energy*.5);gl.uniform1f(ring.u.uScale,1.0);gl.uniform2f(ring.u.uCore,.5,.48);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   }
+  return {draw};
+}
 
-  const universe = new Universe(canvas, gl);
-  await universe.load();
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const characterStatus = await universe.char.init(reduced);
-  const state = { visible: false, running: false, started: 0, raf: 0, last: 0 };
-
-  function place() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    universe.resize(window.innerWidth, window.innerHeight, dpr);
-  }
-  place();
-
-  let resizeId;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeId);
-    resizeId = setTimeout(place, 140);
-  });
-
-  const showTooltip = (idx, clientX, clientY) => {
-    if (!tooltip) return;
-    if (idx < 0) {
-      tooltip.hidden = true;
-      return;
-    }
-    const card = universe.cards[idx];
-    const info = card ? TECH_INFO[card.name] : null;
-    if (!info) {
-      tooltip.hidden = true;
-      return;
-    }
-    tooltip.innerHTML = `<small>${info.category}</small><strong>${info.name}</strong><span>${info.purpose}</span>`;
-    tooltip.style.left = `${Math.min(window.innerWidth - 270, Math.max(16, clientX + 18))}px`;
-    tooltip.style.top = `${Math.min(window.innerHeight - 130, Math.max(80, clientY - 16))}px`;
-    tooltip.hidden = false;
-  };
-
-  let lastTrigger = null;
-  const openTechModal = (idx) => {
-    if (!modal || !modalBody || idx < 0) return;
-    const card = universe.cards[idx];
-    const info = card ? TECH_INFO[card.name] : null;
-    if (!info) return;
-    lastTrigger = document.activeElement;
-    universe.char.setState(idx < 6 ? CHAR_STATES.PRESENT_LEFT : CHAR_STATES.PRESENT_RIGHT);
-    modalBody.innerHTML = `
-      <div class="uni-modal__head">
-        <img class="uni-modal__logo" src="public/tools/${card.name}.png" alt="${info.name} logo" width="64" height="48">
-        <div>
-          <p class="proj-modal__eyebrow">${info.category}</p>
-          <h3 class="proj-modal__title" id="uniModalTitle">${info.name}</h3>
-        </div>
-      </div>
-      <p class="proj-modal__desc">${info.purpose}</p>
-      <h4 class="proj-modal__subhead">How I Use It</h4>
-      <p class="proj-modal__desc">${info.howUsed}</p>
-      <h4 class="proj-modal__subhead">Included Technologies</h4>
-      <div class="proj-modal__tags">
-        ${info.skills.map((s) => `<span>${s}</span>`).join('')}
-      </div>
-      <h4 class="proj-modal__subhead">Related Portfolio Projects</h4>
-      <div class="proj-modal__tags">
-        ${info.projects.map((p) => `<span>${p}</span>`).join('')}
-      </div>
-    `;
-    modal.hidden = false;
-    modalClose?.focus();
-  };
-
-  const closeTechModal = () => {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    universe.char.setState(CHAR_STATES.RETURN_IDLE);
-    if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
-  };
-
-  modalClose?.addEventListener('click', closeTechModal);
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeTechModal();
-  });
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeTechModal();
-  });
-
-  section.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const cx = e.clientX - r.left;
-    const cy = e.clientY - r.top;
-    universe.pointer.tx = (cx / Math.max(1, r.width)) * 2 - 1;
-    universe.pointer.ty = (cy / Math.max(1, r.height)) * 2 - 1;
-    universe.pointer.inside = true;
-    const hit = universe.pick(cx, cy);
-    universe.hovered = hit;
-    canvas.style.cursor = hit >= 0 ? 'pointer' : '';
-    showTooltip(hit, e.clientX, e.clientY);
-    if (!modal || modal.hidden) {
-      if (hit >= 0) {
-        universe.char.setState(hit < 6 ? CHAR_STATES.LOOK_LEFT : CHAR_STATES.LOOK_RIGHT, {
-          x: universe.pointer.tx,
-          y: -universe.pointer.ty,
-        });
-      } else if (universe.pointer.ty < -0.45) {
-        universe.char.setState(CHAR_STATES.LOOK_UP, { x: universe.pointer.tx, y: 0.7 });
-      } else if (
-        universe.char.state === CHAR_STATES.LOOK_LEFT ||
-        universe.char.state === CHAR_STATES.LOOK_RIGHT ||
-        universe.char.state === CHAR_STATES.LOOK_UP
-      ) {
-        universe.char.setState(CHAR_STATES.RETURN_IDLE);
-      }
-    }
-  }, { passive: true });
-
-  section.addEventListener('pointerleave', () => {
-    universe.pointer.inside = false;
-    universe.hovered = -1;
-    canvas.style.cursor = '';
-    if (tooltip) tooltip.hidden = true;
-    if (!modal || modal.hidden) {
-      universe.char.setState(CHAR_STATES.RETURN_IDLE);
-    }
-  });
-
-  canvas.addEventListener('click', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const hit = universe.pick(e.clientX - r.left, e.clientY - r.top);
-    if (hit >= 0) openTechModal(hit);
-  });
-
-  // Mobile technology group switcher + swipe support
-  const mobileBtns = Array.from(section.querySelectorAll('[data-uni-group]'));
-  const setMobileGroup = (group) => {
-    universe.mobileGroup = group;
-    mobileBtns.forEach((btn) => {
-      const active = Number(btn.dataset.uniGroup) === group;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-  };
-  mobileBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setMobileGroup(Number(btn.dataset.uniGroup)));
-  });
-  let touchStartX = 0;
-  section.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
-  }, { passive: true });
-  section.addEventListener('touchend', (e) => {
-    if (!universe.portrait || e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) < 48) return;
-    const next = dx < 0
-      ? (universe.mobileGroup + 1) % 3
-      : (universe.mobileGroup + 2) % 3;
-    setMobileGroup(next);
-  }, { passive: true });
-
-  const frame = (now) => {
-    if (!state.running) return;
-    const dt = Math.min(0.05, (now - state.last) / 1000 || 0.016);
-    state.last = now;
-    const t = reduced ? 6.0 : (now - state.started) / 1000;
-
-    const r = section.getBoundingClientRect();
-    const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-    const scroll = Math.max(0, Math.min(1, -r.top / travel));
-    if (scroll >= 0.94 && universe.char.state !== CHAR_STATES.WALK_OUT) {
-      universe.char.setState(CHAR_STATES.WALK_OUT);
-    }
-
-    universe.render(t, dt, scroll);
-    if (!reduced) {
-      state.raf = requestAnimationFrame(frame);
-    }
-  };
-
-  const start = () => {
-    if (state.running) return;
-    state.running = true;
-    section.classList.add('is-on');
-    universe.char.resume();
-    if (!state.started && !reduced) universe.char.setState(CHAR_STATES.WALK_IN);
-    state.last = performance.now();
-    if (!state.started) state.started = performance.now();
-    state.raf = requestAnimationFrame(frame);
-  };
-
-  const stop = () => {
-    state.running = false;
-    universe.char.pause();
-    cancelAnimationFrame(state.raf);
-  };
-
-  new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      state.visible = e.isIntersecting;
-      if (e.isIntersecting) start();
-      else stop();
-    }
-  }, { threshold: 0.1 }).observe(section);
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') stop();
-    else if (state.visible) start();
-  });
-
-  return { universe, section, openTechModal, characterStatus };
+export async function initUniverse(){
+  const section=document.getElementById('universe'), stage=document.getElementById('techStage'), camera=document.getElementById('techCamera');
+  const canvas=document.getElementById('techParticles'), webgl=document.getElementById('uniCanvas');
+  if(!section||!stage||!camera||!canvas||!webgl)return null;
+  const phaseEl=document.getElementById('techPhase'), meter=document.getElementById('techMeter'), readout=document.getElementById('techReadout');
+  const cards=[...section.querySelectorAll('.tech-node')];
+  const narrow=matchMedia('(max-width:720px), (max-height:540px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const ctx=canvas.getContext('2d');
+  const particles=Array.from({length:72},(_,i)=>({x:((i*71+13)%997)/997,y:((i*137+37)%991)/991,s:.25+(i%7)/8,r:.65+(i%4)*.5,gold:i%3===0}));
+  let env=null,visible=false,frameId=0,last=0,time=0,progress=0,px=0,py=0,tx=0,ty=0,active=null,phaseIndex=-1,width=1,height=1,dpr=1;
+  const state=cards.map((el,i)=>({el,i,x:0,y:0,z:0,rot:0}));
+  section.dataset.renderer='css-canvas';
+  if(!narrow.matches&&!reduced.matches){atmosphere(webgl,section).then(e=>{env=e;requestFrame();});}
+  webgl.addEventListener('webglcontextlost',()=>{env=null;section.dataset.renderer='css-canvas';});
+  // Resize the rendering surfaces, while all panels stay in CSS grid layout.
+  function resize(){const rect=stage.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);dpr=Math.min(devicePixelRatio||1,narrow.matches?1:1.35);for(const c of [canvas,webgl]){const w=Math.round(width*dpr),h=Math.round(height*dpr);if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;}requestFrame();}
+  const obsResize=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;obsResize?.observe(stage);addEventListener('resize',resize,{passive:true});resize();
+  const setActive=(card)=>{active=card;camera.classList.toggle('is-focused',!!card);cards.forEach(c=>c.classList.toggle('is-active',c===card));if(readout)readout.textContent=card?card.querySelector('strong').textContent+' / '+card.dataset.description:'17 TECHNOLOGIES / HOVER OR TAP TO EXPLORE';requestFrame();};
+  const modal=document.getElementById('uniModal'), modalBody=document.getElementById('uniModalBody'), modalClose=document.getElementById('uniModalClose');let previous=null;
+  function openDetail(card){if(!modal||!modalBody)return;previous=card;setActive(card);modalBody.replaceChildren();const head=document.createElement('div');head.className='uni-modal__head';const img=card.querySelector('img').cloneNode();img.width=54;img.height=54;head.append(img);const text=document.createElement('div'),label=document.createElement('p'),title=document.createElement('h3'),body=document.createElement('p');label.className='proj-modal__eyebrow';label.textContent=card.dataset.category;title.className='proj-modal__title';title.id='uniModalTitle';title.textContent=card.querySelector('strong').textContent;body.textContent=card.dataset.description;body.className='c-lead';text.append(label,title);head.append(text);modalBody.append(head,body);modal.hidden=false;modalClose?.focus();}
+  function closeDetail(){if(!modal||modal.hidden)return;modal.hidden=true;setActive(null);previous?.focus();}
+  modalClose?.addEventListener('click',closeDetail);modal?.addEventListener('click',e=>{if(e.target===modal)closeDetail();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
+  for(const c of cards){c.addEventListener('pointerenter',()=>setActive(c));c.addEventListener('pointerleave',()=>{if(!modal||modal.hidden)setActive(null);});c.addEventListener('focus',()=>setActive(c));c.addEventListener('blur',()=>{if(!modal||modal.hidden)setActive(null);});c.addEventListener('click',()=>openDetail(c));}
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width*2-1,-1,1);ty=clamp((e.clientY-r.top)/r.height*2-1,-1,1);},{passive:true});stage.addEventListener('pointerleave',()=>{tx=ty=0;},{passive:true});
+  function paintParticles(t,p,energy){if(!ctx)return;const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);const count=narrow.matches?28:particles.length;for(let i=0;i<count;i++){const q=particles[i],x=((q.x+t*.008*q.s+px*.016+1)%1)*W,y=((q.y-t*.014*q.s+py*.008)%1+1)%1*H;ctx.fillStyle=q.gold?`rgba(232,169,87,${.28+energy*.27})`:`rgba(255,62,43,${.16+energy*.27})`;ctx.beginPath();ctx.arc(x,y,q.r*dpr,0,Math.PI*2);ctx.fill();} // An understated cursor-responsive light trail.
+    if(!narrow.matches&&!reduced.matches){const x=W*(.5+px*.33),y=H*(.5+py*.30);const halo=ctx.createRadialGradient(x,y,0,x,y,W*.16);halo.addColorStop(0,'rgba(255,88,33,.095)');halo.addColorStop(1,'rgba(255,88,33,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);}}
+  function paint(now){frameId=0;const dt=Math.min(.05,last?Math.max(0,(now-last)/1000):.016);last=now;time+=dt;
+    const staticMotion=reduced.matches,mobile=narrow.matches,r=section.getBoundingClientRect();const travel=Math.max(1,r.height-innerHeight);const target=mobile?.52:clamp(-r.top/travel);
+    progress=staticMotion?.52:damp(progress,target,dt,9);px=staticMotion||mobile?0:damp(px,tx,dt,6);py=staticMotion||mobile?0:damp(py,ty,dt,6);
+    const p=progress,formation=smooth(p/.26),exit=smooth((p-.83)/.17),energy=.22+.68*smooth((p-.45)/.34);const phase=Math.min(4,Math.floor(target*5));
+    if(phase!==phaseIndex){phaseIndex=phase;if(phaseEl)phaseEl.textContent=phaseNames[phase];}if(meter)meter.style.width=(Math.max(4,target*100)).toFixed(1)+'%';
+    stage.style.setProperty('--mx',(px*35).toFixed(1)+'px');stage.style.setProperty('--my',(py*25).toFixed(1)+'px');stage.style.setProperty('--wake',(.68+.32*formation).toFixed(3));stage.style.setProperty('--flare',energy.toFixed(3));stage.style.setProperty('--ring-scale',(.84+.18*formation+.12*exit).toFixed(3));stage.style.setProperty('--zoom',staticMotion||mobile?'1':(1+.025*formation-.018*exit).toFixed(3));
+    for(const s of state){const side=s.i<8?-1:1,hover=s.el===active,depth=(s.i%4)*8,orbit=staticMotion||hover?0:Math.sin(time*.68+s.i*1.4),orbitY=staticMotion||hover?0:Math.cos(time*.57+s.i*.94);
+      // A small depth envelope avoids collision while the orbit breathes.
+      const x=staticMotion||mobile?0:side*(-12*(1-formation)+14*exit)+orbit*3+px*(4+depth*.12),y=staticMotion?0:mobile?orbitY*1.4:orbitY*4-10*(1-formation)+py*3,z=hover?36:depth+orbit*5,rot=staticMotion||mobile?0:side*(-2.6+orbit*.7)+px*2;
+      s.x=damp(s.x,x,dt);s.y=damp(s.y,y,dt);s.z=damp(s.z,z,dt);s.rot=damp(s.rot,rot,dt);s.el.style.setProperty('--nx',s.x.toFixed(1)+'px');s.el.style.setProperty('--ny',s.y.toFixed(1)+'px');s.el.style.setProperty('--nz',s.z.toFixed(1)+'px');s.el.style.setProperty('--ry',s.rot.toFixed(2)+'deg');s.el.style.setProperty('--mobile-y',s.y.toFixed(1)+'px');}
+    if(env&&!mobile)env.draw(time,webgl.width,webgl.height,p,px,py,energy);paintParticles(time,p,energy);
+    if(visible&&!document.hidden&&!staticMotion)frameId=requestAnimationFrame(paint);}
+  function requestFrame(){if(!frameId&&visible&&!document.hidden){last=0;frameId=requestAnimationFrame(paint);}}
+  function pause(){if(frameId)cancelAnimationFrame(frameId);frameId=0;last=0;}
+  function setVisible(v){visible=v;section.classList.toggle('tech-visible',v);if(v)requestFrame();else pause();}
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>setVisible(e.isIntersecting)),{threshold:0});io.observe(section);}else setVisible(true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else requestFrame();});narrow.addEventListener('change',resize);reduced.addEventListener('change',requestFrame);addEventListener('scroll',()=>{if(reduced.matches)requestFrame();},{passive:true});
+  return {section,renderer:section.dataset.renderer};
 }

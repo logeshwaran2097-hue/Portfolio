@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="src/styles/finale.css">
 <link rel="stylesheet" href="src/styles/portfolio.css">
 <link rel="stylesheet" href="src/styles/cinematic-sections.css">
+<link rel="stylesheet" href="src/styles/technology-universe.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i class="scroll-progress__bar" id="scrollProgress"></i></div>
@@ -195,33 +196,45 @@
   <!-- ==================================================================== -->
   <!-- SCENE 02 — RESTORED PROCEDURAL WEBGL TECHNOLOGY UNIVERSE             -->
   <!-- ==================================================================== -->
-  <section class="universe" id="universe" aria-labelledby="uniTitle">
-    <div class="universe__pin">
-      <canvas id="uniCanvas" aria-hidden="true"></canvas>
-
-      <header class="universe__title" id="uniTitle">
-        <p class="universe__over">Scene 02</p>
-        <h2 class="universe__name">My Technology<br>Universe</h2>
-        <p class="universe__sub">The Intelligence Behind My Creations.</p>
-      </header>
-
-      <div class="uni-tooltip" id="uniTooltip" role="status" hidden></div>
-
-      <div class="uni-mobile-nav" id="uniMobileNav" role="group" aria-label="Technology groups">
-        <button type="button" class="uni-mobile-nav__btn is-active" data-uni-group="0" aria-pressed="true">All (17)</button>
-        <button type="button" class="uni-mobile-nav__btn" data-uni-group="1" aria-pressed="false">Core &amp; Web</button>
-        <button type="button" class="uni-mobile-nav__btn" data-uni-group="2" aria-pressed="false">AI &amp; Data</button>
+  <section class="universe tech-universe" id="universe" aria-labelledby="uniTitle">
+  <div class="universe__pin tech-stage" id="techStage">
+    <div class="tech-stage__ambient" aria-hidden="true"></div>
+    <canvas class="tech-webgl" id="uniCanvas" aria-hidden="true"></canvas>
+    <canvas class="tech-particles" id="techParticles" aria-hidden="true"></canvas>
+    <div class="tech-stage__grid" aria-hidden="true"></div>
+    <header class="tech-title"><p><span></span> SCENE 03 / TECHNOLOGY UNIVERSE</p><h2 id="uniTitle">MY <em>TECHNOLOGY</em> UNIVERSE</h2><small>THE INTELLIGENCE BEHIND MY CREATIONS.</small></header>
+    <div class="tech-camera" id="techCamera">
+      <div class="tech-energy" aria-hidden="true">
+        <svg viewBox="0 0 1200 740" preserveAspectRatio="none"><defs><linearGradient id="techRed" x1="0" x2="1"><stop stop-color="#fd3825" stop-opacity=".15"/><stop offset=".42" stop-color="#ff332d"/><stop offset="1" stop-color="#ffbd5d" stop-opacity=".1"/></linearGradient><linearGradient id="techGold"><stop stop-color="#c98d32" stop-opacity=".1"/><stop offset=".52" stop-color="#ffe0a2"/><stop offset="1" stop-color="#d45c30" stop-opacity=".15"/></linearGradient></defs>
+        <path class="tech-ribbon tech-ribbon--red" d="M-40 558 C132 705 237 234 449 472 S797 713 1240 350" stroke="url(#techRed)"/>
+        <path class="tech-ribbon tech-ribbon--gold" d="M-20 382 C188 175 298 685 600 586 S948 207 1220 466" stroke="url(#techGold)"/>
+        <path class="tech-ribbon tech-ribbon--fine" d="M0 581 C279 687 274 319 559 557 S953 676 1200 245" stroke="url(#techRed)"/>
+        </svg>
       </div>
-
-      <ul class="sr-only">
-        <li>Python</li><li>C</li><li>Java</li><li>SQL</li>
-        <li>FastAPI</li><li>Flask</li><li>React.js</li><li>Tailwind CSS</li>
-        <li>Retrieval-Augmented Generation (RAG)</li><li>Natural Language Processing (NLP)</li>
-        <li>Large Language Model Applications</li><li>Multi-Agent AI</li>
-        <li>PostgreSQL</li><li>Redis</li><li>Git/GitHub</li><li>Docker</li><li>Vercel</li>
-      </ul>
+      <div class="tech-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tech-floor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tech-character"><img class="tech-character__reflection" src="public/media/Logeshwaran_G_FullBody.webp" alt="" aria-hidden="true"><img class="tech-character__photo" src="public/media/Logeshwaran_G_FullBody.webp" alt="Logeshwaran G in black formal wear"><div class="tech-character__shadow" aria-hidden="true"></div></div>
+      <div class="tech-wing tech-wing--left" aria-label="Programming and software technologies"><button type="button" class="tech-node" data-tech="python" data-category="Programming" data-description="Build AI models, automation and backend services." aria-label="Python — Build AI models, automation and backend services." style="--i:0;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/python.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Python</strong><small>Programming</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="c" data-category="Programming" data-description="Systems programming and memory-aware problem solving." aria-label="C — Systems programming and memory-aware problem solving." style="--i:1;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/c.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>C</strong><small>Programming</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="java" data-category="Programming" data-description="Object-oriented applications and data structures." aria-label="Java — Object-oriented applications and data structures." style="--i:2;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/java.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Java</strong><small>Programming</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="sql" data-category="Data foundations" data-description="Query, model and manage relational data." aria-label="SQL — Query, model and manage relational data." style="--i:3;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/sql.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>SQL</strong><small>Data foundations</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="fastapi" data-category="Backend" data-description="Typed, high-performance Python APIs." aria-label="FastAPI — Typed, high-performance Python APIs." style="--i:4;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/fastapi.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>FastAPI</strong><small>Backend</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="flask" data-category="Backend" data-description="Lightweight web applications and REST endpoints." aria-label="Flask — Lightweight web applications and REST endpoints." style="--i:5;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/flask.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Flask</strong><small>Backend</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="react" data-category="Frontend" data-description="Interactive, component-driven web interfaces." aria-label="React.js — Interactive, component-driven web interfaces." style="--i:6;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/react.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>React.js</strong><small>Frontend</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="tailwind" data-category="Frontend" data-description="Responsive interfaces with utility-first CSS." aria-label="Tailwind CSS — Responsive interfaces with utility-first CSS." style="--i:7;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/tailwind.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Tailwind CSS</strong><small>Frontend</small></span><i aria-hidden="true"></i></button></div>
+      <div class="tech-wing tech-wing--right" aria-label="AI, data and development technologies"><button type="button" class="tech-node" data-tech="rag" data-category="Artificial intelligence" data-description="Retrieve trusted sources and ground generated answers." aria-label="RAG — Retrieve trusted sources and ground generated answers." style="--i:0;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/rag.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>RAG</strong><small>Artificial intelligence</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="nlp" data-category="Artificial intelligence" data-description="Interpret human language, intent and sentiment." aria-label="NLP — Interpret human language, intent and sentiment." style="--i:1;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/nlp.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>NLP</strong><small>Artificial intelligence</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="llm" data-category="Artificial intelligence" data-description="Build language-model assistants and workflows." aria-label="LLM Applications — Build language-model assistants and workflows." style="--i:2;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/llm.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>LLM Applications</strong><small>Artificial intelligence</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="multiagent" data-category="Agentic AI" data-description="Coordinate specialized agents around a shared goal." aria-label="Multi-Agent AI — Coordinate specialized agents around a shared goal." style="--i:3;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/multiagent.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Multi-Agent AI</strong><small>Agentic AI</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="postgres" data-category="Databases" data-description="Reliable relational persistence for modern applications." aria-label="PostgreSQL — Reliable relational persistence for modern applications." style="--i:4;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/postgres.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>PostgreSQL</strong><small>Databases</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="redis" data-category="Databases" data-description="Low-latency caching and session management." aria-label="Redis — Low-latency caching and session management." style="--i:5;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/redis.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Redis</strong><small>Databases</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="github" data-category="Engineering tools" data-description="Version control, branches and collaborative development." aria-label="Git &amp; GitHub — Version control, branches and collaborative development." style="--i:6;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/github.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Git &amp; GitHub</strong><small>Engineering tools</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="docker" data-category="Engineering tools" data-description="Reproducible container-based environments." aria-label="Docker — Reproducible container-based environments." style="--i:7;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/docker.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Docker</strong><small>Engineering tools</small></span><i aria-hidden="true"></i></button>
+<button type="button" class="tech-node" data-tech="vercel" data-category="Engineering tools" data-description="Deploy and operate modern web applications." aria-label="Vercel — Deploy and operate modern web applications." style="--i:8;--side:1"><span class="tech-node__icon"><img src="public/tools/individual/vercel.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Vercel</strong><small>Engineering tools</small></span><i aria-hidden="true"></i></button></div>
     </div>
-  </section>
+    <div class="tech-hud"><div><span class="tech-hud__phase" id="techPhase">01 / ACTIVATION</span><div class="tech-meter" aria-hidden="true"><i id="techMeter"></i></div></div><p id="techReadout" aria-live="polite">17 TECHNOLOGIES / HOVER OR TAP TO EXPLORE</p><a href="#chrono" class="tech-next">NEXT SCENE <span>↓</span></a></div>
+  </div>
+</section>
 
   <!-- Technology Detail Modal -->
   <div class="proj-modal" id="uniModal" role="dialog" aria-modal="true" aria-labelledby="uniModalTitle" hidden>
@@ -267,6 +280,7 @@
         <button type="button" class="chrono__btn" id="chronoNext" aria-label="Next milestone">Next &rarr;</button>
       </div>
     </div>
+  <div class="scene-fallback"><p class="c-eyebrow">My Journey</p><h2 class="c-heading">My Engineering Journey Timeline</h2><div class="compat-grid"><article class="compat-card"><small>2025</small><h3>Beginning My Engineering Journey</h3><p>B.Tech AI &amp; DS · V.S.B. Engineering College · Karur</p></article><article class="compat-card"><small>Phase 02</small><h3>Programming Foundations</h3><p>Python, C, Java, SQL · Data structures · Problem solving</p></article><article class="compat-card"><small>Phase 03</small><h3>Building Real Software</h3><p>Backend and databases · Authentication · AI learning platforms</p></article><article class="compat-card"><small>Phase 04</small><h3>Team AI Thinkers</h3><p>National hackathons · AI and Agentic AI</p></article><article class="compat-card"><small>Phase 05</small><h3>Startup · LB Digital Creations</h3><p>Event websites and invites · Founder</p></article><article class="compat-card"><small>2029 Goal</small><h3>Future AI Engineer</h3><p>Expected graduation · AI engineering · Backend systems</p></article></div></div>
   </section>
 
   <!-- ==================================================================== -->
@@ -350,6 +364,7 @@
       </a>
       <span class="g-label g-label--num" id="galleryNum" aria-hidden="true">04</span>
     </div>
+  <div class="scene-fallback"><p class="c-eyebrow">Project Gallery</p><h2 class="c-heading">Ideas Into Reality</h2><div class="compat-grid compat-projects"><article class="compat-card"><img src="public/assets/projects/quantummentor.webp" alt="" loading="lazy"><small>Prototype</small><h3>QuantumMentor</h3></article><article class="compat-card"><img src="public/assets/projects/config-guard-ai.webp" alt="" loading="lazy"><small>Live App</small><h3>Config-Guard-AI</h3></article><article class="compat-card"><img src="public/assets/projects/resolve-ai.webp" alt="" loading="lazy"><small>Live App</small><h3>Resolve-AI · CX Dispute Platform</h3></article><article class="compat-card"><img src="public/assets/projects/one-click.webp" alt="" loading="lazy"><small>Live App</small><h3>One-Click Security Scanner</h3></article><article class="compat-card"><img src="public/assets/projects/qb-studio.webp" alt="" loading="lazy"><small>In Development</small><h3>QB-Studio</h3></article><article class="compat-card"><img src="public/assets/projects/online-examination.webp" alt="" loading="lazy"><small>Academic Build</small><h3>Online Examination System</h3></article><article class="compat-card"><img src="public/assets/projects/ai-robo-twin.webp" alt="" loading="lazy"><small>Concept</small><h3>AI Robo Twin</h3></article><article class="compat-card"><img src="public/assets/projects/lb-digital-creations.webp" alt="" loading="lazy"><small>Startup · Live</small><h3>LB Digital Creations</h3></article></div><p class="compat-links"><a class="btn-cinematic btn-cinematic--primary" href="#projects-showcase">Explore project details</a> <a class="btn-cinematic btn-cinematic--outline" href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">View GitHub</a></p></div>
   </section>
 
   <section class="c-sec" id="projects-showcase" aria-labelledby="projShowcaseTitle">

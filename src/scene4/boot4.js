@@ -125,6 +125,7 @@ export async function initGallery() {
     preloadAsset('public/projects/person_back.png'),
     ...CARDS.map((c) => preloadAsset(c.image)),
   ]);
+  section.classList.add('has-webgl');
   person.src = 'public/projects/person_back.png';
   person.dataset.face = 'back';
   section.classList.add('is-labels', 'is-live', 'is-set');

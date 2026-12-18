@@ -1,0 +1,8 @@
+/.claude/
+/assets_src/
+/docs/
+/tools/
+/*.jpg
+/*.pdf
+/*.mp4
+/README.md

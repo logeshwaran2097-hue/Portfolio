@@ -1170,3 +1170,20 @@
     scroll-snap-align: center;
   }
 }
+
+/* Progressive enhancement: content remains available when WebGL2 cannot start,
+   errors during loading, or loses its context. No placeholder depends on a missing image. */
+.scene-fallback {display:none; max-width:1240px; width:100%; margin:0 auto; padding:clamp(3.5rem,8vw,7rem) clamp(1.25rem,5vw,4rem); color:#fff; position:relative; z-index:3;}
+:is(.universe,.chrono,.gallery):is(:not(.has-webgl),.is-fallback) {height:auto; min-height:0; background:radial-gradient(ellipse at 50% 10%, #350808, #050505 75%); border-top:1px solid rgba(255,32,32,.22);}
+:is(.universe,.chrono,.gallery):is(:not(.has-webgl),.is-fallback) > :is(.universe__pin,.chrono__pin,.gallery__pin) {display:none;}
+:is(.universe,.chrono,.gallery):is(:not(.has-webgl),.is-fallback) > .scene-fallback {display:block;}
+.universe.is-fallback::after {display:none;}
+.compat-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:1rem; margin-top:2rem;}
+.compat-card {border:1px solid rgba(255,48,48,.32); border-radius:12px; background:linear-gradient(135deg,#190b0b,#090909); padding:1.2rem; min-width:0;}
+.compat-card h3 {font-family:Oswald,sans-serif; font-size:1.24rem; color:#fff; margin:.6rem 0;}
+.compat-card p {font-size:.9rem; line-height:1.6;color:#c5c5c5; margin:.5rem 0 0;}
+.compat-card small {font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:#d4af37;}
+.compat-skills img {width:52px;height:52px;object-fit:contain;display:block;}
+.compat-projects img {width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:7px; display:block; margin-bottom:1rem;}
+.compat-links {display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem;}
+html:not(.js-ready) .c-reveal {opacity:1;transform:none;}

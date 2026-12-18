@@ -17,16 +17,21 @@ const app = {
 
 async function main() {
   initPortfolioSections();
+  root.classList.add('js-ready');
 
   // Reveal navigation & staggered hero bookend immediately (0-1.8s)
   root.classList.remove('is-booting');
   root.classList.add('is-header', 'is-settled');
 
   initHeroBookendStage();
+  for (const id of ['universe', 'chrono', 'gallery']) {
+    const section = document.getElementById(id);
+    section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));
+  }
 
-  initUniverse().catch((e) => console.warn('[logesh] universe:', e.message));
-  initChrono().catch((e) => console.warn('[logesh] chrono:', e.message));
-  initGallery().catch((e) => console.warn('[logesh] gallery:', e.message));
+  initUniverse().catch((e) => { document.getElementById('universe')?.classList.add('is-fallback'); console.warn('[logesh] universe:', e.message); });
+  initChrono().catch((e) => { document.getElementById('chrono')?.classList.add('is-fallback'); console.warn('[logesh] chrono:', e.message); });
+  initGallery().catch((e) => { document.getElementById('gallery')?.classList.add('is-fallback'); console.warn('[logesh] gallery:', e.message); });
   initFinale().catch((e) => console.warn('[logesh] finale:', e.message));
 }
 
@@ -136,10 +141,10 @@ function initHeroBookendStage() {
 
   // Smooth reversible scroll transition into About Me
   const updateHeroFade = () => {
-    const h = Math.max(1, window.innerHeight);
-    const fade = Math.max(0, Math.min(1, 1 - (window.scrollY - h * 0.12) / (h * 0.42)));
-    heroWrap.style.opacity = fade.toFixed(3);
-    const visible = fade > 0.01;
+    // Keep the fixed hero visible until the opaque About section covers it.
+    const about = document.getElementById('about');
+    const visible = !about || about.getBoundingClientRect().top > 0;
+    heroWrap.style.opacity = '1';
     heroWrap.style.visibility = visible ? '' : 'hidden';
     app.heroOnScreen = visible;
     if (visible && !reduced && !app.rafId) {
