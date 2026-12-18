@@ -1,0 +1,32 @@
+/* V4: keep existing cinematic layouts, give each chapter a distinct black-suit portrait. */
+.scene-pose { margin: 0; display: grid; place-items: end center; pointer-events: none; isolation: isolate; position: relative; overflow: hidden; }
+.scene-pose::before { content: ""; position: absolute; inset: 3% 0 -12%; z-index: -1; background: radial-gradient(ellipse at 50% 56%, #d8b17c28 0, #d8b17c07 40%, transparent 68%); }
+.scene-pose img { width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 10px 20px #0007); }
+.pose-heading { position:relative; min-height:clamp(140px,15vw,220px); padding-right:clamp(145px,23vw,300px); display:flow-root; }
+.pose-heading > .scene-pose { position:absolute; right:0; bottom:0; width:clamp(125px,19vw,245px); height:100%; max-height:240px; }
+.pose-heading .scene-pose--journey img {height:96%;object-fit:contain;}
+.pose-heading .scene-pose--network img {object-position:center bottom;}
+#gallery .premium-gallery__heading.pose-heading{display:flex;align-items:flex-end;min-height:clamp(140px,15vw,220px);flex-wrap:wrap}
+#gallery .premium-gallery__heading.pose-heading>.scene-pose{width:clamp(125px,19vw,245px)}
+#projects-showcase .pose-heading,#professional-network .pose-heading { margin-bottom:clamp(16px,3vw,35px); }
+#entrepreneurship .lbdc-device-stage { position:relative; }
+#entrepreneurship .scene-pose--startup { height:clamp(160px,19vw,270px);width:100%;max-width:100%;margin:0 auto 12px; }
+#education .edu-portrait-v3__frame { height:clamp(420px,43vw,680px); }
+#education .edu-portrait-v3__frame img{height:96%;width:95%;object-fit:contain;object-position:center;transform:translate3d(var(--pan-x,0px),0,0);}
+#education .edu-portrait-v3__frame { background:radial-gradient(ellipse at 50% 42%,#aa92704d,#29333c 43%,#0e171e 90%); }
+#education .edu-portrait-v3__orbit { opacity:.65; }
+#education .edu-portrait-v3__sweep { opacity:.65; }
+#universe .tech-character__photo {aspect-ratio:auto;object-fit:contain;}
+.scene-portrait-credit { text-align:right;font-size:0.7rem;color:#c1b4a1; margin:.75rem 0 .35rem;padding:0 1rem; }
+@media(max-width:720px){
+ .pose-heading{min-height:130px;padding-right:clamp(90px,30vw,150px);}
+ .pose-heading>.scene-pose,#gallery .premium-gallery__heading.pose-heading>.scene-pose{width:clamp(86px,28vw,145px);max-height:170px;}
+ .pose-heading h2 { overflow-wrap:anywhere; }
+ #gallery .premium-gallery__heading.pose-heading{min-height:130px;align-items:flex-start;gap:10px;}
+ #gallery .premium-gallery__heading.pose-heading .btn-cinematic{white-space:normal;}
+ #education .edu-portrait-v3__frame{height:clamp(365px,120vw,540px);}
+ #entrepreneurship .scene-pose--startup{height:180px;}
+ .scene-portrait-credit{text-align:center;}
+}
+@media(max-width:380px){.pose-heading{padding-right:90px}.pose-heading>.scene-pose{width:82px}.pose-heading h2{font-size:clamp(1.9rem,8vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){.scene-pose img{animation:none!important;transition:none!important;transform:none!important;}}
