@@ -4,6 +4,7 @@ import { initChrono } from './scene3/boot3.js';
 import { initGallery } from './scene4/boot4.js';
 import { initFinale } from './scene6/boot6.js';
 import { initPortfolioSections } from './sections.js';
+import { initLuxuryIntro, initLuxuryChapters } from './scene/luxuryIntro.js';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -24,6 +25,8 @@ async function main() {
   root.classList.add('is-header', 'is-settled');
 
   initHeroBookendStage();
+  initLuxuryIntro(reduced);
+  initLuxuryChapters(reduced);
   for (const id of ['universe', 'chrono', 'gallery']) {
     const section = document.getElementById(id);
     section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));

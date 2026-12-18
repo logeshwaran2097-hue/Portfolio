@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="src/styles/technology-universe.css">
 <link rel="stylesheet" href="src/styles/journey-cinematic.css">
 <link rel="stylesheet" href="src/styles/scene-isolation.css">
+<link rel="stylesheet" href="src/styles/luxury-motion.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i class="scroll-progress__bar" id="scrollProgress"></i></div>
@@ -86,13 +87,26 @@
   </header>
 
   <section class="hero-bookend" id="heroBookend" aria-label="Introduction">
+    <div class="lux-stage" aria-hidden="true">
+      <div class="lux-room"><div class="lux-room__wall"></div><div class="lux-room__floor"></div><div class="lux-room__threshold"></div></div>
+      <div class="lux-stage__frame"></div><div class="lux-stage__light"></div>
+      <div class="lux-stage__caption"><span>LG</span><i></i><span>THE DIGITAL EXPERIENCE</span></div>
+    </div>
+    <div class="lux-opening" id="luxOpening" aria-hidden="true" hidden>
+      <div class="lux-gate lux-gate--left"><div class="lux-gate__panel"><i></i><b>LG</b><i></i></div></div>
+      <div class="lux-gate lux-gate--right"><div class="lux-gate__panel"><i></i><b>LG</b><i></i></div></div>
+      <div class="lux-opening__title"><span>AN IMMERSIVE PORTFOLIO</span><strong>WELCOME TO<br><em>MY WORLD</em></strong><small>LOGESHWARAN G &middot; CHAPTER 01</small></div>
+      <div class="lux-opening__rail"><i></i></div>
+    </div>
+    <button type="button" id="luxSkip" class="lux-control lux-control--skip" hidden>Skip intro <span>››</span></button>
     <div class="hero-bookend__grid">
       <div class="hero-bookend__left">
-        <p class="c-eyebrow hero-anim" style="--d:0.1s;">WELCOME TO MY DIGITAL UNIVERSE</p>
+        <p class="c-eyebrow hero-anim lux-welcome-label" style="--d:0.1s;">WELCOME TO MY WORLD <span>01 / INTRODUCTION</span></p>
         <h2 class="fin-stage__headline hero-bookend__title">
           <span class="fin-line"><span>I&rsquo;M</span></span>
           <span class="fin-line hero-bookend__name-line"><span class="fin-stage__gold hero-bookend__name">LOGESHWARAN G</span></span>
         </h2>
+        <div class="lux-founder hero-anim" style="--d:0.35s;"><span>FOUNDER OF</span><a href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">LB DIGITAL CREATIONS <i>↗</i></a></div>
         <p class="hero-bookend__roles hero-anim" style="--d:0.45s;">
           <span>AI DEVELOPER</span>
           <span>BACKEND DEVELOPER</span>
@@ -119,10 +133,19 @@
 
       <div class="hero-bookend__right">
 
-        <img class="fin-stage__char hero-bookend__char" id="homeChar" src="public/media/Logeshwaran_G_FullBody.webp" alt="Full-body cinematic character of Logeshwaran G in black formal suit" decoding="async">
+        <div class="lux-portrait-track" id="luxPortraitTrack">
+          <div class="lux-portrait-rig" aria-hidden="true">
+            <img class="lux-limb lux-limb--left" src="public/media/Logeshwaran_G_FullBody.webp" alt="">
+            <img class="lux-limb lux-limb--right" src="public/media/Logeshwaran_G_FullBody.webp" alt="">
+            <img class="lux-limb lux-limb--body" src="public/media/Logeshwaran_G_FullBody.webp" alt="">
+          </div>
+          <img class="fin-stage__char hero-bookend__char" id="homeChar" src="public/media/Logeshwaran_G_FullBody.webp" alt="Full-body cinematic character of Logeshwaran G in black formal suit" decoding="async" fetchpriority="high">
+          <div class="lux-portrait-ground" aria-hidden="true"></div>
+          <div class="lux-portrait-index" aria-hidden="true"><span>01</span><i></i><span>THE FOUNDER</span></div>
+        </div>
       </div>
     </div>
-    <a class="hero-bookend__scroll" href="#about" aria-label="Scroll to About Me">SCROLL TO EXPLORE &darr;</a>
+    <div class="lux-bottom-controls"><button type="button" id="luxReplay" class="lux-control">↻ Replay opening</button><a class="hero-bookend__scroll" href="#about" aria-label="Scroll to About Me">SCROLL TO EXPLORE &darr;</a><span class="lux-bottom-controls__chapter" aria-hidden="true">01 / EXPERIENCE</span></div>
   </section>
 
   <nav class="menu" id="menu" aria-label="Primary, expanded" hidden>
@@ -158,7 +181,7 @@
   <!-- ==================================================================== -->
   <!-- ABOUT ME SECTION                                                     -->
   <!-- ==================================================================== -->
-  <section class="c-sec" id="about" aria-labelledby="aboutTitle">
+  <section class="c-sec" id="about" data-chapter="02" data-chapter-label="BEYOND THE CODE" aria-labelledby="aboutTitle">
     <div class="c-wrap">
       <div class="about-stage c-reveal">
         <div class="about-figure">
@@ -199,7 +222,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 02 — RESTORED PROCEDURAL WEBGL TECHNOLOGY UNIVERSE             -->
   <!-- ==================================================================== -->
-  <section class="universe tech-universe" id="universe" aria-labelledby="uniTitle">
+  <section class="universe tech-universe" id="universe" data-chapter="03" data-chapter-label="TECHNOLOGY UNIVERSE" aria-labelledby="uniTitle">
   <div class="universe__pin tech-stage" id="techStage">
     <div class="tech-stage__ambient" aria-hidden="true"></div>
     <canvas class="tech-webgl" id="uniCanvas" aria-hidden="true"></canvas>
@@ -250,7 +273,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 03 — TIME MACHINE / MY JOURNEY                                 -->
   <!-- ==================================================================== -->
-  <section class="chrono journey-cinema" id="chrono" aria-labelledby="chronoTitle">
+  <section class="chrono journey-cinema" id="chrono" data-chapter="04" data-chapter-label="ENGINEERING JOURNEY" aria-labelledby="chronoTitle">
  <div class="chrono__pin journey-stage" id="journeyStage" aria-label="Interactive Engineering Journey Timeline">
   <div class="journey-room" aria-hidden="true"></div><canvas id="journeyParticles" aria-hidden="true"></canvas><div class="journey-floor" aria-hidden="true"><i></i><i></i><i></i></div>
   <header class="journey-heading"><p><i></i> THE TIME MACHINE &nbsp; / &nbsp; 2025—2029</p><h2 id="chronoTitle" aria-label="My Engineering Journey Timeline"><span class="journey-word"><span class="journey-letter" style="--letter:0" aria-hidden="true">M</span><span class="journey-letter" style="--letter:1" aria-hidden="true">Y</span></span> <span class="journey-word"><span class="journey-letter" style="--letter:3" aria-hidden="true">E</span><span class="journey-letter" style="--letter:4" aria-hidden="true">N</span><span class="journey-letter" style="--letter:5" aria-hidden="true">G</span><span class="journey-letter" style="--letter:6" aria-hidden="true">I</span><span class="journey-letter" style="--letter:7" aria-hidden="true">N</span><span class="journey-letter" style="--letter:8" aria-hidden="true">E</span><span class="journey-letter" style="--letter:9" aria-hidden="true">E</span><span class="journey-letter" style="--letter:10" aria-hidden="true">R</span><span class="journey-letter" style="--letter:11" aria-hidden="true">I</span><span class="journey-letter" style="--letter:12" aria-hidden="true">N</span><span class="journey-letter" style="--letter:13" aria-hidden="true">G</span></span> <span class="journey-word"><span class="journey-letter" style="--letter:15" aria-hidden="true">J</span><span class="journey-letter" style="--letter:16" aria-hidden="true">O</span><span class="journey-letter" style="--letter:17" aria-hidden="true">U</span><span class="journey-letter" style="--letter:18" aria-hidden="true">R</span><span class="journey-letter" style="--letter:19" aria-hidden="true">N</span><span class="journey-letter" style="--letter:20" aria-hidden="true">E</span><span class="journey-letter" style="--letter:21" aria-hidden="true">Y</span></span> <span class="journey-word"><span class="journey-letter" style="--letter:23" aria-hidden="true">T</span><span class="journey-letter" style="--letter:24" aria-hidden="true">I</span><span class="journey-letter" style="--letter:25" aria-hidden="true">M</span><span class="journey-letter" style="--letter:26" aria-hidden="true">E</span><span class="journey-letter" style="--letter:27" aria-hidden="true">L</span><span class="journey-letter" style="--letter:28" aria-hidden="true">I</span><span class="journey-letter" style="--letter:29" aria-hidden="true">N</span><span class="journey-letter" style="--letter:30" aria-hidden="true">E</span></span></h2><small>SIX MILESTONES. ONE JOURNEY FORWARD.</small></header>
@@ -271,7 +294,7 @@
   <!-- ==================================================================== -->
   <!-- EDUCATION SECTION                                                    -->
   <!-- ==================================================================== -->
-  <section class="c-sec c-sec--alt" id="education" aria-labelledby="eduTitle">
+  <section class="c-sec c-sec--alt" id="education" data-chapter="05" data-chapter-label="ACADEMIC FOUNDATION" aria-labelledby="eduTitle">
     <div class="c-wrap">
       <p class="c-eyebrow c-reveal">Scene 04 &middot; Academic Foundation</p>
       <h2 class="c-heading c-reveal" id="eduTitle">The Foundation of My Future</h2>
@@ -321,7 +344,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 04 — FLOATING PROJECT GALLERY (WEBGL) + IDEAS INTO REALITY     -->
   <!-- ==================================================================== -->
-  <section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+  <section class="gallery" id="gallery" data-chapter="06" data-chapter-label="PROJECT EXHIBITION" aria-labelledby="galleryTitle">
     <div class="gallery__pin">
       <canvas id="galleryStage" aria-hidden="true"></canvas>
 
@@ -351,7 +374,7 @@
   <div class="scene-fallback"><p class="c-eyebrow">Project Gallery</p><h2 class="c-heading">Ideas Into Reality</h2><div class="compat-grid compat-projects"><article class="compat-card"><img src="public/assets/projects/quantummentor.webp" alt="" loading="lazy"><small>Prototype</small><h3>QuantumMentor</h3></article><article class="compat-card"><img src="public/assets/projects/config-guard-ai.webp" alt="" loading="lazy"><small>Live App</small><h3>Config-Guard-AI</h3></article><article class="compat-card"><img src="public/assets/projects/resolve-ai.webp" alt="" loading="lazy"><small>Live App</small><h3>Resolve-AI · CX Dispute Platform</h3></article><article class="compat-card"><img src="public/assets/projects/one-click.webp" alt="" loading="lazy"><small>Live App</small><h3>One-Click Security Scanner</h3></article><article class="compat-card"><img src="public/assets/projects/qb-studio.webp" alt="" loading="lazy"><small>In Development</small><h3>QB-Studio</h3></article><article class="compat-card"><img src="public/assets/projects/online-examination.webp" alt="" loading="lazy"><small>Academic Build</small><h3>Online Examination System</h3></article><article class="compat-card"><img src="public/assets/projects/ai-robo-twin.webp" alt="" loading="lazy"><small>Concept</small><h3>AI Robo Twin</h3></article><article class="compat-card"><img src="public/assets/projects/lb-digital-creations.webp" alt="" loading="lazy"><small>Startup · Live</small><h3>LB Digital Creations</h3></article></div><p class="compat-links"><a class="btn-cinematic btn-cinematic--primary" href="#projects-showcase">Explore project details</a> <a class="btn-cinematic btn-cinematic--outline" href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">View GitHub</a></p></div>
   </section>
 
-  <section class="c-sec" id="projects-showcase" aria-labelledby="projShowcaseTitle">
+  <section class="c-sec" id="projects-showcase" data-chapter="07" data-chapter-label="FEATURED PROJECTS" aria-labelledby="projShowcaseTitle">
 
     <div class="c-wrap">
       <p class="c-eyebrow c-reveal">Scene 06 &middot; Featured Projects</p>
@@ -374,7 +397,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 07 — THE INNOVATION ARENA (BEYOND THE CLASSROOM)               -->
   <!-- ==================================================================== -->
-  <section class="c-sec c-sec--alt" id="experience" aria-labelledby="expTitle">
+  <section class="c-sec c-sec--alt" id="experience" data-chapter="08" data-chapter-label="INNOVATION ARENA" aria-labelledby="expTitle">
     <div class="c-wrap" style="max-width: 1360px;">
       <p class="c-eyebrow c-reveal">Scene 07 &middot; The Innovation Arena</p>
       <h2 class="c-heading c-reveal" id="expTitle">Beyond the Classroom</h2>
@@ -477,7 +500,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 08 — ENTREPRENEURSHIP — LB DIGITAL CREATIONS STUDIO            -->
   <!-- ==================================================================== -->
-  <section class="c-sec" id="research" aria-labelledby="researchTitle">
+  <section class="c-sec" id="research" data-chapter="09" data-chapter-label="RESEARCH" aria-labelledby="researchTitle">
     <div class="c-wrap research-grid">
       <div class="c-reveal"><p class="c-eyebrow">Research &amp; Technical Presentation</p><h2 id="researchTitle" class="c-heading">Research Into Reality</h2><p class="c-lead">AI Safety Surveillance</p><p class="c-lead">Exploring computer vision for workplace safety and protective equipment monitoring.</p><div class="research-label">PAPER PRESENTATION · COMPUTER VISION</div></div>
       <figure class="research-blueprint c-reveal" aria-label="Illustrative AI safety surveillance architecture">
@@ -489,7 +512,7 @@
       </figure>
     </div>
   </section>
-  <section class="c-sec" id="entrepreneurship" aria-labelledby="lbdcTitle">
+  <section class="c-sec" id="entrepreneurship" data-chapter="10" data-chapter-label="THE FOUNDER" aria-labelledby="lbdcTitle">
     <div class="c-wrap">
       <div class="lbdc-stage c-reveal">
         <div class="lbdc-studio">
@@ -540,7 +563,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 09 — ALGORITHM INTELLIGENCE UNIVERSE & IDENTITY NETWORK        -->
   <!-- ==================================================================== -->
-  <section class="c-sec c-sec--alt" id="problem-solving" aria-labelledby="psTitle">
+  <section class="c-sec c-sec--alt" id="problem-solving" data-chapter="11" data-chapter-label="ALGORITHM INTELLIGENCE" aria-labelledby="psTitle">
     <div class="c-wrap">
       <div class="ps-stage c-reveal">
         <div>
@@ -638,7 +661,7 @@
   <!-- ==================================================================== -->
   <!-- SCENE 10 — FUTURISTIC CONTACT CENTRE                                 -->
   <!-- ==================================================================== -->
-  <section class="c-sec" id="contact" aria-labelledby="contactTitle">
+  <section class="c-sec" id="contact" data-chapter="12" data-chapter-label="CONNECT" aria-labelledby="contactTitle">
     <div class="c-wrap">
       <p class="c-eyebrow c-reveal">Scene 10 &middot; Communication Centre</p>
       <h2 class="c-heading c-reveal" id="contactTitle">Let&rsquo;s Connect</h2>
