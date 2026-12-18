@@ -316,7 +316,7 @@ html.world-ready #professional-network,#professional-network{background:radial-g
   #home .hdr__mark .mark-word{font-size:clamp(.6rem,3vw,.85rem);white-space:nowrap}
   #home .hdr__actions{flex:none;margin-left:auto}
   #home .hdr__cta{font-size:clamp(.55rem,2.45vw,.7rem);min-height:40px;padding:7px 8px;white-space:nowrap;text-align:center}
-  #home .hdr__burger{margin-left:0;min-width:44px;min-height:44px;place-content:center}
+  #home .hdr__burger{margin-left:0;min-width:44px;min-height:44px;display:grid;grid-template-columns:1fr;grid-auto-flow:row;justify-items:center;align-content:center;gap:5px}
   #home .hero-bookend__grid,#home .hero-bookend__left,#fin .fin-stage__left{min-width:0;max-width:100%}
   /* Tie the architectural photo's floor to the phone portrait height, not
      the variable height of the entire hero's multi-line content. */
@@ -329,6 +329,8 @@ html.world-ready #professional-network,#professional-network{background:radial-g
   #home .fin-stage__strip>div span,#fin .fin-stage__strip>div span{overflow-wrap:anywhere}
   .premium-project:active,.profile-tile:active{scale:.985}
   .mobile-dock a,.mobile-dock button{touch-action:manipulation}
+  #entrepreneurship .lbdc-studio{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+  #entrepreneurship .lbdc-studio>*{min-width:0;max-width:100%}
   #universe .tech-node__copy{min-width:0}
   #universe .tech-node small{overflow-wrap:anywhere}
   .world-museum__controls{flex-wrap:wrap;justify-content:center}
