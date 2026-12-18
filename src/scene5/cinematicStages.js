@@ -1,13 +1,11 @@
-import {initAlgorithmLab} from './algorithmLab.js';
 const NS='http://www.w3.org/2000/svg';
 const svg=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;};
 export function initCinematicStages(reduced=false){
-  initArena(reduced);initIdentity(reduced);initAlgorithmLab(reduced);
+  initArena(reduced);initIdentity(reduced);
   const sections=[...document.querySelectorAll('main > section, #home, #fin')];
   const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>target.classList.toggle('scene-active',isIntersecting)),{threshold:0});
   sections.forEach(s=>observer.observe(s));
   if(reduced)return;
-  document.querySelectorAll('#contact .btn-cinematic').forEach(b=>magnetic(b));
   const edu=document.querySelector('#education'),portrait=edu?.querySelector('.edu-portrait img');
   const educationNodes=[...edu.querySelectorAll('.edu-node')];
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('node-revealed');io.unobserve(e.target);}}),{threshold:.15});

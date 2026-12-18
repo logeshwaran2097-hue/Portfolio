@@ -118,3 +118,80 @@ html.lux-intro-active .desktop-chapter-rail,html.lux-intro-active .mobile-dock{v
  #home.lux-intro-gentle .lux-gate{animation:none!important;translate:none!important}
  #home.lux-intro-gentle .lux-opening__title{animation:none!important;opacity:1!important;visibility:visible!important}
 }
+/* The opening is strictly sequenced: doors, individual glyphs, walk-in,
+   identity, founder, details. The final scene mirrors the same architecture. */
+.lux-opening .lux-gate--left{animation:lux-gate-left 1.25s .08s cubic-bezier(.62,.03,.2,1) both}
+.lux-opening .lux-gate--right{animation:lux-gate-right 1.25s .08s cubic-bezier(.62,.03,.2,1) both}
+.lux-opening .lux-opening__title{animation:lux-title-sequence 3.25s both;background:transparent}
+@keyframes lux-title-sequence{0%,26%{opacity:0;visibility:hidden;transform:translateY(9px)}35%,81%{opacity:1;visibility:visible;transform:none}100%{opacity:0;visibility:hidden;transform:translateY(-12px)}}
+.lux-opening .lux-opening__title strong{font-size:clamp(2.25rem,6.8vw,6.7rem);line-height:.96;margin:.38em 0}
+.lux-letter-line{display:block;line-height:1.08}
+.lux-letter-word{display:inline-block;white-space:nowrap;margin-right:.24em}
+.lux-letter-word:last-child{margin-right:0}
+.lux-letter{display:inline-block;opacity:0;transform:translateY(.42em) rotateX(-40deg);filter:blur(3px)}
+#home.lux-intro-running .lux-letter{animation:lux-glyph .44s cubic-bezier(.16,.85,.2,1) both;animation-delay:calc(1.05s + var(--letter-i)*.035s)}
+@keyframes lux-glyph{from{opacity:0;transform:translateY(.42em) rotateX(-40deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.lux-opening .lux-opening__rail i{animation-duration:7.05s}
+#home.lux-intro-running .lux-portrait-track{animation:lux-approach-exact 2.35s 3.05s cubic-bezier(.24,.65,.2,1) both}
+@keyframes lux-approach-exact{0%{opacity:0;transform:translate3d(-57%,0,-340px) scale(.52)}15%{opacity:1}70%{transform:translate3d(-7%,-1%,0) scale(.95)}100%{opacity:1;transform:none}}
+#home.lux-intro-running[data-intro-phase="doors"] .lux-portrait-rig,#home.lux-intro-running[data-intro-phase="welcome"] .lux-portrait-rig,#home.lux-intro-running[data-intro-phase="approach"] .lux-portrait-rig{visibility:visible}
+#home.lux-intro-running[data-intro-phase="doors"] #homeChar,#home.lux-intro-running[data-intro-phase="welcome"] #homeChar,#home.lux-intro-running[data-intro-phase="approach"] #homeChar{opacity:0}
+#home.lux-intro-running .lux-limb--left{animation:lux-stride .57s 3.05s 4 alternate ease-in-out both}
+#home.lux-intro-running .lux-limb--right{animation:lux-stride .57s 3.05s 4 alternate-reverse ease-in-out both}
+#home.lux-intro-running .lux-portrait-rig{animation:lux-step-bob .57s 3.05s 4 ease-in-out both}
+#home.lux-intro-running .hero-bookend__left{animation:lux-identity-show .7s 5.35s both cubic-bezier(.15,.8,.2,1)}
+#home.lux-intro-running .hero-bookend__name-line>span{animation:lux-name-show .9s 5.4s both cubic-bezier(.15,.8,.2,1)!important}
+#home.lux-intro-running .lux-founder{animation:lux-founder-show .55s 5.85s both}
+#home.lux-intro-running .hero-bookend__roles{animation:heroRiseIn .55s 6.0s both}
+#home.lux-intro-running .fin-stage__sub{animation:heroRiseIn .55s 6.1s both}
+#home.lux-intro-running .fin-stage__strip{animation:heroRiseIn .55s 6.2s both}
+#home.lux-intro-running .fin-stage__actions{animation:heroRiseIn .55s 6.3s both}
+#home.lux-intro-running .hdr{animation:lux-header .55s 5.7s both}
+#professional-network .id-network>h3{margin-top:1.5rem!important}
+#professional-network .id-net-core{border-color:#b69259}
+#professional-network .id-node{background:#13110e;border-color:#5b4930}
+#professional-network .id-node:hover,#professional-network .id-node:focus-visible{border-color:#e8c083;box-shadow:0 12px 25px #0007}
+#fin.lux-finale{isolation:isolate;min-height:100svh;padding-top:clamp(4rem,9vh,7rem);overflow:clip}
+#fin.lux-finale .lux-stage{height:min(100%,100svh)}
+#fin.lux-finale .fin-stage__wrap{position:relative;z-index:2}
+#fin.lux-finale .fin-stage__grid{min-height:clamp(520px,76vh,700px)}
+#fin.lux-finale .fin-stage__headline{font-family:Anton,sans-serif}
+#fin.lux-finale .fin-stage__gold{background:linear-gradient(100deg,#f9e8c5,#b68a4d,#f6dca9);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#fin.lux-finale .fin-stage__char{height:clamp(340px,66vh,660px);max-height:none;width:auto;filter:brightness(1.08) contrast(1.04);object-fit:contain}
+#fin .lux-finale__curtain{position:absolute;inset:0 0 auto;height:100svh;z-index:8;perspective:1200px;pointer-events:none;visibility:hidden}
+#fin .lux-finale__door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#0d0b08 0 22px,#211b12 22px 23px);border:1px solid #b89355;box-shadow:inset 0 0 0 30px #0c0b09,inset 0 0 0 31px #4b3a23}
+#fin .lux-finale__door--left{left:0;transform-origin:left}
+#fin .lux-finale__door--right{right:0;transform-origin:right}
+#fin.is-on .lux-finale__curtain{animation:lux-finale-clear 2.55s both}
+#fin.is-on .lux-finale__door--left{animation:lux-gate-left 1.25s .1s both}
+#fin.is-on .lux-finale__door--right{animation:lux-gate-right 1.25s .1s both}
+#fin .lux-finale__farewell{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;gap:10px;color:#d5ae77}
+#fin .lux-finale__farewell>span,#fin .lux-finale__farewell>small{font:11px Oswald,sans-serif;letter-spacing:.25em}
+#fin .lux-finale__farewell strong{font:500 clamp(3rem,9vw,8rem) 'Bodoni Moda',Georgia,serif;color:#f6e5c6}
+#fin.is-on .lux-finale__farewell .lux-letter{animation:lux-glyph .45s both;animation-delay:calc(.7s + var(--letter-i)*.055s)}
+@keyframes lux-finale-clear{0%,70%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}
+#fin.is-on .fin-stage__grid{animation:lux-finale-content .8s 1.65s both}
+@keyframes lux-finale-content{from{opacity:0;translate:0 10px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:900px){
+ .lux-opening .lux-gate--left{animation:mobile-gate-up 1.15s .08s both cubic-bezier(.65,.03,.16,1)}
+ .lux-opening .lux-gate--right{animation:mobile-gate-down 1.15s .08s both cubic-bezier(.65,.03,.16,1)}
+ .lux-opening .lux-opening__title strong{font-size:clamp(2rem,10.5vw,4rem)}
+ #home.lux-intro-running .lux-portrait-track{animation:mobile-portrait-arrival 2.35s 3.05s both cubic-bezier(.22,.8,.2,1)}
+ #fin.lux-finale{padding:3.5rem 1rem 1.25rem}
+ #fin.lux-finale .fin-stage__grid{min-height:0;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ #fin.lux-finale .fin-stage__right{order:-1;min-height:0;justify-content:center}
+ #fin.lux-finale .fin-stage__char{height:clamp(250px,38vh,365px)}
+ #fin.lux-finale .fin-stage__headline{font-size:clamp(2.3rem,8.5vw,4rem)}
+ #fin .lux-finale__door--left{top:0;bottom:auto;width:100%;height:50%;transform-origin:top}
+ #fin .lux-finale__door--right{top:auto;bottom:0;width:100%;height:50%;transform-origin:bottom}
+ #fin.is-on .lux-finale__door--left{animation:mobile-gate-up 1.1s .1s both}
+ #fin.is-on .lux-finale__door--right{animation:mobile-gate-down 1.1s .1s both}
+}
+@media(prefers-reduced-motion:reduce){
+ #home.lux-intro-gentle .lux-letter{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ #home.lux-intro-gentle .lux-opening .lux-gate{animation:none!important;opacity:1!important}
+ #fin .lux-finale__curtain{display:none!important}
+ #fin.is-on .fin-stage__grid{animation:none!important;opacity:1!important}
+}
+/* Complete the door movement before the first glyph appears. */
+.lux-opening .lux-gate--left,.lux-opening .lux-gate--right{animation-duration:.95s}

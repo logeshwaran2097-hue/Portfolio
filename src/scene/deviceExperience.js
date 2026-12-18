@@ -1,5 +1,5 @@
 // The same source content, two intentionally different ways to explore it.
-const CHAPTERS=[['home','01','Introduction'],['about','02','About me'],['universe','03','Skills'],['chrono','04','Engineering journey'],['education','05','Education'],['gallery','06','Project exhibition'],['projects-showcase','07','Featured projects'],['experience','08','Hackathons'],['research','09','Research'],['entrepreneurship','10','My startup'],['problem-solving','11','LeetCode & profiles'],['contact','12','Contact'],['fin','13','Finale']];
+const CHAPTERS=[['home','01','Introduction'],['about','02','About me'],['universe','03','Skills'],['chrono','04','Engineering journey'],['education','05','Education'],['gallery','06','Project exhibition'],['projects-showcase','07','Featured projects'],['experience','08','Hackathons'],['research','09','Research'],['entrepreneurship','10','My startup'],['professional-network','11','Professional network'],['fin','12','Finale']];
 export function initDeviceExperience(){
  const rail=document.querySelector('#desktopChapterRail'),list=document.querySelector('#mobileChapterList'),dock=document.querySelector('#mobileDock'),dialog=document.querySelector('#mobileChapters');
  if(!rail||!list||!dock||!dialog)return;

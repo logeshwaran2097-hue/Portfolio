@@ -2,6 +2,15 @@
 // split into a lightweight masked gait rig during the entrance, then replaced
 // by the exact original still pose. No overlay survives outside the hero.
 export function initLuxuryIntro(reduced) {
+  let glyph=0;
+  document.querySelectorAll('[data-letter-text]').forEach(line=>{
+    if(line.closest('#fin'))glyph=0;
+    const words=line.dataset.letterText.split(' ');
+    line.replaceChildren(...words.map(word=>{
+      const group=document.createElement('span');group.className='lux-letter-word';
+      for(const char of word){const letter=document.createElement('span');letter.className='lux-letter';letter.textContent=char;letter.style.setProperty('--letter-i',glyph++);group.append(letter);}return group;
+    }));
+  });
   const hero=document.querySelector('#home');
   const opening=document.querySelector('#luxOpening');
   const skip=document.querySelector('#luxSkip');
@@ -24,13 +33,13 @@ export function initLuxuryIntro(reduced) {
     running=true;opening.hidden=false;skip.hidden=false;replay.disabled=true;if(replayTop)replayTop.disabled=true;document.documentElement.classList.add('lux-intro-active');locked.forEach(el=>el.inert=true);
     // Force a style boundary so replay restarts every gate and character track.
     hero.getBoundingClientRect();
-    hero.classList.add('lux-intro-running');phase('welcome');
-    if(gentle){hero.classList.add('lux-intro-gentle');timers.push(setTimeout(finish,1700));return;}
+    hero.classList.add('lux-intro-running');phase('doors');
+    if(gentle){hero.classList.add('lux-intro-gentle');phase('welcome');timers.push(setTimeout(finish,1700));return;}
     const queue=(ms,name)=>timers.push(setTimeout(()=>{if(running)phase(name);},ms));
-    queue(950,'gate-open');
-    queue(2100,'approach');
-    queue(4350,'identity');
-    timers.push(setTimeout(finish,5900));
+    queue(1150,'welcome');
+    queue(3250,'approach');
+    queue(5450,'identity');
+    timers.push(setTimeout(finish,7050));
   }
   skip.addEventListener('click',()=>{finish();replay.focus({preventScroll:true});});
   replay.addEventListener('click',()=>play(true));

@@ -12,7 +12,6 @@ export function initPortfolioSections() {
   initCounters(reduced);
   initProjectsShowcase(reduced);
   initCinematicStages(reduced);
-  initContactForm();
   initPhoneVisibility();
 }
 
@@ -53,7 +52,7 @@ function initActiveNavHighlighting() {
   const links = [...document.querySelectorAll('.hdr__nav a, .menu a')];
   const sectionIds = [
     'home', 'about', 'universe', 'education', 'chrono',
-    'projects-showcase', 'experience', 'research', 'entrepreneurship', 'problem-solving', 'contact',
+    'projects-showcase', 'experience', 'research', 'entrepreneurship', 'professional-network', 'fin',
   ];
   const targets = sectionIds
     .map((id) => document.getElementById(id))
