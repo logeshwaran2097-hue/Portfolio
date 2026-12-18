@@ -7,18 +7,19 @@ export function initLuxuryIntro(reduced) {
   const skip=document.querySelector('#luxSkip');
   const replay=document.querySelector('#luxReplay');
   if(!hero||!opening||!skip||!replay)return;
+  const locked=[hero.querySelector('.hdr'),hero.querySelector('.hero-bookend__grid')].filter(Boolean);
   let timers=[], running=false;
   function phase(name){hero.dataset.introPhase=name;}
   function finish(){
     timers.forEach(clearTimeout);timers=[];running=false;
     hero.classList.remove('lux-intro-running');phase('settled');
-    opening.hidden=true;skip.hidden=true;replay.disabled=false;
+    opening.hidden=true;skip.hidden=true;replay.disabled=false;locked.forEach(el=>el.inert=false);
   }
   function play(){
     if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
     finish();
     window.scrollTo({top:0,behavior:'instant'});
-    running=true;opening.hidden=false;skip.hidden=false;replay.disabled=true;
+    running=true;opening.hidden=false;skip.hidden=false;replay.disabled=true;locked.forEach(el=>el.inert=true);
     // Force a style boundary so replay restarts every gate and character track.
     hero.getBoundingClientRect();
     hero.classList.add('lux-intro-running');phase('welcome');

@@ -123,3 +123,8 @@
 }
 @media(max-width:420px){.lux-gate__panel{inset:10% 12%}.lux-opening__title strong{font-size:clamp(2.3rem,11vw,4.5rem)}.lux-bottom-controls .lux-control{font-size:.58rem;padding:.5rem}.lux-stage__caption{display:none}#home .hero-bookend__roles{font-size:.7rem}.lux-founder>a{font-size:.94rem}}
 @media(prefers-reduced-motion:reduce){#luxOpening,#luxSkip{display:none!important}.lux-portrait-rig{visibility:hidden!important}#home #homeChar{opacity:1!important}#home .hero-bookend__left{opacity:1!important;animation:none!important;filter:none!important}.lux-control#luxReplay{display:none}.lux-stage__light{opacity:.4}}
+/* The skip control belongs to the hero's top stacking context, above the
+   header and animated stage, so it always receives the tap. */
+#home>.lux-control--skip{z-index:50}
+#home.lux-intro-running .hdr{pointer-events:none}
+#home.lux-intro-running .hdr *{pointer-events:none!important}
