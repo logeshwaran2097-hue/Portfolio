@@ -134,11 +134,6 @@ html.lux-intro-active .desktop-chapter-rail,html.lux-intro-active .mobile-dock{v
 .lux-opening .lux-opening__rail i{animation-duration:7.05s}
 #home.lux-intro-running .lux-portrait-track{animation:lux-approach-exact 2.35s 3.05s cubic-bezier(.24,.65,.2,1) both}
 @keyframes lux-approach-exact{0%{opacity:0;transform:translate3d(-57%,0,-340px) scale(.52)}15%{opacity:1}70%{transform:translate3d(-7%,-1%,0) scale(.95)}100%{opacity:1;transform:none}}
-#home.lux-intro-running[data-intro-phase="doors"] .lux-portrait-rig,#home.lux-intro-running[data-intro-phase="welcome"] .lux-portrait-rig,#home.lux-intro-running[data-intro-phase="approach"] .lux-portrait-rig{visibility:visible}
-#home.lux-intro-running[data-intro-phase="doors"] #homeChar,#home.lux-intro-running[data-intro-phase="welcome"] #homeChar,#home.lux-intro-running[data-intro-phase="approach"] #homeChar{opacity:0}
-#home.lux-intro-running .lux-limb--left{animation:lux-stride .57s 3.05s 4 alternate ease-in-out both}
-#home.lux-intro-running .lux-limb--right{animation:lux-stride .57s 3.05s 4 alternate-reverse ease-in-out both}
-#home.lux-intro-running .lux-portrait-rig{animation:lux-step-bob .57s 3.05s 4 ease-in-out both}
 #home.lux-intro-running .hero-bookend__left{animation:lux-identity-show .7s 5.35s both cubic-bezier(.15,.8,.2,1)}
 #home.lux-intro-running .hero-bookend__name-line>span{animation:lux-name-show .9s 5.4s both cubic-bezier(.15,.8,.2,1)!important}
 #home.lux-intro-running .lux-founder{animation:lux-founder-show .55s 5.85s both}

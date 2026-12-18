@@ -49,11 +49,6 @@ html.world-gate-ready #home .lux-opening__monogram,html.world-gate-ready #home .
 #home.lux-intro-running .lux-letter{animation-delay:calc(2.02s + var(--letter-i)*.034s)}
 .lux-opening .lux-opening__rail i{animation-duration:8.05s}
 #home.lux-intro-running .lux-portrait-track{animation-delay:4.05s}
-#home.lux-intro-running .lux-limb--left,#home.lux-intro-running .lux-limb--right,#home.lux-intro-running .lux-portrait-rig{animation-delay:4.05s}
-#home.lux-intro-running[data-intro-phase="logo"] .lux-portrait-rig{visibility:visible}
-#home.lux-intro-running[data-intro-phase="logo"] #homeChar{opacity:0}
-#home.lux-intro-running .lux-limb--body{transform-origin:50% 45%;animation:world-body-gait .57s 4.05s 4 alternate ease-in-out both}
-@keyframes world-body-gait{from{rotate:-.4deg;translate:0 .1%}to{rotate:.4deg;translate:0 -.15%}}
 #home.lux-intro-running .hero-bookend__left{animation-delay:6.35s}
 #home.lux-intro-running .hero-bookend__name-line>span{animation-delay:6.4s!important}
 #home.lux-intro-running .lux-founder{animation-delay:6.85s}

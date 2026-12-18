@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="src/styles/device-experience.css">
 <link rel="stylesheet" href="src/styles/finale-layout.css">
 <link rel="stylesheet" href="src/styles/world-cinematic.css">
+<link rel="stylesheet" href="src/styles/premium-portfolio.css">
 </head>
 <body>
 <canvas id="cinematicWorld" aria-hidden="true" hidden></canvas>
@@ -80,8 +81,8 @@
         <li><a href="#home" class="is-active" data-nav>Home</a></li>
         <li><a href="#about" data-nav>About</a></li>
         <li><a href="#universe" data-nav>Skills</a></li>
-        <li><a href="#education" data-nav>Education</a></li>
         <li><a href="#chrono" data-nav>Journey</a></li>
+        <li><a href="#education" data-nav>Education</a></li>
         <li><a href="#projects-showcase" data-nav>Projects</a></li>
         <li><a href="#experience" data-nav>Experience</a></li>
         <li><a href="#entrepreneurship" data-nav>Startup</a></li>
@@ -119,7 +120,7 @@
     <div class="mobile-intro-action"><span>01 / THE CINEMATIC EXPERIENCE</span><button type="button" id="luxReplayTop" aria-label="Play cinematic opening">▶ Play opening</button></div>
     <div class="hero-bookend__grid">
       <div class="hero-bookend__left">
-        <p class="c-eyebrow hero-anim lux-welcome-label" style="--d:0.1s;">WELCOME TO MY WORLD <span>01 / INTRODUCTION</span></p>
+        <p class="c-eyebrow hero-anim lux-welcome-label" style="--d:0.1s;">WELCOME TO MY WORLD</p>
         <h2 class="fin-stage__headline hero-bookend__title">
           <span class="fin-line"><span>I&rsquo;M</span></span>
           <span class="fin-line hero-bookend__name-line"><span class="fin-stage__gold hero-bookend__name">LOGESHWARAN G</span></span>
@@ -152,18 +153,13 @@
       <div class="hero-bookend__right">
 
         <div class="lux-portrait-track" id="luxPortraitTrack">
-          <div class="lux-portrait-rig" aria-hidden="true">
-            <img class="lux-limb lux-limb--left" src="public/media/Logeshwaran_G_FullBody.webp" alt="">
-            <img class="lux-limb lux-limb--right" src="public/media/Logeshwaran_G_FullBody.webp" alt="">
-            <img class="lux-limb lux-limb--body" src="public/media/Logeshwaran_G_FullBody.webp" alt="">
-          </div>
           <img class="fin-stage__char hero-bookend__char" id="homeChar" src="public/media/Logeshwaran_G_FullBody.webp" alt="Full-body cinematic character of Logeshwaran G in black formal suit" decoding="async" fetchpriority="high">
           <div class="lux-portrait-ground" aria-hidden="true"></div>
           <div class="lux-portrait-index" aria-hidden="true"><span>01</span><i></i><span>THE FOUNDER</span></div>
         </div>
       </div>
     </div>
-    <div class="lux-bottom-controls"><button type="button" id="luxReplay" class="lux-control">↻ Replay opening</button><a class="hero-bookend__scroll" href="#about" aria-label="Scroll to About Me">SCROLL TO EXPLORE &darr;</a><span class="lux-bottom-controls__chapter" aria-hidden="true">01 / EXPERIENCE</span></div>
+    <div class="lux-bottom-controls"><button type="button" id="luxReplay" class="lux-control">↻ Replay opening</button><a class="hero-bookend__scroll" href="#about" aria-label="Scroll to About Me">SCROLL TO EXPLORE &darr;</a></div>
   </section>
 
   <nav class="menu" id="menu" aria-label="Primary, expanded" hidden>
@@ -171,8 +167,8 @@
       <li><a href="#home" class="is-active" data-nav>Home</a></li>
       <li><a href="#about" data-nav>About</a></li>
       <li><a href="#universe" data-nav>Skills</a></li>
-      <li><a href="#education" data-nav>Education</a></li>
       <li><a href="#chrono" data-nav>Journey</a></li>
+      <li><a href="#education" data-nav>Education</a></li>
       <li><a href="#projects-showcase" data-nav>Projects</a></li>
       <li><a href="#experience" data-nav>Experience</a></li>
       <li><a href="#entrepreneurship" data-nav>Startup</a></li>
@@ -297,12 +293,12 @@
   <header class="journey-heading"><p><i></i> THE TIME MACHINE &nbsp; / &nbsp; 2025—2029</p><h2 id="chronoTitle" aria-label="My Engineering Journey Timeline"><span class="journey-word"><span class="journey-letter" style="--letter:0" aria-hidden="true">M</span><span class="journey-letter" style="--letter:1" aria-hidden="true">Y</span></span> <span class="journey-word"><span class="journey-letter" style="--letter:3" aria-hidden="true">E</span><span class="journey-letter" style="--letter:4" aria-hidden="true">N</span><span class="journey-letter" style="--letter:5" aria-hidden="true">G</span><span class="journey-letter" style="--letter:6" aria-hidden="true">I</span><span class="journey-letter" style="--letter:7" aria-hidden="true">N</span><span class="journey-letter" style="--letter:8" aria-hidden="true">E</span><span class="journey-letter" style="--letter:9" aria-hidden="true">E</span><span class="journey-letter" style="--letter:10" aria-hidden="true">R</span><span class="journey-letter" style="--letter:11" aria-hidden="true">I</span><span class="journey-letter" style="--letter:12" aria-hidden="true">N</span><span class="journey-letter" style="--letter:13" aria-hidden="true">G</span></span> <span class="journey-word"><span class="journey-letter" style="--letter:15" aria-hidden="true">J</span><span class="journey-letter" style="--letter:16" aria-hidden="true">O</span><span class="journey-letter" style="--letter:17" aria-hidden="true">U</span><span class="journey-letter" style="--letter:18" aria-hidden="true">R</span><span class="journey-letter" style="--letter:19" aria-hidden="true">N</span><span class="journey-letter" style="--letter:20" aria-hidden="true">E</span><span class="journey-letter" style="--letter:21" aria-hidden="true">Y</span></span> <span class="journey-word"><span class="journey-letter" style="--letter:23" aria-hidden="true">T</span><span class="journey-letter" style="--letter:24" aria-hidden="true">I</span><span class="journey-letter" style="--letter:25" aria-hidden="true">M</span><span class="journey-letter" style="--letter:26" aria-hidden="true">E</span><span class="journey-letter" style="--letter:27" aria-hidden="true">L</span><span class="journey-letter" style="--letter:28" aria-hidden="true">I</span><span class="journey-letter" style="--letter:29" aria-hidden="true">N</span><span class="journey-letter" style="--letter:30" aria-hidden="true">E</span></span></h2><small>SIX MILESTONES. ONE JOURNEY FORWARD.</small></header>
   <div class="journey-clock" aria-hidden="true"><svg viewBox="0 0 300 300" fill="none"><defs><linearGradient id="clockGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7d4d24"/><stop offset=".45" stop-color="#f0c77e"/><stop offset="1" stop-color="#9c4a1c"/></linearGradient></defs><circle class="clock-outline" cx="150" cy="150" r="143" stroke="url(#clockGold)" stroke-width="1.2"/><circle cx="150" cy="150" r="136" stroke="#b57d38" stroke-opacity=".5"/><circle cx="150" cy="150" r="116" stroke="#87552c" stroke-opacity=".4"/><g class="clock-ticks"><line x1="150" y1="15" x2="150" y2="31" transform="rotate(0 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(6 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(12 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(18 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(24 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(30 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(36 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(42 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(48 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(54 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(60 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(66 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(72 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(78 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(84 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(90 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(96 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(102 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(108 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(114 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(120 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(126 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(132 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(138 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(144 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(150 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(156 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(162 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(168 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(174 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(180 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(186 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(192 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(198 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(204 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(210 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(216 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(222 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(228 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(234 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(240 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(246 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(252 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(258 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(264 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(270 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(276 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(282 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(288 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(294 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(300 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(306 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(312 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(318 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(324 150 150)" class="clock-tick"/><line x1="150" y1="15" x2="150" y2="31" transform="rotate(330 150 150)" class="clock-tick clock-tick--major"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(336 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(342 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(348 150 150)" class="clock-tick"/><line x1="150" y1="20" x2="150" y2="25" transform="rotate(354 150 150)" class="clock-tick"/></g><g class="clock-numerals"><text x="150" y="43">XII</text><text x="260" y="157">III</text><text x="150" y="267">VI</text><text x="41" y="157">IX</text></g><g id="journeyHand"><line x1="150" y1="167" x2="150" y2="40" class="clock-hand-glow" stroke="#e88b32" stroke-width="5"/><line x1="150" y1="167" x2="150" y2="40" stroke="#ffe4a9" stroke-width="2"/><path d="M150 31l-6 12h12z" fill="#ffe4a9"/></g><circle cx="150" cy="150" r="8" fill="#16100b" stroke="#e4b775" stroke-width="2"/><circle cx="150" cy="150" r="3" fill="#ffdeb0"/></svg></div>
   <svg class="journey-track" id="journeyTrack" viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="trackGold"><stop stop-color="#5b2e18"/><stop offset=".5" stop-color="#f4c27c"/><stop offset="1" stop-color="#8d4722"/></linearGradient></defs><path id="journeyRail" d="M105 245 Q600 -75 1095 245" fill="none" stroke="url(#trackGold)" stroke-width="2"/><path class="journey-pulse" d="M105 245 Q600 -75 1095 245" fill="none" stroke="#ffd998" stroke-width="3"/><line id="journeyBeam" x1="600" y1="12" x2="105" y2="245" stroke="#f7bd67" stroke-opacity=".68" stroke-width="1.5"/><g id="journeyNodes"></g><circle id="journeyRipple" cx="105" cy="245" r="10" stroke="#ffce7c" stroke-width="1" fill="none"/></svg>
-  <div class="journey-deck" id="chronoDeck" aria-label="Engineering milestones"><article class="journey-card is-active" data-step="0" data-effect="sunrise" tabindex="0" role="button" aria-label="Select 2025 — Beginning My Engineering Journey" aria-current="step"><div class="journey-card__visual"><img src="public/years/2021.jpg" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">01</span></div><div class="journey-card__copy"><p class="journey-card__year">2025</p><h3>Beginning My Engineering Journey</h3><ul><li>B.Tech AI &amp; DS</li><li>V.S.B. Engineering College</li><li>Karur, Tamil Nadu</li></ul></div></article>
-<article class="journey-card" data-step="1" data-effect="code" tabindex="0" role="button" aria-label="Select Phase 02 — Programming Foundations" aria-current="false"><div class="journey-card__visual"><img src="public/years/2022.jpg" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">02</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 02</p><h3>Programming Foundations</h3><ul><li>Python, C, Java, SQL</li><li>Data Structures</li><li>Problem Solving</li></ul></div></article>
-<article class="journey-card" data-step="2" data-effect="assembly" tabindex="0" role="button" aria-label="Select Phase 03 — Building Real Software" aria-current="false"><div class="journey-card__visual"><img src="public/years/2023.jpg" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">03</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 03</p><h3>Building Real Software</h3><ul><li>Backend &amp; Databases</li><li>Authentication &amp; Auth</li><li>AI Learning Platforms</li></ul></div></article>
-<article class="journey-card" data-step="3" data-effect="network" tabindex="0" role="button" aria-label="Select Phase 04 — Team AI Thinkers" aria-current="false"><div class="journey-card__visual"><img src="public/years/2024.jpg" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">04</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 04</p><h3>Team AI Thinkers</h3><ul><li>github.com/aithinkers2529</li><li>National Hackathon</li><li>AI &amp; Agentic AI</li></ul></div></article>
-<article class="journey-card" data-step="4" data-effect="sweep" tabindex="0" role="button" aria-label="Select Phase 05 — Startup · LB Digital Creations" aria-current="false"><div class="journey-card__visual"><img src="public/years/2025.jpg" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">05</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 05</p><h3>Startup · LB Digital Creations</h3><ul><li>My Startup · Founder</li><li>lbdigitalcreations.in</li><li>Event Websites &amp; Invites</li></ul></div></article>
-<article class="journey-card" data-step="5" data-effect="future" tabindex="0" role="button" aria-label="Select 2029 Goal — Future AI Engineer" aria-current="false"><div class="journey-card__visual"><img src="public/years/2026.jpg" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">06</span></div><div class="journey-card__copy"><p class="journey-card__year">2029 Goal</p><h3>Future AI Engineer</h3><ul><li>Expected Graduation</li><li>AI Engineering</li><li>Backend Systems</li></ul></div></article></div>
+  <div class="journey-deck" id="chronoDeck" aria-label="Engineering milestones"><article class="journey-card is-active" data-step="0" data-effect="sunrise" tabindex="0" role="button" aria-label="Select 2025 — Beginning My Engineering Journey" aria-current="step"><div class="journey-card__visual"><img src="public/assets/studio/architectural-portal.webp" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">01</span></div><div class="journey-card__copy"><p class="journey-card__year">2025</p><h3>Beginning My Engineering Journey</h3><ul><li>B.Tech AI &amp; DS</li><li>V.S.B. Engineering College</li><li>Karur, Tamil Nadu</li></ul></div></article>
+<article class="journey-card" data-step="1" data-effect="code" tabindex="0" role="button" aria-label="Select Phase 02 — Programming Foundations" aria-current="false"><div class="journey-card__visual"><img src="public/assets/projects/qb-studio.webp" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">02</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 02</p><h3>Programming Foundations</h3><ul><li>Python, C, Java, SQL</li><li>Data Structures</li><li>Problem Solving</li></ul></div></article>
+<article class="journey-card" data-step="2" data-effect="assembly" tabindex="0" role="button" aria-label="Select Phase 03 — Building Real Software" aria-current="false"><div class="journey-card__visual"><img src="public/assets/projects/online-examination.webp" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">03</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 03</p><h3>Building Real Software</h3><ul><li>Backend &amp; Databases</li><li>Authentication &amp; Auth</li><li>AI Learning Platforms</li></ul></div></article>
+<article class="journey-card" data-step="3" data-effect="network" tabindex="0" role="button" aria-label="Select Phase 04 — Team AI Thinkers" aria-current="false"><div class="journey-card__visual"><img src="public/assets/projects/resolve-ai.webp" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">04</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 04</p><h3>Team AI Thinkers</h3><ul><li>github.com/aithinkers2529</li><li>National Hackathon</li><li>AI &amp; Agentic AI</li></ul></div></article>
+<article class="journey-card" data-step="4" data-effect="sweep" tabindex="0" role="button" aria-label="Select Phase 05 — Startup · LB Digital Creations" aria-current="false"><div class="journey-card__visual"><img src="public/assets/projects/lb-digital-creations.webp" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">05</span></div><div class="journey-card__copy"><p class="journey-card__year">Phase 05</p><h3>Startup · LB Digital Creations</h3><ul><li>My Startup · Founder</li><li>lbdigitalcreations.in</li><li>Event Websites &amp; Invites</li></ul></div></article>
+<article class="journey-card" data-step="5" data-effect="future" tabindex="0" role="button" aria-label="Select 2029 Goal — Future AI Engineer" aria-current="false"><div class="journey-card__visual"><img src="public/assets/projects/ai-robo-twin.webp" alt="" loading="lazy" decoding="async"><div class="journey-card__effect" aria-hidden="true"></div><span class="journey-card__number">06</span></div><div class="journey-card__copy"><p class="journey-card__year">2029 Goal</p><h3>Future AI Engineer</h3><ul><li>Expected Graduation</li><li>AI Engineering</li><li>Backend Systems</li></ul></div></article></div>
   <aside class="journey-legend" aria-hidden="true"><span>ARCHIVE / 01–06</span><span>FROM STUDENT TO AI ENGINEER</span></aside>
   <div class="journey-controls" id="chronoHud" aria-label="Timeline controls"><button type="button" class="journey-arrow" id="chronoPrev" aria-label="Previous milestone" disabled><span>←</span> <b>PREV</b></button><div class="journey-control-center"><div class="journey-status" id="chronoStatus" aria-live="polite"><strong id="journeyCounter">01 / 06</strong><span id="journeyStatusName">2025 · Beginning My Engineering Journey</span></div><div class="journey-meter" aria-hidden="true"><i id="journeyProgress"></i></div><div class="journey-steps" aria-label="Jump to a milestone"><button type="button" class="journey-step is-active" data-jump="0" aria-label="Go to 2025: Beginning My Engineering Journey" aria-current="step"><span>01</span><small>Foundations</small></button><button type="button" class="journey-step" data-jump="1" aria-label="Go to Phase 02: Programming Foundations" aria-current="false"><span>02</span><small>Programming</small></button><button type="button" class="journey-step" data-jump="2" aria-label="Go to Phase 03: Building Real Software" aria-current="false"><span>03</span><small>Projects</small></button><button type="button" class="journey-step" data-jump="3" aria-label="Go to Phase 04: Team AI Thinkers" aria-current="false"><span>04</span><small>Hackathons</small></button><button type="button" class="journey-step" data-jump="4" aria-label="Go to Phase 05: Startup · LB Digital Creations" aria-current="false"><span>05</span><small>Startup</small></button><button type="button" class="journey-step" data-jump="5" aria-label="Go to 2029 Goal: Future AI Engineer" aria-current="false"><span>06</span><small>2029 Goal</small></button></div></div><button type="button" class="journey-arrow" id="chronoNext" aria-label="Next milestone"><b>NEXT</b> <span>→</span></button></div>
   <p class="journey-instruction">SCROLL TO TRAVEL &nbsp; · &nbsp; ← → / SWIPE TO NAVIGATE</p>
@@ -318,9 +314,17 @@
       <h2 class="c-heading c-reveal" id="eduTitle">The Foundation of My Future</h2>
 
       <div class="edu-stage c-reveal">
-        <div class="about-figure edu-portrait">
-          <img src="public/media/Logeshwaran_G_FullBody.webp" alt="Full-body cinematic character of Logeshwaran G" loading="lazy" decoding="async">
-        </div>
+        <figure class="edu-archive" data-premium-tilt aria-label="Academic journey, 2025 to 2029">
+          <div class="edu-archive__scene" aria-hidden="true">
+            <div class="edu-archive__ring"></div>
+            <div class="edu-archive__ring edu-archive__ring--inner"></div>
+            <div class="edu-archive__slab edu-archive__slab--back"></div>
+            <div class="edu-archive__slab edu-archive__slab--middle"></div>
+            <div class="edu-archive__portrait"><img src="public/media/Logeshwaran_G_Photo.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="edu-archive__base"></div>
+          </div>
+          <figcaption><span>Academic journey</span><strong>2025 <i>—</i> 2029</strong><small>B.Tech · Artificial Intelligence &amp; Data Science</small></figcaption>
+        </figure>
 
         <div>
           <div class="edu-hero-card">
@@ -362,36 +366,52 @@
   <!-- ==================================================================== -->
   <!-- SCENE 04 — FLOATING PROJECT GALLERY (WEBGL) + IDEAS INTO REALITY     -->
   <!-- ==================================================================== -->
-  <section class="gallery" id="gallery" data-chapter="06" data-chapter-label="PROJECT EXHIBITION" aria-labelledby="galleryTitle">
-    <div class="gallery__pin">
-      <div class="mobile-gallery-heading"><small>06 / PROJECT EXHIBITION</small><h2>Ideas Into Reality</h2><p>Swipe through every project. Tap any card for details.</p></div>
-      <canvas id="galleryStage" aria-hidden="true"></canvas>
-
-      <div class="gallery__world">
-        <div class="gallery__deck" id="galleryDeck"></div>
-        <div class="gallery-mobile-controls" data-mobile-controls="galleryDeck"></div>
-        <img class="gallery__person" id="galleryPerson" src="public/projects/person_back.png" alt="Logeshwaran G rear-view character in the project gallery" draggable="false" decoding="async">
+  <section class="c-sec premium-gallery" id="gallery" data-chapter="06" data-chapter-label="PROJECT EXHIBITION" aria-labelledby="galleryTitle">
+    <div class="c-wrap">
+      <div class="premium-gallery__heading">
+        <div><p class="c-eyebrow">Selected work</p><h2 class="c-heading" id="galleryTitle">Ideas Into Reality</h2></div>
+        <a class="btn-cinematic btn-cinematic--ghost" href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">GitHub projects ↗</a>
       </div>
-
-      <h2 class="g-label g-label--projects" id="galleryTitle">Ideas Into Reality</h2>
-      <p class="g-label g-label--ideas" aria-hidden="true">
-        AI Systems<br>Backend APIs<br>Interfaces<br><b>Real Impact</b>
-      </p>
-      <p class="g-label g-label--scroll" aria-hidden="true">
-        Scroll<br>Explore<br>Interact
-      </p>
-      <p class="g-label g-label--real" aria-hidden="true">
-        8 Featured<br>Projects &amp;<br>GitHub Builds
-      </p>
-      <p class="g-label g-label--tomorrow" aria-hidden="true">
-        Engineering<br>Intelligent<br>Solutions
-      </p>
-      <a class="gallery__gh-btn" href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">
-        View All GitHub Projects &nearr;
-      </a>
-      <span class="g-label g-label--num" id="galleryNum" aria-hidden="true">04</span>
+      <div class="premium-gallery__deck" id="premiumGalleryDeck">
+        <a class="premium-project" data-gallery-index="0" data-premium-tilt style="--card-order:0" href="#projects-showcase" aria-label="Explore QuantumMentor">
+          <span class="premium-project__visual"><img src="public/assets/projects/quantummentor.webp" alt="QuantumMentor illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Prototype</small><strong>QuantumMentor</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="1" data-premium-tilt style="--card-order:1" href="#projects-showcase" aria-label="Explore Config-Guard-AI">
+          <span class="premium-project__visual"><img src="public/assets/projects/config-guard-ai.webp" alt="Config-Guard-AI illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Live App</small><strong>Config-Guard-AI</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="2" data-premium-tilt style="--card-order:2" href="#projects-showcase" aria-label="Explore Resolve-AI · CX Dispute Platform">
+          <span class="premium-project__visual"><img src="public/assets/projects/resolve-ai.webp" alt="Resolve-AI · CX Dispute Platform illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Live App</small><strong>Resolve-AI · CX Dispute Platform</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="3" data-premium-tilt style="--card-order:3" href="#projects-showcase" aria-label="Explore One-Click Security Scanner">
+          <span class="premium-project__visual"><img src="public/assets/projects/one-click.webp" alt="One-Click Security Scanner illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Live App</small><strong>One-Click Security Scanner</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="4" data-premium-tilt style="--card-order:4" href="#projects-showcase" aria-label="Explore QB-Studio">
+          <span class="premium-project__visual"><img src="public/assets/projects/qb-studio.webp" alt="QB-Studio illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>In Development</small><strong>QB-Studio</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="5" data-premium-tilt style="--card-order:5" href="#projects-showcase" aria-label="Explore Online Examination System">
+          <span class="premium-project__visual"><img src="public/assets/projects/online-examination.webp" alt="Online Examination System illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Academic Build</small><strong>Online Examination System</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="6" data-premium-tilt style="--card-order:6" href="#projects-showcase" aria-label="Explore AI Robo Twin">
+          <span class="premium-project__visual"><img src="public/assets/projects/ai-robo-twin.webp" alt="AI Robo Twin illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Concept</small><strong>AI Robo Twin</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="premium-project" data-gallery-index="7" data-premium-tilt style="--card-order:7" href="#projects-showcase" aria-label="Explore LB Digital Creations">
+          <span class="premium-project__visual"><img src="public/assets/projects/lb-digital-creations.webp" alt="LB Digital Creations illustrative project preview" loading="lazy" decoding="async"></span>
+          <span class="premium-project__body"><small>Startup · Live</small><strong>LB Digital Creations</strong><span class="premium-project__arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div class="premium-gallery__nav">
+        <p>Illustrative project exhibits · Select any project to explore.</p>
+        <div class="premium-gallery__controls"><button type="button" id="premiumGalleryPrev" aria-label="Previous projects">←</button><button type="button" id="premiumGalleryNext" aria-label="Next projects">→</button></div>
+        <a class="btn-cinematic btn-cinematic--primary" href="#projects-showcase">Explore project details ↓</a>
+      </div>
     </div>
-  <div class="scene-fallback"><p class="c-eyebrow">Project Gallery</p><h2 class="c-heading">Ideas Into Reality</h2><div class="compat-grid compat-projects"><article class="compat-card"><img src="public/assets/projects/quantummentor.webp" alt="" loading="lazy"><small>Prototype</small><h3>QuantumMentor</h3></article><article class="compat-card"><img src="public/assets/projects/config-guard-ai.webp" alt="" loading="lazy"><small>Live App</small><h3>Config-Guard-AI</h3></article><article class="compat-card"><img src="public/assets/projects/resolve-ai.webp" alt="" loading="lazy"><small>Live App</small><h3>Resolve-AI · CX Dispute Platform</h3></article><article class="compat-card"><img src="public/assets/projects/one-click.webp" alt="" loading="lazy"><small>Live App</small><h3>One-Click Security Scanner</h3></article><article class="compat-card"><img src="public/assets/projects/qb-studio.webp" alt="" loading="lazy"><small>In Development</small><h3>QB-Studio</h3></article><article class="compat-card"><img src="public/assets/projects/online-examination.webp" alt="" loading="lazy"><small>Academic Build</small><h3>Online Examination System</h3></article><article class="compat-card"><img src="public/assets/projects/ai-robo-twin.webp" alt="" loading="lazy"><small>Concept</small><h3>AI Robo Twin</h3></article><article class="compat-card"><img src="public/assets/projects/lb-digital-creations.webp" alt="" loading="lazy"><small>Startup · Live</small><h3>LB Digital Creations</h3></article></div><p class="compat-links"><a class="btn-cinematic btn-cinematic--primary" href="#projects-showcase">Explore project details</a> <a class="btn-cinematic btn-cinematic--outline" href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">View GitHub</a></p></div>
   </section>
 
   <section class="c-sec" id="projects-showcase" data-chapter="07" data-chapter-label="FEATURED PROJECTS" aria-labelledby="projShowcaseTitle">
@@ -576,7 +596,8 @@
               <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">Motion Transformation &middot; Upcoming</span>
             </div>
 
-            <div style="margin-top:1.5rem;">
+            <div class="lbdc-enquiry" style="margin-top:1.5rem;">
+              <p>Interested in a cinematic portfolio or a personalized digital experience? Explore my studio.</p>
               <a class="btn-cinematic btn-cinematic--gold" href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">
                 Visit LB Digital Creations &nearr;
               </a>
@@ -603,43 +624,37 @@
       <p class="c-eyebrow c-reveal">Scene 11 &middot; Professional Identity</p>
       <h2 id="networkTitle" class="c-heading c-reveal">Beyond the Portfolio</h2>
       <p class="c-lead c-reveal">Explore my professional profiles, team and digital studio.</p>
-      <!-- Professional Identity Network (6 connected nodes around LG monogram) -->
-      <div class="id-network c-reveal" aria-label="Professional Identity Network">
-        <h3 class="c-heading" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 3.5rem; text-align:center;">
-          Professional Identity Network
-        </h3>
-        <div class="id-net-stage" id="idNetStage">
-          <canvas class="id-net-canvas" id="idNetCanvas" aria-hidden="true"></canvas>
-          <div class="id-net-core" aria-hidden="true">LG</div>
-          <a class="id-node id-node--1" href="https://github.com/logeshwaran2097-hue" target="_blank" rel="noopener noreferrer">
-            <span class="id-node__badge">GH</span>
+      <div class="profile-directory" aria-label="Professional profiles">
+        <div class="profile-directory__grid" id="profileDirectory">
+          <a class="profile-tile profile-tile--github" data-premium-tilt href="https://github.com/logeshwaran2097-hue" target="_blank" rel="noopener noreferrer">
+            <span class="profile-tile__badge">GH</span>
             <strong>GitHub &nearr;</strong><span>logeshwaran2097-hue</span>
-            <small class="id-node__cta">Explore Profile &rarr;</small>
+            <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
-          <a class="id-node id-node--2" href="https://linkedin.com/in/logeshwaran-g-15bb0538b" target="_blank" rel="noopener noreferrer">
-            <span class="id-node__badge">IN</span>
+          <a class="profile-tile profile-tile--linkedin" data-premium-tilt href="https://linkedin.com/in/logeshwaran-g-15bb0538b" target="_blank" rel="noopener noreferrer">
+            <span class="profile-tile__badge">IN</span>
             <strong>LinkedIn &nearr;</strong><span>logeshwaran-g</span>
-            <small class="id-node__cta">Explore Profile &rarr;</small>
+            <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
-          <a class="id-node id-node--3" href="https://leetcode.com/u/Lonely_Boy/" target="_blank" rel="noopener noreferrer">
-            <span class="id-node__badge">LC</span>
+          <a class="profile-tile profile-tile--leetcode" data-premium-tilt href="https://leetcode.com/u/Lonely_Boy/" target="_blank" rel="noopener noreferrer">
+            <span class="profile-tile__badge">LC</span>
             <strong>LeetCode &nearr;</strong><span>Lonely_Boy (100+)</span>
-            <small class="id-node__cta">Explore Profile &rarr;</small>
+            <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
-          <a class="id-node id-node--4" href="https://lms.talentely.com/in/dc4f0c4a-cdee-426b-ad99-e6f5b0265572" target="_blank" rel="noopener noreferrer">
-            <span class="id-node__badge">TL</span>
+          <a class="profile-tile profile-tile--talentely" data-premium-tilt href="https://lms.talentely.com/in/dc4f0c4a-cdee-426b-ad99-e6f5b0265572" target="_blank" rel="noopener noreferrer">
+            <span class="profile-tile__badge">TL</span>
             <strong>Talently &nearr;</strong><span>Verified Profile</span>
-            <small class="id-node__cta">Explore Profile &rarr;</small>
+            <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
-          <a class="id-node id-node--5" href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">
-            <span class="id-node__badge">AI</span>
+          <a class="profile-tile profile-tile--team" data-premium-tilt href="https://github.com/aithinkers2529" target="_blank" rel="noopener noreferrer">
+            <span class="profile-tile__badge">AI</span>
             <strong>AI Thinkers &nearr;</strong><span>github.com/aithinkers2529</span>
-            <small class="id-node__cta">Explore Profile &rarr;</small>
+            <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
-          <a class="id-node id-node--6" href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">
-            <span class="id-node__badge">LB</span>
+          <a class="profile-tile profile-tile--studio" data-premium-tilt href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">
+            <span class="profile-tile__badge">LB</span>
             <strong>LB Digital Creations &nearr;</strong><span>lbdigitalcreations.in</span>
-            <small class="id-node__cta">Explore Profile &rarr;</small>
+            <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
         </div>
       </div>
