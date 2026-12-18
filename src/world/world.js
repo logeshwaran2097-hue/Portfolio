@@ -45,8 +45,11 @@ export async function initCinematicWorld(){
     for(const [x,y,z,sx,sy,sz,color] of [[-3,3,2,1.2,5,.2,0xf5dbb1],[3,1,-2,1.0,3,.2,0xb9c4d8],[0,5,0,5,.3,3,0xf6e2cb],[0,-2,4,5,.5,.2,0xa77739]]){
       const mat=new T.MeshBasicMaterial({color});materials.push(mat);const panel=new T.Mesh(g,mat);panel.position.set(x,y,z);panel.scale.set(sx,sy,sz);env.add(panel);
     }
-    const pmrem=new T.PMREMGenerator(renderer);envTarget=pmrem.fromScene(env,.075);pmrem.dispose();g.dispose();materials.forEach(m=>m.dispose());
-    lib=geom.makeGeometryLibrary(envTarget.texture);sets=sc.makeSets(lib,envTarget.texture);
+    // Touch devices use direct lights and avoid the expensive environment
+    // convolution at startup. Desktop receives the metallic reflection map.
+    if(!mobileQuery.matches){const pmrem=new T.PMREMGenerator(renderer);envTarget=pmrem.fromScene(env,.025);pmrem.dispose();}
+    g.dispose();materials.forEach(m=>m.dispose());
+    lib=geom.makeGeometryLibrary(envTarget?.texture||null);sets=sc.makeSets(lib,envTarget?.texture||null);
     canvas.hidden=false;
     function resize(){
       width=Math.max(1,innerWidth);height=Math.max(1,innerHeight);

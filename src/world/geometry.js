@@ -3,7 +3,7 @@
 import * as T from '../../public/vendor/three/three.module.min.js';
 
 export function makeGeometryLibrary(environment) {
-  const mat=(color,metalness=.3,roughness=.5,extra={})=>new T.MeshStandardMaterial({color,metalness,roughness,envMap:environment,envMapIntensity:.8,...extra});
+  const mat=(color,metalness=.3,roughness=.5,extra={})=>new T.MeshStandardMaterial({color,metalness:environment?metalness:Math.min(metalness,.48),roughness,envMap:environment,envMapIntensity:.8,...extra});
   const m={
     obsidian:mat(0x0c0d0e,.48,.31),
     midnight:mat(0x181716,.55,.38),
