@@ -64,12 +64,31 @@ html.world-ready #fin.lux-finale,#fin.lux-finale{
 /* Plant the original full-body portrait on the photographed floor. Keep the
    introduction's track animation, but do not let pointer parallax lift its feet. */
 #home .lux-portrait-track{perspective:1200px;filter:none}
-#home #homeChar{filter:brightness(1.06) contrast(1.02);opacity:1!important;transform:none;transition:none}
+#home #homeChar{
+  filter:brightness(1.06) contrast(1.02);opacity:1!important;transform:none;transition:none;
+  -webkit-mask-image:url('../../public/media/hero-standing-mask.svg');
+  mask-image:url('../../public/media/hero-standing-mask.svg');
+}
+/* Floor contact is mapped to the two actual shoe soles, not a single
+   floating glow. Short directional occlusion and a faint shoe reflection
+   blend the original cutout into the polished stone. */
 #home .lux-portrait-ground{
-  inset:93.7% 0 auto;height:5.4%;border-radius:0;transform:none;filter:blur(1.5px);
-  background:radial-gradient(ellipse 6.8% 22% at 38.5% 43%,#000d,#0008 55%,transparent 100%),
-    radial-gradient(ellipse 6% 23% at 61% 54%,#000d,#0008 55%,transparent 100%),
-    radial-gradient(ellipse 19% 47% at 50% 50%,#0007,transparent 100%);
+  inset:0;height:100%;border-radius:0;transform:none;filter:none;pointer-events:none;
+  background:
+    radial-gradient(ellipse 6.5% 1.15% at 37.5% 95.25%,#080604f5 0%,#080604db 49%,transparent 100%),
+    radial-gradient(ellipse 5.8% 1.2% at 61% 95.95%,#080604f5 0%,#080604db 49%,transparent 100%),
+    radial-gradient(ellipse 8.9% 1.65% at 40.5% 93.4%,#100d0aab 0%,transparent 100%),
+    radial-gradient(ellipse 7.4% 1.45% at 59.8% 94.4%,#100d0ac0 0%,transparent 100%),
+    radial-gradient(ellipse 22% 3% at 48% 95.8%,#100d0a66 0%,transparent 100%);
+}
+#home .lux-portrait-ground::after{
+  content:"";position:absolute;inset:0;
+  background:url('../../public/media/Logeshwaran_G_FullBody.webp') center/contain no-repeat;
+  -webkit-mask-image:url('../../public/media/hero-standing-mask.svg'),linear-gradient(to bottom,transparent 89%,#0008 92%,#000 96.2%,transparent 96.3%);
+  mask-image:url('../../public/media/hero-standing-mask.svg'),linear-gradient(to bottom,transparent 89%,#0008 92%,#000 96.2%,transparent 96.3%);
+  mask-size:100% 100%;mask-repeat:no-repeat;mask-composite:intersect;
+  transform:scaleY(-.62);transform-origin:center 96.1%;
+  opacity:.40;filter:blur(1.1px) brightness(.72);pointer-events:none;
 }
 @media(min-width:901px) and (hover:hover) and (pointer:fine){
   #home .lux-portrait-track{translate:0 clamp(12px,4svh,42px)}
