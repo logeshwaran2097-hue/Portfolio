@@ -265,8 +265,14 @@ html.world-ready #professional-network,#professional-network{background:radial-g
   #home .hero-bookend__name-line>span{letter-spacing:-.035em}
   #home .hero-bookend__right{padding:0;align-items:center}
   #home .lux-portrait-track{height:clamp(255px,38svh,390px)}
-  #home .lux-gate--left{animation:mobile-gate-up 1.05s .35s var(--studio-ease) both}
-  #home .lux-gate--right{animation:mobile-gate-down 1.05s .35s var(--studio-ease) both}
+  /* Match the desktop hinged doors, with a phone-sized perspective. */
+  #home .lux-opening{perspective:850px}
+  #home .lux-gate{top:0;bottom:0;width:50.1%;height:auto}
+  #home .lux-gate--left{left:0;right:auto;transform-origin:left center;animation:lux-gate-left 1.05s .35s var(--studio-ease) both}
+  #home .lux-gate--right{left:auto;right:0;transform-origin:right center;animation:lux-gate-right 1.05s .35s var(--studio-ease) both}
+  #home .lux-gate::after{top:0;bottom:0;width:3px;height:auto;background:linear-gradient(90deg,#58422a,#f3d396,#58422a)}
+  #home .lux-gate--left::after{left:auto;right:0}
+  #home .lux-gate--right::after{right:auto;left:0}
   #home .lux-opening__title strong{font-size:clamp(2rem,9.4vw,5rem)}
   #home .lux-founder a{font-size:.9rem}
   #home .fin-stage__strip>div span,#fin .fin-stage__strip>div span{font-size:.6rem}
@@ -301,3 +307,33 @@ html.world-ready #professional-network,#professional-network{background:radial-g
 @media(max-width:900px){#home .hero-bookend__name-line>span{font-size:.91em}}
 /* A fallback panel must remain above its decorative surface. */
 #universe .scene-fallback{position:relative;z-index:2}
+
+/* Mobile keeps the desktop's artwork, typography, portrait and cinematic
+   chapters, but uses the actual phone viewport rather than scaled desktop pixels. */
+@media(max-width:900px),(hover:none) and (pointer:coarse){
+  #home .hdr{gap:8px;padding-inline:12px}
+  #home .hdr__mark{min-width:0;flex:1;gap:7px}
+  #home .hdr__mark .mark-word{font-size:clamp(.6rem,3vw,.85rem);white-space:nowrap}
+  #home .hdr__actions{flex:none;margin-left:auto}
+  #home .hdr__cta{font-size:clamp(.55rem,2.45vw,.7rem);min-height:40px;padding:7px 8px;white-space:nowrap;text-align:center}
+  #home .hdr__burger{margin-left:0;min-width:44px;min-height:44px;place-content:center}
+  #home .hero-bookend__grid,#home .hero-bookend__left,#fin .fin-stage__left{min-width:0;max-width:100%}
+  /* Tie the architectural photo's floor to the phone portrait height, not
+     the variable height of the entire hero's multi-line content. */
+  html.world-ready #home .lux-stage,#home .lux-stage{
+    background-size:auto,auto calc(clamp(255px,38svh,390px) + 155px),auto!important;
+    background-position:center,67% top,center!important;
+  }
+  #home .lux-portrait-track{max-width:min(100%,75vw)}
+  #home .fin-stage__strip>div,#fin .fin-stage__strip>div{min-width:0}
+  #home .fin-stage__strip>div span,#fin .fin-stage__strip>div span{overflow-wrap:anywhere}
+  .premium-project:active,.profile-tile:active{scale:.985}
+  .mobile-dock a,.mobile-dock button{touch-action:manipulation}
+  #universe .tech-node__copy{min-width:0}
+  #universe .tech-node small{overflow-wrap:anywhere}
+  .world-museum__controls{flex-wrap:wrap;justify-content:center}
+  #museumSteps{flex-wrap:wrap;justify-content:center}
+  #museumSteps button{min-width:28px;min-height:32px}
+  .world-museum__info .btn-cinematic{max-width:100%;white-space:normal;text-align:center}
+}
+@media(max-width:350px){#home .hdr{padding-inline:8px;gap:4px}#home .hdr__cta{font-size:.55rem;padding-inline:5px}#home .hdr__burger{min-width:36px}#home .hero-bookend__name-line>span{overflow-wrap:anywhere}}

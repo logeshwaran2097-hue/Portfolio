@@ -76,7 +76,7 @@ export async function initCinematicWorld(){
     const state={};
     function draw(now){
       raf=0;if(disposed||document.hidden)return;
-      const delta=last?now-last:16;if(mobileQuery.matches&&delta<30){raf=requestAnimationFrame(draw);return;}
+      const delta=last?now-last:16;if(mobileQuery.matches&&last&&delta<30){raf=requestAnimationFrame(draw);return;}
       last=now;const dt=Math.min(.075,delta/1000);
       if(delta>34)slow++;else slow=Math.max(0,slow-1);
       if(slow>45&&quality>.74){quality=.74;slow=0;resize();}
@@ -93,7 +93,13 @@ export async function initCinematicWorld(){
           if(id==='gate'&&!gateActive)continue;
           if(id==='home'&&gateActive)continue;
           if(id==='gallery'&&mobileQuery.matches)continue;
-          const r=el.getBoundingClientRect();
+          let r=el.getBoundingClientRect();
+          // The phone skills stage stacks the cards below the portrait; frame
+          // the same 3D sculpture in the portrait region, not behind the cards.
+          if(mobileQuery.matches&&id==='skills'){
+            const portrait=el.querySelector('.tech-character')?.getBoundingClientRect();
+            if(portrait&&portrait.height>0){const top=portrait.top-12,height=portrait.height+24;r={left:r.left,right:r.right,top,bottom:top+height,width:r.width,height};}
+          }
           if(r.width<10||r.height<10||r.bottom<0||r.top>height||r.right<0||r.left>width)continue;
           const left=Math.max(0,r.left),right=Math.min(width,r.right),top=Math.max(0,r.top),bottom=Math.min(height,r.bottom);
           if(right-left<5||bottom-top<5)continue;
