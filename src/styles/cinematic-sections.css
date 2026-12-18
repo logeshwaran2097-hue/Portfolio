@@ -313,6 +313,45 @@
   line-height: 1.6;
 }
 
+/* Education is an opaque, isolated stage. Shared About glows, floor effects
+   and watermark typography must never be inherited by this section. */
+#education {
+  position: relative;
+  z-index: 16;
+  isolation: isolate;
+  contain: paint;
+  overflow: clip;
+  background: #080808;
+  background-image: none;
+  box-shadow: none;
+  border-top-color: rgba(212, 175, 55, 0.16);
+}
+#education::before, #education::after { content: none; display: none; }
+#education .c-bgword { display: none; }
+#education .c-wrap { position: relative; z-index: 2; }
+#education .edu-portrait { isolation: isolate; background: none; box-shadow: none; }
+#education .edu-portrait::before, #education .edu-portrait::after {
+  content: none;
+  display: none;
+  background: none;
+  box-shadow: none;
+  filter: none;
+}
+#education .edu-portrait img {
+  max-width: 100%;
+  filter: brightness(1.08) contrast(1.04);
+  box-shadow: none;
+  background: none;
+}
+#education .edu-stage > div { min-width: 0; }
+/* Retain the red-to-gold line and indicators, without ambient light spill. */
+#education .edu-pathway::before, #education .edu-node::before { box-shadow: none; }
+#education .edu-node::before { background: #080808; }
+@media (max-width: 900px) {
+  #education .edu-portrait { min-height: 0; }
+  #education .edu-portrait img { max-height: min(58vh, 480px); height: auto; object-fit: contain; }
+}
+
 /* ==========================================================================
    SCENE 06 — PROJECT EXHIBITION ("IDEAS INTO REALITY")
    ========================================================================== */
