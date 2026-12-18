@@ -1,0 +1,65 @@
+/* Closing scene: a normal-flow composition, not a fullscreen overlay.
+   Visible content does not depend on intersection callbacks or animation completion. */
+#fin.lux-finale{position:relative;isolation:isolate;min-height:0;padding:clamp(2rem,5vw,4.5rem) clamp(1.25rem,5vw,4rem) clamp(1.5rem,4vw,3rem);background:#080808;overflow:clip}
+#fin .fin-stage__wrap{position:relative;z-index:1;max-width:1280px;width:100%;min-width:0;margin:auto}
+#fin .fin-stage__grid{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(15px,3vw,44px);min-height:0; padding:clamp(20px,4vw,48px);border:1px solid #67523466;border-radius:8px;background:#0a0a0a}
+#fin .lux-finale__stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+#fin .lux-finale__stage .lux-room{inset:4% 0 0 43%;transform:none}
+#fin .lux-finale__stage .lux-stage__frame{inset:10px}
+#fin .lux-finale__stage .lux-room__wall{inset:3% 6% 9%;transform:perspective(1000px) rotateY(-3deg);overflow:hidden}
+#fin .lux-finale__stage .lux-room__wall::before,#fin .lux-finale__stage .lux-room__wall::after{display:none}
+#fin .lux-finale__panel{position:absolute;top:6%;bottom:7%;width:43%;border:1px solid #624e34;background:repeating-linear-gradient(90deg,#14110e 0 13px,#201a12 13px 14px);opacity:.8}
+#fin .lux-finale__panel--left{left:6%;transform-origin:left center;transform:rotateY(-49deg)}
+#fin .lux-finale__panel--right{right:6%;transform-origin:right center;transform:rotateY(49deg)}
+#fin.fin-motion-ready .lux-finale__panel--left{animation:fin-panel-left 1.15s cubic-bezier(.2,.75,.2,1) both}
+#fin.fin-motion-ready .lux-finale__panel--right{animation:fin-panel-right 1.15s cubic-bezier(.2,.75,.2,1) both}
+@keyframes fin-panel-left{from{transform:rotateY(0)}to{transform:rotateY(-49deg)}}
+@keyframes fin-panel-right{from{transform:rotateY(0)}to{transform:rotateY(49deg)}}
+#fin .fin-stage__left,#fin .fin-stage__right{position:relative;z-index:2;min-width:0}
+#fin .fin-stage__grid,#fin .fin-stage__right{animation:none!important;opacity:1!important;scale:1;translate:none}
+#fin .fin-stage__headline{font-size:clamp(2.1rem,4.8vw,4.7rem);line-height:.99;letter-spacing:.012em;overflow-wrap:anywhere}
+#fin .fin-stage__headline .fin-line{display:block;overflow:visible;white-space:normal}
+#fin .fin-stage__headline .fin-line>span,#fin .fin-anim{opacity:1!important;transform:none;filter:none;transition:none}
+#fin .fin-stage__gold{background:linear-gradient(100deg,#f9e8c5,#b68a4d,#f6dca9);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#fin .fin-stage__right{min-height:0;display:flex;align-items:center;justify-content:center}
+#fin .fin-stage__char{display:block;position:relative;opacity:1!important;transform:none;filter:brightness(1.08) contrast(1.04);object-fit:contain;height:auto;width:min(100%,385px);max-height:clamp(380px,65vh,620px);max-width:100%;aspect-ratio:3/4}
+#fin.fin-motion-ready .fin-stage__char{animation:fin-pose-dolly .95s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fin-pose-dolly{from{scale:.95;translate:0 7px}to{scale:1;translate:0 0}}
+#fin .fin-stage__strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+#fin .fin-stage__strip>div{min-width:0}
+#fin .fin-stage__strip span{letter-spacing:.09em;line-height:1.35}
+#fin .fin-stage__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fin .fin-stage__actions a{min-width:0;white-space:normal;text-align:center;justify-content:center;font-size:clamp(.66rem,1vw,.8rem);padding:11px 9px;overflow-wrap:anywhere}
+#fin .fin-stage__footer{position:relative;z-index:3;margin-top:clamp(20px,4vw,48px);padding:clamp(18px,3vw,32px) clamp(12px,2vw,24px) 0;background:#080808;isolation:isolate}
+#fin .lux-finale__farewell{position:relative;margin:0 auto clamp(20px,3vw,34px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;text-align:center;overflow:visible;color:#e0c18a}
+#fin .lux-finale__farewell>span,#fin .lux-finale__farewell>small{font:400 clamp(9px,1.15vw,12px) Oswald,sans-serif;letter-spacing:.2em;line-height:1.45;color:#cdb388}
+#fin .lux-finale__farewell>strong{display:block;max-width:100%;font:500 clamp(2.65rem,7vw,6rem)/1.08 'Bodoni Moda',Georgia,serif;color:#f6e5c6;overflow-wrap:normal;white-space:normal}
+#fin .lux-finale__farewell em{color:#d1ab6f;font-style:normal}
+#fin.fin-motion-ready .lux-finale__farewell>strong{animation:fin-farewell-rise .75s ease-out both}
+@keyframes fin-farewell-rise{from{translate:0 7px;opacity:.8}to{translate:0 0;opacity:1}}
+#fin .fin-stage__divider{height:1px;background:linear-gradient(90deg,transparent,#ab8350,transparent);margin:0 0 20px}
+#fin .fin-stage__credits{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 20px;text-align:center;line-height:1.35;min-width:0}
+#fin .fin-stage__credits strong{line-height:1.2;margin:0;font-size:clamp(1.15rem,2.4vw,1.7rem);overflow-wrap:anywhere}
+#fin .fin-stage__credits small{line-height:1.6;letter-spacing:.12em}
+#fin .fin-stage__bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;min-width:0;text-align:center;padding-top:18px;font-size:clamp(.64rem,.9vw,.76rem);letter-spacing:.08em}
+#fin .fin-stage__bar>a{max-width:100%;overflow-wrap:anywhere}
+#fin .fin__soc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px 16px;max-width:100%;min-width:0}
+#fin .fin__soc a{white-space:nowrap;padding:5px 0}
+#fin .fin__c{display:block;flex:1 0 100%;letter-spacing:.13em;line-height:1.6;font-size:.66rem;overflow-wrap:anywhere}
+@media(max-width:900px),(hover:none) and (pointer:coarse){
+ #fin.lux-finale{padding:2rem clamp(12px,4vw,36px) 1.4rem}
+ #fin .fin-stage__grid{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px clamp(14px,4vw,32px);min-height:0}
+ #fin .fin-stage__right{order:-1;min-height:0;flex:auto}
+ #fin .fin-stage__char{width:min(75%,265px);height:auto;max-height:340px;object-fit:contain}
+ #fin .lux-finale__stage .lux-room{inset:0 4% auto;height:370px;max-height:45%;transform:none}
+ #fin .lux-finale__stage .lux-room__floor{bottom:-5%;height:35%}
+ #fin .fin-stage__headline{font-size:clamp(2.25rem,8.5vw,4rem);line-height:1.02;margin:.45rem 0}
+ #fin .fin-stage__strip{margin-top:1rem}
+ #fin .fin-stage__actions{margin-top:1rem}
+ #fin .fin-stage__footer{margin-top:20px;padding:14px 4px 0}
+ #fin .lux-finale__farewell>strong{font-size:clamp(2.45rem,10vw,4.6rem);line-height:1.15}
+ #fin .fin-stage__bar{flex-direction:column;gap:10px;text-align:center}
+ #fin .fin__soc{width:100%;gap:7px 12px}
+ #fin .fin__c{flex:auto;font-size:.62rem}
+}
+@media(prefers-reduced-motion:reduce){#fin *{animation:none!important;transition:none!important}}

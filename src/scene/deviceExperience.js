@@ -10,7 +10,7 @@ export function initDeviceExperience(){
  });
  const open=document.querySelector('#mobileChaptersOpen'),close=document.querySelector('#mobileChaptersClose');
  open.addEventListener('click',()=>dialog.showModal());close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
- const mobile=matchMedia('(max-width:900px)');
+ const mobile=matchMedia('(max-width:900px), (hover:none) and (pointer:coarse)');
  const setDevice=()=>{document.documentElement.dataset.experience=mobile.matches?'mobile':'desktop';if(!mobile.matches&&dialog.open)dialog.close();};
  setDevice();mobile.addEventListener('change',setDevice);
  let current='home',raf=0;

@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="src/styles/scene-isolation.css">
 <link rel="stylesheet" href="src/styles/luxury-motion.css">
 <link rel="stylesheet" href="src/styles/device-experience.css">
+<link rel="stylesheet" href="src/styles/finale-layout.css">
 </head>
 <body>
 <nav class="desktop-chapter-rail" id="desktopChapterRail" aria-label="Desktop chapter navigation"></nav>
@@ -638,11 +639,12 @@
 <!-- SCENE 11 — CINEMATIC FINALE & END CREDITS                              -->
 <!-- ====================================================================== -->
 <footer class="fin-stage lux-finale" id="fin" aria-label="Closing">
-  <div class="lux-stage lux-finale__stage" aria-hidden="true"><div class="lux-room"><div class="lux-room__wall"></div><div class="lux-room__floor"></div><div class="lux-room__threshold"></div></div><div class="lux-stage__frame"></div><div class="lux-stage__light"></div><div class="lux-stage__caption"><span>LG</span><i></i><span>THE FINAL CHAPTER</span></div></div>
-  <div class="lux-finale__curtain" aria-hidden="true"><div class="lux-finale__door lux-finale__door--left"></div><div class="lux-finale__door lux-finale__door--right"></div><div class="lux-finale__farewell"><span>FINAL CHAPTER</span><strong class="lux-letter-line" data-letter-text="THANK YOU"></strong><small>FOR EXPLORING MY WORLD</small></div></div>
-
   <div class="fin-stage__wrap">
     <div class="fin-stage__grid">
+      <div class="lux-stage lux-finale__stage" aria-hidden="true">
+        <div class="lux-room"><div class="lux-room__wall"><div class="lux-finale__panel lux-finale__panel--left"></div><div class="lux-finale__panel lux-finale__panel--right"></div></div><div class="lux-room__floor"></div><div class="lux-room__threshold"></div></div>
+        <div class="lux-stage__frame"></div><div class="lux-stage__light"></div>
+      </div>
       <div class="fin-stage__left">
         <p class="c-eyebrow fin-anim">FINAL SCENE &middot; LOGESHWARAN G</p>
         <h2 class="fin-stage__headline" id="finTitle">
@@ -678,6 +680,11 @@
     </div>
 
     <div class="fin-stage__footer">
+      <div class="lux-finale__farewell" aria-label="Thank you for exploring my world">
+        <span class="lux-finale__overline">FINAL CHAPTER</span>
+        <strong>THANK <em>YOU</em></strong>
+        <small>FOR EXPLORING MY WORLD</small>
+      </div>
       <div class="fin-stage__divider" aria-hidden="true"></div>
       <div class="fin-stage__credits" aria-label="Closing Credits">
         <span>DESIGNED WITH PURPOSE</span>
