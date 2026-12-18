@@ -14,9 +14,9 @@ export async function initCinematicWorld(){
   const controller=new AbortController(), signal=controller.signal;
   const views=[
     ['identity','#about .about-figure'],
-    ['skills','#techStage'],['journey','.journey-clock'],
-    ['museum','#worldMuseumView'],['arena','#arenaWorldView'],
-    ['research','#researchWorldView'],['startup','#startupWorldView'],
+    ['skills','#techStage'],
+    ['museum','#worldMuseumView'],
+    ['startup','#startupWorldView'],
   ];
   const targets=views.map(([id,selector])=>[id,document.querySelector(selector)]).filter(([,el])=>el);
   const canvasSupported=()=>{try{return !!window.WebGL2RenderingContext;}catch{return false;}};
