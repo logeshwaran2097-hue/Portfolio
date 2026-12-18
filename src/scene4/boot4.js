@@ -173,7 +173,7 @@ export async function initGallery() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const f = gallery.resize(w, h, dpr);
     portrait = w / h < 0.75;
-    if(matchMedia("(max-width:900px), (hover:none) and (pointer:coarse)").matches){cards.forEach(el=>{el.style.display="";el.style.left="";el.style.top="";el.style.width="";});person.style.width="";person.style.left="";person.style.top="";return;}
+    if(w<=900){cards.forEach(el=>{el.style.display="";el.style.left="";el.style.top="";el.style.width="";});person.style.width="";person.style.left="";person.style.top="";return;}
     section.classList.toggle('is-portrait', portrait);
 
     for (let i = 0; i < cards.length; i++) {
@@ -284,7 +284,7 @@ export async function initGallery() {
     if (e.touches.length === 1) touchX = e.touches[0].clientX;
   }, { passive: true });
   section.addEventListener('touchend', (e) => {
-    if (matchMedia("(max-width:900px), (hover:none) and (pointer:coarse)").matches || !portrait || e.changedTouches.length !== 1) return;
+    if (window.innerWidth<=900 || !portrait || e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) < 48) return;
     portraitPage = (portraitPage + 1) % 3;
