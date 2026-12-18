@@ -1,6 +1,5 @@
 // Boot, orchestration, immediate 55:45 Hero bookend loop, and all portfolio scenes.
 import { initUniverse } from './scene2/boot2.js';
-import { initChrono } from './scene3/boot3.js';
 import { initFinale } from './scene6/boot6.js';
 import { initPortfolioSections } from './sections.js';
 import { initLuxuryIntro, initLuxuryChapters } from './scene/luxuryIntro.js';
@@ -8,6 +7,7 @@ import { initDeviceExperience } from './scene/deviceExperience.js';
 import { initWorldMuseum } from './world/museum.js';
 import { initCinematicWorld } from './world/world.js';
 import { initPremiumScenes } from './scene/premiumScenes.js';
+import { initEditorialScenes } from './scene/editorialScenes.js';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -37,6 +37,7 @@ async function main() {
   boot('opening', () => initLuxuryIntro(reduced));
   boot('portfolio content', initPortfolioSections);
   boot('premium exhibits', () => initPremiumScenes(reduced));
+  boot('editorial scenes', () => initEditorialScenes(reduced));
   boot('chapter motion', () => initLuxuryChapters(reduced));
   boot('device navigation', initDeviceExperience);
   boot('3D project museum', initWorldMuseum);
@@ -46,7 +47,6 @@ async function main() {
     section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));
   }
   boot('universe', () => initUniverse().catch((e) => { document.getElementById('universe')?.classList.add('is-fallback'); console.warn('[logesh] universe:', e.message); }));
-  boot('journey', () => initChrono().catch((e) => { document.getElementById('chrono')?.classList.add('is-fallback'); console.warn('[logesh] chrono:', e.message); }));
   boot('finale', initFinale);
 }
 
