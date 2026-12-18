@@ -1,13 +1,13 @@
 // Boot, orchestration, immediate 55:45 Hero bookend loop, and all portfolio scenes.
 import { initUniverse } from './scene2/boot2.js';
 import { initChrono } from './scene3/boot3.js';
-import { initGallery } from './scene4/boot4.js';
 import { initFinale } from './scene6/boot6.js';
 import { initPortfolioSections } from './sections.js';
 import { initLuxuryIntro, initLuxuryChapters } from './scene/luxuryIntro.js';
 import { initDeviceExperience } from './scene/deviceExperience.js';
 import { initWorldMuseum } from './world/museum.js';
 import { initCinematicWorld } from './world/world.js';
+import { initPremiumScenes } from './scene/premiumScenes.js';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -26,22 +26,28 @@ async function main() {
   root.classList.remove('is-booting');
   root.classList.add('is-header', 'is-settled');
 
-  initHeroBookendStage();
-  initLuxuryIntro(reduced);
-  initPortfolioSections();
-  initLuxuryChapters(reduced);
-  initDeviceExperience();
-  initWorldMuseum();
-  initCinematicWorld().catch(()=>{});
-  for (const id of ['universe', 'chrono', 'gallery']) {
+  // Feature boot isolation: one failed animation cannot hide the rest of the site.
+  const boot = (name, fn) => {
+    try {
+      const result = fn();
+      if (result?.catch) result.catch(error => console.warn('[portfolio] '+name+':', error.message));
+    } catch (error) { console.warn('[portfolio] '+name+':', error.message); }
+  };
+  boot('navigation', initHeroBookendStage);
+  boot('opening', () => initLuxuryIntro(reduced));
+  boot('portfolio content', initPortfolioSections);
+  boot('premium exhibits', () => initPremiumScenes(reduced));
+  boot('chapter motion', () => initLuxuryChapters(reduced));
+  boot('device navigation', initDeviceExperience);
+  boot('3D project museum', initWorldMuseum);
+  boot('3D world', initCinematicWorld);
+  for (const id of ['universe', 'chrono']) {
     const section = document.getElementById(id);
     section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));
   }
-
-  initUniverse().catch((e) => { document.getElementById('universe')?.classList.add('is-fallback'); console.warn('[logesh] universe:', e.message); });
-  initChrono().catch((e) => { document.getElementById('chrono')?.classList.add('is-fallback'); console.warn('[logesh] chrono:', e.message); });
-  initGallery().catch((e) => { document.getElementById('gallery')?.classList.add('is-fallback'); console.warn('[logesh] gallery:', e.message); });
-  initFinale().catch((e) => console.warn('[logesh] finale:', e.message));
+  boot('universe', () => initUniverse().catch((e) => { document.getElementById('universe')?.classList.add('is-fallback'); console.warn('[logesh] universe:', e.message); }));
+  boot('journey', () => initChrono().catch((e) => { document.getElementById('chrono')?.classList.add('is-fallback'); console.warn('[logesh] chrono:', e.message); }));
+  boot('finale', initFinale);
 }
 
 function initHeroBookendStage() {

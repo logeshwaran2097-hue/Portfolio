@@ -159,7 +159,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: #000 url('../../public/media/universe.jpg') center / cover no-repeat;
+  background: radial-gradient(ellipse at center, #303b46, #101419 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

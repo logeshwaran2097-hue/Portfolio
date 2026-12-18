@@ -1,6 +1,5 @@
-// Section-owned cinematics; no video asset is required. The existing portrait is
-// split into a lightweight masked gait rig during the entrance, then replaced
-// by the exact original still pose. No overlay survives outside the hero.
+// Section-owned cinematic opening. The original intact portrait appears via
+// a camera-style reveal; no artificial gait or sliced body assets are used.
 export function initLuxuryIntro(reduced) {
   let glyph=0;
   document.querySelectorAll('[data-letter-text]').forEach(line=>{
@@ -37,11 +36,11 @@ export function initLuxuryIntro(reduced) {
     hero.classList.add('lux-intro-running');phase('logo');
     if(gentle){hero.classList.add('lux-intro-gentle');phase('welcome');timers.push(setTimeout(finish,1700));return;}
     const queue=(ms,name)=>timers.push(setTimeout(()=>{if(running)phase(name);},ms));
-    queue(1000,'doors');
-    queue(2200,'welcome');
-    queue(4250,'approach');
-    queue(6450,'identity');
-    timers.push(setTimeout(finish,8050));
+    queue(350,'doors');
+    queue(1250,'welcome');
+    queue(3100,'approach');
+    queue(3850,'identity');
+    timers.push(setTimeout(finish,5050));
   }
   skip.addEventListener('click',()=>{finish();replay.focus({preventScroll:true});});
   replay.addEventListener('click',()=>play(true));
@@ -50,7 +49,10 @@ export function initLuxuryIntro(reduced) {
   window.addEventListener('scroll',()=>{if(running&&scrollY>Math.min(innerHeight*.4,300))finish();},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)finish();});
   window.addEventListener('pagehide',finish,{once:true});
-  if(location.hash && location.hash!=='#home'||reduced){finish();return;}
+  if((location.hash && location.hash!=='#home')||reduced){finish();return;}
+  let played=false;try{played=sessionStorage.getItem('lg-cinematic-intro')==='1';}catch{}
+  if(played){finish();return;}
+  try{sessionStorage.setItem('lg-cinematic-intro','1');}catch{}
   play();
 }
 

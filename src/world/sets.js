@@ -25,9 +25,9 @@ export function makeSets(lib,environment){
     const key=new T.DirectionalLight(0xffd6a0,3.4);key.position.set(-3,5,7);scene.add(key);
     const fill=new T.DirectionalLight(0xd2dcf0,1.3);fill.position.set(5,-1,3);scene.add(fill);
     const rim=new T.DirectionalLight(0xe1ad63,1.8);rim.position.set(2,3,-5);scene.add(rim);return scene;}
-  const base=makeScene();base.background=new T.Color(0x050505);base.fog=new T.FogExp2(0x050505,.042);
+  const base=makeScene();base.background=new T.Color(0x101820);base.fog=new T.FogExp2(0x101820,.035);
   const corridor=group(base);
-  const corridorFloor=new T.MeshStandardMaterial({color:0x060607,metalness:0,roughness:1,envMapIntensity:0});
+  const corridorFloor=new T.MeshStandardMaterial({color:0x1b242e,metalness:.15,roughness:.8,envMapIntensity:0});
   box(corridor,20,.18,54,corridorFloor,0,-2.65,-16);
   for(let k=0;k<11;k++){
     const z=3-k*4.7;
@@ -173,17 +173,6 @@ export function makeSets(lib,environment){
       const crest=screen(root,2.1,.63,labelMaterial('LBDC'),0,1.8,-.9);crest.scale.setScalar(.80);
       platform(root,2.4,-1.43,.15);
       update=c=>{devices.rotation.y=c.px*.23+Math.sin(c.t*.32)*.11;devices.rotation.x=c.py*.07;computer.position.y=Math.sin(c.t*.8)*.055;mobile.position.y=Math.sin(c.t*.73+1.6)*.11;crest.rotation.y=Math.sin(c.t*.42)*.12;};
-    }else if(id==='network'){
-      distance=8.3;fitWidth=5.4;
-      const constellation=group(root);const emblem=logo(constellation,.58,0,0,.2);
-      const orbit=torus(constellation,1.85,.026,m.brass,0,0,-.2);orbit.rotation.x=.3;
-      const names=['GH','IN','LC','TL','AI','LB'];const nodes=[];
-      names.forEach((name,i)=>{
-        const a=i/6*TAU,g=group(constellation,Math.cos(a)*1.7,Math.sin(a)*1.7,-.4);
-        const plate=screen(g,.55,.55,labelMaterial(name),0,0,0);line(constellation,[0,0,-.4],[g.position.x,g.position.y,-.4],m.brass,.009);
-        nodes.push({g,plate,a});
-      });
-      update=c=>{constellation.rotation.y=c.px*.19;emblem.rotation.y=Math.sin(c.t*.55)*.19;orbit.rotation.z=c.t*.06;nodes.forEach((o,i)=>{o.g.position.z=-.36+Math.sin(c.t*.55+i)*.22;const a=document.querySelector('.id-node--'+(i+1));o.g.scale.setScalar(a?.matches(':hover,:focus-visible')?1.4:1);});};
     }
     const set={scene,root,camera,distance,fitWidth,targetX,targetY,closeup,update};cache.set(id,set);return set;
   };

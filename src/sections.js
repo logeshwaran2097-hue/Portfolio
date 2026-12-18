@@ -51,7 +51,7 @@ function initCinematicReveals(reduced) {
 function initActiveNavHighlighting() {
   const links = [...document.querySelectorAll('.hdr__nav a, .menu a')];
   const sectionIds = [
-    'home', 'about', 'universe', 'education', 'chrono',
+    'home', 'about', 'universe', 'chrono', 'education', 'gallery',
     'projects-showcase', 'experience', 'research', 'entrepreneurship', 'professional-network', 'fin',
   ];
   const targets = sectionIds

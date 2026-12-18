@@ -13,10 +13,10 @@ export async function initCinematicWorld(){
   const mobileQuery=matchMedia('(max-width:900px), (hover:none) and (pointer:coarse)');
   const controller=new AbortController(), signal=controller.signal;
   const views=[
-    ['gate','#luxOpening'],['home','#luxPortraitTrack'],['identity','#about .about-figure'],
-    ['skills','#techStage'],['journey','.journey-clock'],['education','#education .edu-portrait'],
-    ['gallery','#gallery .gallery__world'],['museum','#worldMuseumView'],['arena','#arenaWorldView'],
-    ['research','#researchWorldView'],['startup','#startupWorldView'],['network','#idNetStage'],['finale','#fin .fin-stage__right'],
+    ['identity','#about .about-figure'],
+    ['skills','#techStage'],['journey','.journey-clock'],
+    ['museum','#worldMuseumView'],['arena','#arenaWorldView'],
+    ['research','#researchWorldView'],['startup','#startupWorldView'],
   ];
   const targets=views.map(([id,selector])=>[id,document.querySelector(selector)]).filter(([,el])=>el);
   const canvasSupported=()=>{try{return !!window.WebGL2RenderingContext;}catch{return false;}};
