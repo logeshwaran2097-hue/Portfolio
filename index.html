@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="src/styles/cinematic-sections.css">
 <link rel="stylesheet" href="src/styles/technology-universe.css">
 <link rel="stylesheet" href="src/styles/journey-cinematic.css">
+<link rel="stylesheet" href="src/styles/scene-isolation.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i class="scroll-progress__bar" id="scrollProgress"></i></div>
@@ -39,7 +40,6 @@
 <!-- SCENE 01 — CINEMATIC HERO (BOOKEND MATCHING FINAL SCENE)               -->
 <!-- ====================================================================== -->
 <div class="stage-wrap hero-bookend-wrap" id="home">
-  <canvas class="fin-stage__canvas" id="homeStageCanvas" aria-hidden="true"></canvas>
 
   <header class="hdr" id="hdr">
     <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
@@ -67,6 +67,8 @@
         <li><a href="#projects-showcase" data-nav>Projects</a></li>
         <li><a href="#experience" data-nav>Experience</a></li>
         <li><a href="#entrepreneurship" data-nav>Startup</a></li>
+      <li><a href="#research" data-nav>Research</a></li>
+      <li><a href="#problem-solving" data-nav>LeetCode</a></li>
         <li><a href="#contact" data-nav>Contact</a></li>
       </ul>
     </nav>
@@ -84,7 +86,6 @@
   </header>
 
   <section class="hero-bookend" id="heroBookend" aria-label="Introduction">
-    <span class="c-bgword hero-bookend__bgword" aria-hidden="true">LOGESHWARAN G</span>
     <div class="hero-bookend__grid">
       <div class="hero-bookend__left">
         <p class="c-eyebrow hero-anim" style="--d:0.1s;">WELCOME TO MY DIGITAL UNIVERSE</p>
@@ -117,7 +118,7 @@
       </div>
 
       <div class="hero-bookend__right">
-        <div class="fin-stage__platform hero-bookend__platform" aria-hidden="true"></div>
+
         <img class="fin-stage__char hero-bookend__char" id="homeChar" src="public/media/Logeshwaran_G_FullBody.webp" alt="Full-body cinematic character of Logeshwaran G in black formal suit" decoding="async">
       </div>
     </div>
@@ -134,6 +135,8 @@
       <li><a href="#projects-showcase" data-nav>Projects</a></li>
       <li><a href="#experience" data-nav>Experience</a></li>
       <li><a href="#entrepreneurship" data-nav>Startup</a></li>
+      <li><a href="#research" data-nav>Research</a></li>
+      <li><a href="#problem-solving" data-nav>LeetCode</a></li>
       <li><a href="#contact" data-nav>Contact</a></li>
       <li><a href="public/resume/Logeshwaran_G_Premium_Resume.pdf" download="Logeshwaran_G_Premium_Resume.pdf">Download Resume</a></li>
     </ul>
@@ -150,13 +153,12 @@
 </div>
 
 <main class="flow">
-  <div class="hero-spacer" aria-hidden="true"></div>
+
 
   <!-- ==================================================================== -->
   <!-- ABOUT ME SECTION                                                     -->
   <!-- ==================================================================== -->
   <section class="c-sec" id="about" aria-labelledby="aboutTitle">
-    <span class="c-bgword" aria-hidden="true">BEYOND THE CODE</span>
     <div class="c-wrap">
       <div class="about-stage c-reveal">
         <div class="about-figure">
@@ -214,7 +216,7 @@
       </div>
       <div class="tech-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="tech-floor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="tech-character"><img class="tech-character__reflection" src="public/media/Logeshwaran_G_FullBody.webp" alt="" aria-hidden="true"><img class="tech-character__photo" src="public/media/Logeshwaran_G_FullBody.webp" alt="Logeshwaran G in black formal wear"><div class="tech-character__shadow" aria-hidden="true"></div></div>
+      <div class="tech-character"><img class="tech-character__photo" src="public/media/Logeshwaran_G_FullBody.webp" alt="Logeshwaran G in black formal wear"><div class="tech-character__shadow" aria-hidden="true"></div></div>
       <div class="tech-wing tech-wing--left" aria-label="Programming and software technologies"><button type="button" class="tech-node" data-tech="python" data-category="Programming" data-description="Build AI models, automation and backend services." aria-label="Python — Build AI models, automation and backend services." style="--i:0;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/python.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Python</strong><small>Programming</small></span><i aria-hidden="true"></i></button>
 <button type="button" class="tech-node" data-tech="c" data-category="Programming" data-description="Systems programming and memory-aware problem solving." aria-label="C — Systems programming and memory-aware problem solving." style="--i:1;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/c.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>C</strong><small>Programming</small></span><i aria-hidden="true"></i></button>
 <button type="button" class="tech-node" data-tech="java" data-category="Programming" data-description="Object-oriented applications and data structures." aria-label="Java — Object-oriented applications and data structures." style="--i:2;--side:-1"><span class="tech-node__icon"><img src="public/tools/individual/java.svg" alt="" width="30" height="30" loading="lazy"></span><span class="tech-node__copy"><strong>Java</strong><small>Programming</small></span><i aria-hidden="true"></i></button>
@@ -350,8 +352,7 @@
   </section>
 
   <section class="c-sec" id="projects-showcase" aria-labelledby="projShowcaseTitle">
-    <canvas class="proj-bg-canvas" id="projBgCanvas" aria-hidden="true"></canvas>
-    <span class="c-bgword" aria-hidden="true">IDEAS INTO REALITY</span>
+
     <div class="c-wrap">
       <p class="c-eyebrow c-reveal">Scene 06 &middot; Featured Projects</p>
       <h2 class="c-heading c-reveal" id="projShowcaseTitle">Ideas Into Reality</h2>
@@ -374,8 +375,6 @@
   <!-- SCENE 07 — THE INNOVATION ARENA (BEYOND THE CLASSROOM)               -->
   <!-- ==================================================================== -->
   <section class="c-sec c-sec--alt" id="experience" aria-labelledby="expTitle">
-    <canvas class="stage-bg-canvas" id="expCanvas" aria-hidden="true"></canvas>
-    <span class="c-bgword" aria-hidden="true">INNOVATION ARENA</span>
     <div class="c-wrap" style="max-width: 1360px;">
       <p class="c-eyebrow c-reveal">Scene 07 &middot; The Innovation Arena</p>
       <h2 class="c-heading c-reveal" id="expTitle">Beyond the Classroom</h2>
@@ -404,7 +403,7 @@
 
         <!-- Centre Core: 06 Offline + 16 Total + 10 Online -->
         <div class="arena-core" aria-label="Hackathon Participation Statistics">
-          <div class="arena-core__ring" aria-hidden="true"></div>
+
           <div class="arena-core__total">
             <span class="arena-core__num" data-count-target="16" data-count-pad="2">16</span>
             <span class="arena-core__lbl">Total Hackathon Participations</span>
@@ -478,8 +477,19 @@
   <!-- ==================================================================== -->
   <!-- SCENE 08 — ENTREPRENEURSHIP — LB DIGITAL CREATIONS STUDIO            -->
   <!-- ==================================================================== -->
+  <section class="c-sec" id="research" aria-labelledby="researchTitle">
+    <div class="c-wrap research-grid">
+      <div class="c-reveal"><p class="c-eyebrow">Research &amp; Technical Presentation</p><h2 id="researchTitle" class="c-heading">Research Into Reality</h2><p class="c-lead">AI Safety Surveillance</p><p class="c-lead">Exploring computer vision for workplace safety and protective equipment monitoring.</p><div class="research-label">PAPER PRESENTATION · COMPUTER VISION</div></div>
+      <figure class="research-blueprint c-reveal" aria-label="Illustrative AI safety surveillance architecture">
+        <svg viewBox="0 0 540 240" role="img" aria-label="Video input, detection model, safety alert">
+          <g fill="none" stroke="#697f93" stroke-width="1"><path d="M20 20H520V220H20Z M20 60H520 M20 180H520 M190 60V180 M350 60V180"/><path class="research-path" pathLength="1" stroke="#d4af37" stroke-width="3" d="M105 120H270H435"/></g>
+          <g fill="#111820" stroke="#a8c4db"><rect x="43" y="91" width="124" height="58" rx="3"/><rect x="208" y="91" width="124" height="58" rx="3"/><rect x="373" y="91" width="124" height="58" rx="3"/></g>
+          <g fill="#e0edf5" font-size="12" font-family="monospace" text-anchor="middle"><text x="105" y="124">VIDEO INPUT</text><text x="270" y="124">AI DETECTION</text><text x="435" y="124">SAFETY ALERT</text><text x="270" y="43">SYSTEM CONCEPT / 01</text></g>
+        </svg><figcaption>ILLUSTRATIVE ARCHITECTURE · NOT A LIVE MONITORING SYSTEM</figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="c-sec" id="entrepreneurship" aria-labelledby="lbdcTitle">
-    <span class="c-bgword" aria-hidden="true">LB DIGITAL CREATIONS</span>
     <div class="c-wrap">
       <div class="lbdc-stage c-reveal">
         <div class="lbdc-studio">
@@ -516,7 +526,7 @@
           </div>
 
           <div class="lbdc-device-stage">
-            <div class="lbdc-ring" aria-hidden="true"></div>
+
             <figure class="lbdc-mockup">
               <img src="public/assets/projects/lb-digital-creations.webp" alt="LB Digital Creations illustrative laptop and smartphone event website preview" loading="lazy" decoding="async">
               <figcaption>Illustrative Brand Preview &middot; Wedding &amp; Event Studio</figcaption>
@@ -531,15 +541,13 @@
   <!-- SCENE 09 — ALGORITHM INTELLIGENCE UNIVERSE & IDENTITY NETWORK        -->
   <!-- ==================================================================== -->
   <section class="c-sec c-sec--alt" id="problem-solving" aria-labelledby="psTitle">
-    <canvas class="stage-bg-canvas" id="algoBgCanvas" aria-hidden="true"></canvas>
-    <span class="c-bgword" aria-hidden="true">100+ LEETCODE</span>
     <div class="c-wrap">
       <div class="ps-stage c-reveal">
         <div>
           <p class="c-eyebrow">Scene 09 &middot; Algorithm Intelligence Universe</p>
           <h2 class="c-heading ps-title-anim" id="psTitle">Engineering the Way I Think</h2>
           <div class="algo-holo-badge">
-            <span class="algo-holo-ring" aria-hidden="true"></span>
+
             <span class="ps-count" data-count-target="100" data-count-suffix="+">100+</span>
             <span class="algo-holo-label">LeetCode Problems</span>
           </div>
@@ -551,7 +559,8 @@
             <button type="button" class="algo-pill" data-algo="two-pointers">Two Pointers</button>
             <button type="button" class="algo-pill" data-algo="strings">Strings</button>
             <button type="button" class="algo-pill" data-algo="linked-lists">Linked Lists</button>
-            <button type="button" class="algo-pill" data-algo="stacks-queues">Stacks &amp; Queues</button>
+            <button type="button" class="algo-pill" data-algo="stacks">Stacks</button>
+            <button type="button" class="algo-pill" data-algo="queues">Queues</button>
             <button type="button" class="algo-pill" data-algo="trees">Trees</button>
             <button type="button" class="algo-pill" data-algo="graphs">Graphs</button>
             <button type="button" class="algo-pill" data-algo="dp">Dynamic Programming</button>
@@ -577,6 +586,9 @@
             </div>
           </div>
           <canvas id="algoCanvas" width="480" height="270" aria-label="Interactive algorithm visualization"></canvas>
+          <div class="algo-step" id="algoStep"></div>
+          <div class="algo-code" id="algoCode" aria-label="Pseudocode"></div>
+          <p class="algo-legend"><span>● Comparison</span><span>● Selected</span><span>● Success</span></p>
         </div>
       </div>
 
@@ -627,8 +639,6 @@
   <!-- SCENE 10 — FUTURISTIC CONTACT CENTRE                                 -->
   <!-- ==================================================================== -->
   <section class="c-sec" id="contact" aria-labelledby="contactTitle">
-    <canvas class="stage-bg-canvas" id="contactCanvas" aria-hidden="true"></canvas>
-    <span class="c-bgword" aria-hidden="true">LET'S CONNECT</span>
     <div class="c-wrap">
       <p class="c-eyebrow c-reveal">Scene 10 &middot; Communication Centre</p>
       <h2 class="c-heading c-reveal" id="contactTitle">Let&rsquo;s Connect</h2>
@@ -692,7 +702,6 @@
 <!-- SCENE 11 — CINEMATIC FINALE & END CREDITS                              -->
 <!-- ====================================================================== -->
 <footer class="fin-stage" id="fin" aria-label="Closing">
-  <canvas class="fin-stage__canvas" id="finStageCanvas" aria-hidden="true"></canvas>
 
   <div class="fin-stage__wrap">
     <div class="fin-stage__grid">
@@ -724,7 +733,7 @@
       </div>
 
       <div class="fin-stage__right">
-        <div class="fin-stage__platform" aria-hidden="true"></div>
+
         <img class="fin-stage__char" id="finChar" src="public/media/Logeshwaran_G_FullBody.webp" alt="Full-body cinematic character of Logeshwaran G in black formal suit" loading="lazy" decoding="async">
       </div>
     </div>

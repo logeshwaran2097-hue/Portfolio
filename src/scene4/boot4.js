@@ -11,8 +11,6 @@
 //   hover    -> the card lifts toward the camera; its siblings ease back
 //   scroll   -> past the intro, the whole universe dollies subtly toward you
 
-import { createGL } from '../gl/renderer.js';
-import { Gallery } from './gallery.js';
 import { CARDS, PERSON, PORTRAIT, fitCover } from './layout4.js';
 import { sample4 } from './timeline4.js';
 
@@ -108,12 +106,10 @@ export async function initGallery() {
   const person = document.getElementById('galleryPerson');
   if (!section || !canvas || !deck || !person) return null;
 
-  const gl = createGL(canvas);
-  if (!gl) {
-    section.classList.add('is-fallback', 'is-set');
-    return null;
-  }
-  const gallery = new Gallery(canvas, gl);
+  // The project deck is DOM-based; keep its perspective animation without
+  // repainting the old red photographic room or a second portrait underneath.
+  const gallery = { par:{x:0,y:0}, dolly:0, resize:(w,h)=>fitCover(w,h), render:()=>{} };
+  canvas.remove();
   const preloadAsset = (src) => new Promise((resolve) => {
     const img = new Image();
     img.onload = resolve;
@@ -121,7 +117,6 @@ export async function initGallery() {
     img.src = src;
   });
   await Promise.all([
-    gallery.load(),
     preloadAsset('public/projects/person_back.png'),
     ...CARDS.map((c) => preloadAsset(c.image)),
   ]);
@@ -167,24 +162,7 @@ export async function initGallery() {
   });
   person.style.zIndex = '34';
 
-  // Probe optional WebM turning/motion assets under public/projects/char/
-  const REQUIRED_S4_CLIPS = [
-    'public/projects/char/character-walk-in.webm',
-    'public/projects/char/character-turn-180.webm',
-    'public/projects/char/character-back-idle.webm',
-    'public/projects/char/character-back-look-left.webm',
-    'public/projects/char/character-back-look-right.webm',
-    'public/projects/char/character-present-project.webm',
-    'public/projects/char/character-turn-front.webm',
-  ];
-  Promise.all(REQUIRED_S4_CLIPS.map((u) => fetch(u, { method: 'HEAD' }).then((r) => [u, r.ok]).catch(() => [u, false])))
-    .then((res) => {
-      window.__SCENE4_CHAR_STATUS__ = {
-        mode: res.some(([, ok]) => ok) ? 'video-partial' : 'rear-image-fallback',
-        missingAssets: res.filter(([, ok]) => !ok).map(([u]) => u),
-      };
-    });
-
+  // Use the existing rear-view still; optional video assets are not requested.
   let portraitPage = 0;
 
   // ---- placement -----------------------------------------------------------
@@ -319,13 +297,13 @@ export async function initGallery() {
     if (!state.running) return;
     const dt = Math.min(0.05, (now - state.last) / 1000 || 0.016);
     state.last = now;
-    const t = reduced ? T4.live + 2 : (now - state.started) / 1000;
+    const t = reduced ? 0 : (now - state.started) / 1000;
     const s = sample4(t);
 
     // scroll dolly + continuous orbital choreography (always settled & visible)
     const r = section.getBoundingClientRect();
     const room = section.offsetHeight - window.innerHeight;
-    const sp = room > 4 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
+    const sp = !reduced && room > 4 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
     const sScroll = sample4(t);
 
     ptr.x = damp(ptr.x, ptr.inside ? ptr.tx : 0, 2.8, dt);
@@ -365,7 +343,7 @@ export async function initGallery() {
       + `scale(${(1 + sp * 0.025).toFixed(4)})`;
     person.style.opacity = '1';
 
-    state.raf = requestAnimationFrame(frame);
+    if(!reduced) state.raf = requestAnimationFrame(frame);
   };
 
   const start = () => {
@@ -382,7 +360,7 @@ export async function initGallery() {
       state.visible = e.isIntersecting;
       if (e.isIntersecting) start(); else stop();
     }
-  }, { threshold: 0.22 }).observe(section);
+  }, { threshold: 0 }).observe(section);
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') stop();
@@ -391,15 +369,6 @@ export async function initGallery() {
 
   labels.forEach((el, i) => el.style.setProperty('--li', String(i)));
 
-  // review hook: canvas only (the cards are DOM; screenshot the pane for those)
-  window.__shot4 = async (name = 'gallery', at = null) => {
-    const t = at !== null ? at : (performance.now() - state.started) / 1000;
-    gallery.render(t, sample4(t));
-    const url = canvas.toDataURL('image/png');
-    await fetch(`/__shot?name=${encodeURIComponent(name)}`, { method: 'POST', body: url });
-    return `${canvas.width}x${canvas.height} @ t=${t.toFixed(2)}`;
-  };
-  window.__gallery = { gallery, state, section };
-
+  window.addEventListener('pagehide',stop,{once:true});
   return { gallery, section };
 }

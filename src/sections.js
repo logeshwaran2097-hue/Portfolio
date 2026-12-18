@@ -44,7 +44,7 @@ function initCinematicReveals(reduced) {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0, rootMargin: '0px 0px -3% 0px' },
   );
   items.forEach((el) => io.observe(el));
 }
@@ -53,7 +53,7 @@ function initActiveNavHighlighting() {
   const links = [...document.querySelectorAll('.hdr__nav a, .menu a')];
   const sectionIds = [
     'home', 'about', 'universe', 'education', 'chrono',
-    'projects-showcase', 'experience', 'entrepreneurship', 'contact',
+    'projects-showcase', 'experience', 'research', 'entrepreneurship', 'problem-solving', 'contact',
   ];
   const targets = sectionIds
     .map((id) => document.getElementById(id))
@@ -115,10 +115,11 @@ function initCounters(reduced) {
       el.textContent = fmt(target);
       return;
     }
-    const start = performance.now();
+    const start = performance.now() + (el.closest('.arena-core__split') ? (target===6?180:350) : 0);
+    el.textContent=fmt(0);
     const dur = 1100;
     const step = (now) => {
-      const p = Math.min(1, (now - start) / dur);
+      const p = Math.max(0, Math.min(1, (now - start) / dur));
       const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = fmt(Math.round(target * eased));
       if (p < 1) requestAnimationFrame(step);
@@ -148,7 +149,6 @@ function initCounters(reduced) {
 
 function initProjectsShowcase(reduced) {
   const section = document.getElementById('projects-showcase');
-  const bgCanvas = document.getElementById('projBgCanvas');
   const filterWrap = document.getElementById('projectFilters');
   const grid = document.getElementById('projectGrid');
   const modal = document.getElementById('projectModal');
@@ -156,57 +156,11 @@ function initProjectsShowcase(reduced) {
   const modalClose = document.getElementById('projectModalClose');
   if (!filterWrap || !grid) return;
 
-  // Shared particle & spotlight environment (pauses offscreen)
-  let showcaseVisible = false;
-  let activeAnimators = [];
-  if (section && bgCanvas && !reduced) {
-    const bctx = bgCanvas.getContext('2d');
-    const pts = Array.from({ length: 42 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 0.9 + Math.random() * 1.8,
-      vx: (Math.random() - 0.5) * 0.014,
-      vy: -0.008 - Math.random() * 0.016,
-      gold: Math.random() > 0.68,
-    }));
-    const resizeBg = () => {
-      bgCanvas.width = section.clientWidth || 1200;
-      bgCanvas.height = section.clientHeight || 800;
-    };
-    resizeBg();
-    window.addEventListener('resize', resizeBg);
-    let rafBg = 0;
-    let lastBg = 0;
-    const drawBg = (now) => {
-      if (!showcaseVisible) { rafBg = 0; return; }
-      const dt = Math.min(0.05, (now - lastBg) / 1000 || 0.016);
-      lastBg = now;
-      const t = now / 1000;
-      if (bctx) {
-        const W = bgCanvas.width;
-        const H = bgCanvas.height;
-        bctx.clearRect(0, 0, W, H);
-        for (const p of pts) {
-          p.x = (p.x + p.vx * dt + 1) % 1;
-          p.y = (p.y + p.vy * dt + 1) % 1;
-          bctx.fillStyle = p.gold ? 'rgba(212, 175, 55, 0.35)' : 'rgba(255, 36, 36, 0.32)';
-          bctx.beginPath();
-          bctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
-          bctx.fill();
-        }
-      }
-      for (const fn of activeAnimators) fn(t);
-      rafBg = requestAnimationFrame(drawBg);
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        showcaseVisible = e.isIntersecting;
-        if (showcaseVisible && !rafBg) {
-          lastBg = performance.now();
-          rafBg = requestAnimationFrame(drawBg);
-        }
-      }, { threshold: 0.08 }).observe(section);
-    }
+  let showcaseVisible = false, activeAnimators = [], rafBg = 0;
+  if(section && !reduced){
+    const tick=now=>{rafBg=0;if(!showcaseVisible||document.hidden)return;activeAnimators.forEach(fn=>fn(now/1000));rafBg=requestAnimationFrame(tick);};
+    const io=new IntersectionObserver(([e])=>{showcaseVisible=e.isIntersecting;if(showcaseVisible&&!rafBg)rafBg=requestAnimationFrame(tick);},{threshold:0});io.observe(section);
+    document.addEventListener('visibilitychange',()=>{if(showcaseVisible&&!document.hidden&&!rafBg)rafBg=requestAnimationFrame(tick);});
   }
 
   const filters = [
