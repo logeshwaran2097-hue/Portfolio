@@ -9,7 +9,7 @@ function pointAt(u){const t=clamp(u/5),iv=1-t;return {x:iv*iv*105+2*iv*t*600+t*t
 export async function initChrono(){
  const sec=document.getElementById('chrono'),stage=document.getElementById('journeyStage'),deck=document.getElementById('chronoDeck');if(!sec||!stage||!deck)return null;
  const cards=[...deck.querySelectorAll('.journey-card')],steps=[...sec.querySelectorAll('.journey-step')],prev=document.getElementById('chronoPrev'),next=document.getElementById('chronoNext'),counter=document.getElementById('journeyCounter'),status=document.getElementById('journeyStatusName'),bar=document.getElementById('journeyProgress'),hand=document.getElementById('journeyHand'),beam=document.getElementById('journeyBeam'),ripple=document.getElementById('journeyRipple'),group=document.getElementById('journeyNodes'),canvas=document.getElementById('journeyParticles'),ctx=canvas?.getContext('2d');
- if(cards.length!==6)return null;const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:720px)');
+ if(cards.length!==6)return null;const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:720px), (hover:none) and (pointer:coarse)');
  const nodes=YEARS.map((_,i)=>{const p=pointAt(i),el=document.createElementNS(NS,'circle');el.setAttribute('cx',p.x);el.setAttribute('cy',p.y);el.setAttribute('r','4');el.classList.add('jnode');group?.append(el);return el;});
  let current=0,target=0,velocity=0,active=-1,visible=false,raf=0,last=0,t=0,heat=0,px=0,py=0,tx=0,ty=0,width=1,height=1,dpr=1,navLock=null,trigger=null;
  const particles=Array.from({length:58},(_,i)=>({x:((i*119+9)%983)/983,y:((i*137+19)%977)/977,r:.6+i%4*.32,s:.4+i%5*.15}));

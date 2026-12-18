@@ -14,7 +14,7 @@ html.lux-intro-active .desktop-chapter-rail,html.lux-intro-active .mobile-dock{v
 #home.lux-intro-gentle #luxSkip{display:block!important}
 #home.lux-intro-gentle .lux-gate,#home.lux-intro-gentle .lux-opening__title{animation:none!important;transform:none!important;visibility:visible!important;opacity:1!important}
 #home.lux-intro-gentle .lux-opening__rail{display:none}
-@media(min-width:901px){
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
  .desktop-chapter-rail{position:fixed;right:11px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:7px}
  .desktop-chapter-rail a{position:relative;display:grid;place-items:center;width:29px;height:25px;border:1px solid #5a4931;border-radius:4px;color:#b5a181;background:#0c0b09e8;font:10px Oswald,sans-serif;text-decoration:none;transition:color .2s,border-color .2s}
  .desktop-chapter-rail a.active,.desktop-chapter-rail a:hover,.desktop-chapter-rail a:focus-visible{color:#fff1d2;border-color:#e8bd79;background:#251c10}
@@ -28,8 +28,8 @@ html.lux-intro-active .desktop-chapter-rail,html.lux-intro-active .mobile-dock{v
  .flow>.c-sec{padding-right:max(4.7vw,48px)}
  .gallery__pin,.tech-stage,.journey-stage{margin-right:0}
 }
-@media(min-width:901px) and (max-height:690px){.desktop-chapter-rail{gap:2px}.desktop-chapter-rail a{height:20px}}
-@media(max-width:900px){
+@media(min-width:901px) and (max-height:690px) and (hover:hover) and (pointer:fine){.desktop-chapter-rail{gap:2px}.desktop-chapter-rail a{height:20px}}
+@media(max-width:900px),(hover:none) and (pointer:coarse){
  /* Mobile is a personal, touch-first tour: a compact portrait presentation
     and an always-available bottom chapter dock, not a scaled desktop room. */
  body{padding-bottom:calc(59px + env(safe-area-inset-bottom,0px))}
@@ -172,7 +172,7 @@ html.lux-intro-active .desktop-chapter-rail,html.lux-intro-active .mobile-dock{v
 @keyframes lux-finale-clear{0%,70%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}
 #fin.is-on .fin-stage__grid{animation:lux-finale-content .8s 1.65s both}
 @keyframes lux-finale-content{from{opacity:0;translate:0 10px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
-@media(max-width:900px){
+@media(max-width:900px),(hover:none) and (pointer:coarse){
  .lux-opening .lux-gate--left{animation:mobile-gate-up 1.15s .08s both cubic-bezier(.65,.03,.16,1)}
  .lux-opening .lux-gate--right{animation:mobile-gate-down 1.15s .08s both cubic-bezier(.65,.03,.16,1)}
  .lux-opening .lux-opening__title strong{font-size:clamp(2rem,10.5vw,4rem)}

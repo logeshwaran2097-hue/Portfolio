@@ -40,7 +40,7 @@ export async function initUniverse(){
   if(!section||!stage||!camera||!canvas||!webgl)return null;
   const phaseEl=document.getElementById('techPhase'), meter=document.getElementById('techMeter'), readout=document.getElementById('techReadout');
   const cards=[...section.querySelectorAll('.tech-node')];
-  const narrow=matchMedia('(max-width:720px), (max-height:540px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow=matchMedia('(max-width:720px), (max-height:540px), (hover:none) and (pointer:coarse)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const ctx=null; // no ambient particle/halo rendering
   const particles=Array.from({length:72},(_,i)=>({x:((i*71+13)%997)/997,y:((i*137+37)%991)/991,s:.25+(i%7)/8,r:.65+(i%4)*.5,gold:i%3===0}));
   let env=null,visible=false,frameId=0,last=0,time=0,progress=0,px=0,py=0,tx=0,ty=0,active=null,phaseIndex=-1,width=1,height=1,dpr=1;

@@ -33,8 +33,10 @@
 <link rel="stylesheet" href="src/styles/luxury-motion.css">
 <link rel="stylesheet" href="src/styles/device-experience.css">
 <link rel="stylesheet" href="src/styles/finale-layout.css">
+<link rel="stylesheet" href="src/styles/world-cinematic.css">
 </head>
 <body>
+<canvas id="cinematicWorld" aria-hidden="true" hidden></canvas>
 <nav class="desktop-chapter-rail" id="desktopChapterRail" aria-label="Desktop chapter navigation"></nav>
 <nav class="mobile-dock" id="mobileDock" aria-label="Mobile quick navigation">
   <a href="#home" data-dock="home"><span>⌂</span>Home</a>
@@ -110,7 +112,8 @@
     <div class="lux-opening" id="luxOpening" aria-hidden="true" hidden>
       <div class="lux-gate lux-gate--left"><div class="lux-gate__panel"><i></i><b>LG</b><i></i></div></div>
       <div class="lux-gate lux-gate--right"><div class="lux-gate__panel"><i></i><b>LG</b><i></i></div></div>
-      <div class="lux-opening__title"><span>THE CINEMATIC EXPERIENCE</span><strong aria-label="Welcome to the world of Logeshwaran"><span class="lux-letter-line" data-letter-text="WELCOME TO THE"></span><span class="lux-letter-line" data-letter-text="WORLD OF"></span><em class="lux-letter-line" data-letter-text="LOGESHWARAN"></em></strong><small>LOGESHWARAN G &middot; CHAPTER 01</small></div>
+      <div class="lux-opening__monogram" aria-hidden="true"><span>LG</span><small>LOGESHWARAN G</small></div>
+      <div class="lux-opening__title"><span>THE CINEMATIC EXPERIENCE</span><strong aria-label="Welcome to the world of Logeshwaran G"><span class="lux-letter-line" data-letter-text="WELCOME TO THE"></span><span class="lux-letter-line" data-letter-text="WORLD OF"></span><em class="lux-letter-line" data-letter-text="LOGESHWARAN G"></em></strong><small>LOGESHWARAN G &middot; CHAPTER 01</small></div>
       <div class="lux-opening__rail"><i></i></div>
     </div>
     <div class="mobile-intro-action"><span>01 / THE CINEMATIC EXPERIENCE</span><button type="button" id="luxReplayTop" aria-label="Play cinematic opening">▶ Play opening</button></div>
@@ -219,8 +222,8 @@
           <span class="about-pillar__lbl">LeetCode Problems</span>
         </div>
         <div class="about-pillar">
-          <span class="about-pillar__val" data-count-target="4">4</span>
-          <span class="about-pillar__lbl">Featured Projects</span>
+          <span class="about-pillar__val" data-count-target="8">8</span>
+          <span class="about-pillar__lbl">Project Exhibits</span>
         </div>
         <div class="about-pillar">
           <span class="about-pillar__val" data-count-target="17">17</span>
@@ -398,6 +401,18 @@
       <h2 class="c-heading c-reveal" id="projShowcaseTitle">Ideas Into Reality</h2>
       <p class="c-lead c-reveal">Exploring the intersection of artificial intelligence, software engineering and innovation.</p>
 
+      <div class="world-museum c-reveal" id="worldMuseum" data-selected="0">
+        <div class="world-museum__eyebrow"><span>THE INNOVATION MUSEUM</span><span id="museumProjectIndex">01 / 08</span></div>
+        <figure id="worldMuseumView" class="world-art world-museum__view" data-world-drag aria-label="Interactive 3D project exhibition. Swipe to change project.">
+          <img class="world-museum-fallback" src="public/assets/projects/quantummentor.webp" alt="QuantumMentor illustrative project visual" loading="lazy" decoding="async">
+          <figcaption>ILLUSTRATIVE PROJECT EXHIBITS · MOVE OR SWIPE TO EXPLORE</figcaption>
+        </figure>
+        <div class="world-museum__info">
+          <div><span id="museumProjectStatus">Prototype</span><h3 id="museumProjectTitle" aria-live="polite">QuantumMentor</h3></div>
+          <button type="button" class="btn-cinematic btn-cinematic--gold" data-museum-details>Explore project &rarr;</button>
+        </div>
+        <div class="world-museum__controls"><button type="button" data-museum-prev aria-label="Previous project">‹</button><div id="museumSteps" role="group" aria-label="Select a project"></div><button type="button" data-museum-next aria-label="Next project">›</button></div>
+      </div>
       <div class="proj-filters c-reveal" id="projectFilters" role="group" aria-label="Filter projects by category"></div>
       <div class="mobile-swipe-label">Swipe to explore each featured project</div><div class="proj-grid" id="projectGrid"></div><div class="mobile-carousel-controls" data-mobile-controls="projectGrid"></div>
     </div>
@@ -444,6 +459,7 @@
 
         <!-- Centre Core: 06 Offline + 16 Total + 10 Online -->
         <div class="arena-core" aria-label="Hackathon Participation Statistics">
+          <div class="world-arena-visual" id="arenaWorldView" aria-hidden="true"></div>
 
           <div class="arena-core__total">
             <span class="arena-core__num" data-count-target="16" data-count-pad="2">16</span>
@@ -522,6 +538,7 @@
     <div class="c-wrap research-grid">
       <div class="c-reveal"><p class="c-eyebrow">Research &amp; Technical Presentation</p><h2 id="researchTitle" class="c-heading">Research Into Reality</h2><p class="c-lead">AI Safety Surveillance</p><p class="c-lead">Exploring computer vision for workplace safety and protective equipment monitoring.</p><div class="research-label">PAPER PRESENTATION · COMPUTER VISION</div></div>
       <figure class="research-blueprint c-reveal" aria-label="Illustrative AI safety surveillance architecture">
+        <div id="researchWorldView" class="world-research-visual" aria-hidden="true"><small>VISION INPUT &middot; INTELLIGENCE &middot; SIGNAL</small></div>
         <svg viewBox="0 0 540 240" role="img" aria-label="Video input, detection model, safety alert">
           <g fill="none" stroke="#697f93" stroke-width="1"><path d="M20 20H520V220H20Z M20 60H520 M20 180H520 M190 60V180 M350 60V180"/><path class="research-path" pathLength="1" stroke="#d4af37" stroke-width="3" d="M105 120H270H435"/></g>
           <g fill="#111820" stroke="#a8c4db"><rect x="43" y="91" width="124" height="58" rx="3"/><rect x="208" y="91" width="124" height="58" rx="3"/><rect x="373" y="91" width="124" height="58" rx="3"/></g>
@@ -568,9 +585,9 @@
 
           <div class="lbdc-device-stage">
 
-            <figure class="lbdc-mockup">
+            <figure class="lbdc-mockup world-art" id="startupWorldView" data-world-drag>
               <img src="public/assets/projects/lb-digital-creations.webp" alt="LB Digital Creations illustrative laptop and smartphone event website preview" loading="lazy" decoding="async">
-              <figcaption>Illustrative Brand Preview &middot; Wedding &amp; Event Studio</figcaption>
+              <figcaption>Illustrative Brand Preview &middot; Wedding &amp; Event Studio<br><small>ROTATE WITH YOUR POINTER OR TOUCH</small></figcaption>
             </figure>
           </div>
         </div>

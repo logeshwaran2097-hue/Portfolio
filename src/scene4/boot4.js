@@ -99,6 +99,45 @@ const GALLERY_DETAILS = {
   },
 };
 
+export function openGalleryProject(idx, trigger) {
+  const modal=document.getElementById('projectModal'), modalBody=document.getElementById('projectModalBody'), modalClose=document.getElementById('projectModalClose');
+  if(!modal||!modalBody)return;
+    const card = CARDS[idx];
+    if (!card) return;
+    const info = GALLERY_DETAILS[card.id] || {
+      category: 'Architecture & Core Stack',
+      status: 'Supporting Technology',
+      overview: `${card.title} powers Logeshwaran G's AI, backend, and full-stack software architectures.`,
+      problem: 'Modern AI and web applications require reliable, modular engineering layers.',
+      solution: `Integrates ${card.title} into scalable, maintainable workflows.`,
+      features: ['Integrated across featured projects', 'Production-minded architecture'],
+      stack: [card.title],
+    };
+    modalBody.innerHTML = `
+      <p class="proj-modal__eyebrow">${info.category} &middot; ${info.status}</p>
+      <h3 class="proj-modal__title" id="projectModalTitle">${card.title}</h3>
+      <img src="${card.image}" alt="${card.title} illustrative visual" style="width:100%;max-height:230px;object-fit:cover;border-radius:4px;border:1px solid rgba(255,32,32,0.28);margin:0.85rem 0;">
+      <p style="font-size:0.75rem;color:#A1A1AA;margin-top:-0.4rem;margin-bottom:0.65rem;">Illustrative cinematic visual representing ${card.title}.</p>
+      <p class="proj-modal__desc">${info.overview}</p>
+      <h4 class="proj-modal__subhead">Problem &amp; Solution</h4>
+      <p class="proj-modal__desc"><strong style="color:#fff;">Problem:</strong> ${info.problem}<br><strong style="color:#fff;">Solution:</strong> ${info.solution}</p>
+      <h4 class="proj-modal__subhead">Key Features</h4>
+      <ul class="proj-modal__list">${info.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+      <h4 class="proj-modal__subhead">Technology Stack</h4>
+      <div class="proj-modal__tags">${info.stack.map((s) => `<span>${s}</span>`).join('')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.25rem;">
+        ${info.repoUrl ? `<a class="btn-cinematic btn-cinematic--ghost" href="${info.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a>` : ''}
+        ${info.demoUrl ? `<a class="btn-cinematic btn-cinematic--primary" href="${info.demoUrl}" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>` : ''}
+      </div>
+    `;
+  modal.hidden=false;
+  document.body.style.overflow='hidden';
+  modalClose?.focus();
+  const returnFocus=()=>{if(modal.hidden)trigger?.focus?.({preventScroll:true});};
+  const observer=new MutationObserver(()=>{if(modal.hidden){observer.disconnect();returnFocus();}});
+  observer.observe(modal,{attributes:true,attributeFilter:['hidden']});
+}
+
 export async function initGallery() {
   const section = document.getElementById('gallery');
   const canvas = document.getElementById('galleryStage');
@@ -173,7 +212,7 @@ export async function initGallery() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const f = gallery.resize(w, h, dpr);
     portrait = w / h < 0.75;
-    if(w<=900){cards.forEach(el=>{el.style.display="";el.style.left="";el.style.top="";el.style.width="";});person.style.width="";person.style.left="";person.style.top="";return;}
+    if(matchMedia("(max-width:900px), (hover:none) and (pointer:coarse)").matches){cards.forEach(el=>{el.style.display="";el.style.left="";el.style.top="";el.style.width="";});person.style.width="";person.style.left="";person.style.top="";return;}
     section.classList.toggle('is-portrait', portrait);
 
     for (let i = 0; i < cards.length; i++) {
@@ -238,44 +277,10 @@ export async function initGallery() {
     }
   });
 
-  // click: open #projectModal with full details for the selected screen
-  const modal = document.getElementById('projectModal');
-  const modalBody = document.getElementById('projectModalBody');
-  const modalClose = document.getElementById('projectModalClose');
-  deck.addEventListener('click', (e) => {
-    const btn = e.target.closest('.g-card');
-    if (!btn || !modal || !modalBody) return;
-    const idx = Number(btn.dataset.i);
-    const card = CARDS[idx];
-    if (!card) return;
-    const info = GALLERY_DETAILS[card.id] || {
-      category: 'Architecture & Core Stack',
-      status: 'Supporting Technology',
-      overview: `${card.title} powers Logeshwaran G's AI, backend, and full-stack software architectures.`,
-      problem: 'Modern AI and web applications require reliable, modular engineering layers.',
-      solution: `Integrates ${card.title} into scalable, maintainable workflows.`,
-      features: ['Integrated across featured projects', 'Production-minded architecture'],
-      stack: [card.title],
-    };
-    modalBody.innerHTML = `
-      <p class="proj-modal__eyebrow">${info.category} &middot; ${info.status}</p>
-      <h3 class="proj-modal__title" id="projectModalTitle">${card.title}</h3>
-      <img src="${card.image}" alt="${card.title} illustrative visual" style="width:100%;max-height:230px;object-fit:cover;border-radius:4px;border:1px solid rgba(255,32,32,0.28);margin:0.85rem 0;">
-      <p style="font-size:0.75rem;color:#A1A1AA;margin-top:-0.4rem;margin-bottom:0.65rem;">Illustrative cinematic visual representing ${card.title}.</p>
-      <p class="proj-modal__desc">${info.overview}</p>
-      <h4 class="proj-modal__subhead">Problem &amp; Solution</h4>
-      <p class="proj-modal__desc"><strong style="color:#fff;">Problem:</strong> ${info.problem}<br><strong style="color:#fff;">Solution:</strong> ${info.solution}</p>
-      <h4 class="proj-modal__subhead">Key Features</h4>
-      <ul class="proj-modal__list">${info.features.map((f) => `<li>${f}</li>`).join('')}</ul>
-      <h4 class="proj-modal__subhead">Technology Stack</h4>
-      <div class="proj-modal__tags">${info.stack.map((s) => `<span>${s}</span>`).join('')}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.25rem;">
-        ${info.repoUrl ? `<a class="btn-cinematic btn-cinematic--ghost" href="${info.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a>` : ''}
-        ${info.demoUrl ? `<a class="btn-cinematic btn-cinematic--primary" href="${info.demoUrl}" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>` : ''}
-      </div>
-    `;
-    modal.hidden = false;
-    modalClose?.focus();
+  // Both the panoramic museum and the 3D device gallery expose this same factual detail view.
+  deck.addEventListener('click',e=>{
+    const btn=e.target.closest('.g-card');
+    if(btn)openGalleryProject(Number(btn.dataset.i),btn);
   });
 
   // mobile portrait swipe between curated project screens
@@ -284,7 +289,7 @@ export async function initGallery() {
     if (e.touches.length === 1) touchX = e.touches[0].clientX;
   }, { passive: true });
   section.addEventListener('touchend', (e) => {
-    if (window.innerWidth<=900 || !portrait || e.changedTouches.length !== 1) return;
+    if (matchMedia("(max-width:900px), (hover:none) and (pointer:coarse)").matches || !portrait || e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) < 48) return;
     portraitPage = (portraitPage + 1) % 3;

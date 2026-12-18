@@ -6,6 +6,8 @@ import { initFinale } from './scene6/boot6.js';
 import { initPortfolioSections } from './sections.js';
 import { initLuxuryIntro, initLuxuryChapters } from './scene/luxuryIntro.js';
 import { initDeviceExperience } from './scene/deviceExperience.js';
+import { initWorldMuseum } from './world/museum.js';
+import { initCinematicWorld } from './world/world.js';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -29,6 +31,8 @@ async function main() {
   initPortfolioSections();
   initLuxuryChapters(reduced);
   initDeviceExperience();
+  initWorldMuseum();
+  initCinematicWorld().catch(()=>{});
   for (const id of ['universe', 'chrono', 'gallery']) {
     const section = document.getElementById(id);
     section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));

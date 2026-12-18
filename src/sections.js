@@ -102,7 +102,6 @@ function initCounters(reduced) {
 
   const animate = (el) => {
     if (el.dataset.counted === '1') return;
-    el.dataset.counted = '1';
     const target = Number(el.dataset.countTarget || 0);
     const suffix = el.dataset.countSuffix || '';
     const pad = Number(el.dataset.countPad || 0);
@@ -110,6 +109,9 @@ function initCounters(reduced) {
       const s = pad > 0 ? String(n).padStart(pad, '0') : String(n);
       return `${s}${suffix}`;
     };
+    const hero=el.closest('#home');
+    if(hero?.classList.contains('lux-intro-running')&&!['identity','settled'].includes(hero.dataset.introPhase)){el.textContent=fmt(0);return;}
+    el.dataset.counted = '1';
     if (reduced || target <= 1) {
       el.textContent = fmt(target);
       return;
@@ -127,6 +129,14 @@ function initCounters(reduced) {
     requestAnimationFrame(step);
   };
 
+  const hero=document.getElementById('home'), heroCounters=counters.filter(c=>c.closest('#home'));
+  if(hero&&!reduced){
+    const phases=new MutationObserver(()=>{
+      const phase=hero.dataset.introPhase;
+      if(phase==='logo'){heroCounters.forEach(el=>{el.dataset.counted='0';const pad=Number(el.dataset.countPad||0);el.textContent=(pad?String(0).padStart(pad,'0'):'0')+(el.dataset.countSuffix||'');});}
+      if(phase==='identity'||phase==='settled'){if(hero.getBoundingClientRect().bottom>0)heroCounters.forEach(animate);}
+    });phases.observe(hero,{attributes:true,attributeFilter:['data-intro-phase']});
+  }
   if (!('IntersectionObserver' in window)) {
     counters.forEach(animate);
     return;
