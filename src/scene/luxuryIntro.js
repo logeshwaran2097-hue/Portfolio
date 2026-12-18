@@ -6,23 +6,26 @@ export function initLuxuryIntro(reduced) {
   const opening=document.querySelector('#luxOpening');
   const skip=document.querySelector('#luxSkip');
   const replay=document.querySelector('#luxReplay');
+  const replayTop=document.querySelector('#luxReplayTop');
   if(!hero||!opening||!skip||!replay)return;
   const locked=[hero.querySelector('.hdr'),hero.querySelector('.hero-bookend__grid')].filter(Boolean);
   let timers=[], running=false;
   function phase(name){hero.dataset.introPhase=name;}
   function finish(){
     timers.forEach(clearTimeout);timers=[];running=false;
-    hero.classList.remove('lux-intro-running');phase('settled');
-    opening.hidden=true;skip.hidden=true;replay.disabled=false;locked.forEach(el=>el.inert=false);
+    hero.classList.remove('lux-intro-running','lux-intro-gentle');document.documentElement.classList.remove('lux-intro-active');phase('settled');
+    opening.hidden=true;skip.hidden=true;replay.disabled=false;if(replayTop)replayTop.disabled=false;locked.forEach(el=>el.inert=false);
   }
-  function play(){
-    if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  function play(manual=false){
+    const gentle=reduced||matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(gentle&&!manual){finish();return;}
     finish();
     window.scrollTo({top:0,behavior:'instant'});
-    running=true;opening.hidden=false;skip.hidden=false;replay.disabled=true;locked.forEach(el=>el.inert=true);
+    running=true;opening.hidden=false;skip.hidden=false;replay.disabled=true;if(replayTop)replayTop.disabled=true;document.documentElement.classList.add('lux-intro-active');locked.forEach(el=>el.inert=true);
     // Force a style boundary so replay restarts every gate and character track.
     hero.getBoundingClientRect();
     hero.classList.add('lux-intro-running');phase('welcome');
+    if(gentle){hero.classList.add('lux-intro-gentle');timers.push(setTimeout(finish,1700));return;}
     const queue=(ms,name)=>timers.push(setTimeout(()=>{if(running)phase(name);},ms));
     queue(950,'gate-open');
     queue(2100,'approach');
@@ -30,12 +33,13 @@ export function initLuxuryIntro(reduced) {
     timers.push(setTimeout(finish,5900));
   }
   skip.addEventListener('click',()=>{finish();replay.focus({preventScroll:true});});
-  replay.addEventListener('click',play);
+  replay.addEventListener('click',()=>play(true));
+  replayTop?.addEventListener('click',()=>play(true));
   document.addEventListener('keydown',e=>{if(running&&e.key==='Escape')finish();});
   window.addEventListener('scroll',()=>{if(running&&scrollY>Math.min(innerHeight*.4,300))finish();},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)finish();});
   window.addEventListener('pagehide',finish,{once:true});
-  if(location.hash && location.hash!=='#home'||reduced||scrollY>150){finish();return;}
+  if(location.hash && location.hash!=='#home'||reduced){finish();return;}
   play();
 }
 

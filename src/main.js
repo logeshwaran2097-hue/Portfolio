@@ -5,6 +5,7 @@ import { initGallery } from './scene4/boot4.js';
 import { initFinale } from './scene6/boot6.js';
 import { initPortfolioSections } from './sections.js';
 import { initLuxuryIntro, initLuxuryChapters } from './scene/luxuryIntro.js';
+import { initDeviceExperience } from './scene/deviceExperience.js';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -17,7 +18,6 @@ const app = {
 };
 
 async function main() {
-  initPortfolioSections();
   root.classList.add('js-ready');
 
   // Reveal navigation & staggered hero bookend immediately (0-1.8s)
@@ -26,7 +26,9 @@ async function main() {
 
   initHeroBookendStage();
   initLuxuryIntro(reduced);
+  initPortfolioSections();
   initLuxuryChapters(reduced);
+  initDeviceExperience();
   for (const id of ['universe', 'chrono', 'gallery']) {
     const section = document.getElementById(id);
     section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));

@@ -31,8 +31,21 @@
 <link rel="stylesheet" href="src/styles/journey-cinematic.css">
 <link rel="stylesheet" href="src/styles/scene-isolation.css">
 <link rel="stylesheet" href="src/styles/luxury-motion.css">
+<link rel="stylesheet" href="src/styles/device-experience.css">
 </head>
 <body>
+<nav class="desktop-chapter-rail" id="desktopChapterRail" aria-label="Desktop chapter navigation"></nav>
+<nav class="mobile-dock" id="mobileDock" aria-label="Mobile quick navigation">
+  <a href="#home" data-dock="home"><span>⌂</span>Home</a>
+  <a href="#universe" data-dock="universe"><span>✧</span>Skills</a>
+  <a href="#chrono" data-dock="chrono"><span>◷</span>Journey</a>
+  <a href="#gallery" data-dock="gallery"><span>▣</span>Work</a>
+  <button type="button" id="mobileChaptersOpen" aria-haspopup="dialog"><span>☰</span>More</button>
+</nav>
+<dialog class="mobile-chapters" id="mobileChapters" aria-label="Explore all chapters">
+  <div class="mobile-chapters__head"><div><small>LOGESHWARAN G</small><h2>Explore my world</h2></div><button type="button" id="mobileChaptersClose" aria-label="Close chapters">×</button></div>
+  <nav id="mobileChapterList" aria-label="All portfolio chapters"></nav>
+</dialog>
 <div class="scroll-progress" aria-hidden="true"><i class="scroll-progress__bar" id="scrollProgress"></i></div>
 
 <h1 class="sr-only">LOGESHWARAN G — Building Intelligence. Engineering Solutions. AI Developer, Backend Developer, Software Developer, Founder of LB Digital Creations.</h1>
@@ -99,6 +112,7 @@
       <div class="lux-opening__title"><span>AN IMMERSIVE PORTFOLIO</span><strong>WELCOME TO<br><em>MY WORLD</em></strong><small>LOGESHWARAN G &middot; CHAPTER 01</small></div>
       <div class="lux-opening__rail"><i></i></div>
     </div>
+    <div class="mobile-intro-action"><span>01 / THE CINEMATIC EXPERIENCE</span><button type="button" id="luxReplayTop" aria-label="Play cinematic opening">▶ Play opening</button></div>
     <div class="hero-bookend__grid">
       <div class="hero-bookend__left">
         <p class="c-eyebrow hero-anim lux-welcome-label" style="--d:0.1s;">WELCOME TO MY WORLD <span>01 / INTRODUCTION</span></p>
@@ -346,10 +360,12 @@
   <!-- ==================================================================== -->
   <section class="gallery" id="gallery" data-chapter="06" data-chapter-label="PROJECT EXHIBITION" aria-labelledby="galleryTitle">
     <div class="gallery__pin">
+      <div class="mobile-gallery-heading"><small>06 / PROJECT EXHIBITION</small><h2>Ideas Into Reality</h2><p>Swipe through every project. Tap any card for details.</p></div>
       <canvas id="galleryStage" aria-hidden="true"></canvas>
 
       <div class="gallery__world">
         <div class="gallery__deck" id="galleryDeck"></div>
+        <div class="gallery-mobile-controls" data-mobile-controls="galleryDeck"></div>
         <img class="gallery__person" id="galleryPerson" src="public/projects/person_back.png" alt="Logeshwaran G rear-view character in the project gallery" draggable="false" decoding="async">
       </div>
 
@@ -382,7 +398,7 @@
       <p class="c-lead c-reveal">Exploring the intersection of artificial intelligence, software engineering and innovation.</p>
 
       <div class="proj-filters c-reveal" id="projectFilters" role="group" aria-label="Filter projects by category"></div>
-      <div class="proj-grid" id="projectGrid"></div>
+      <div class="mobile-swipe-label">Swipe to explore each featured project</div><div class="proj-grid" id="projectGrid"></div><div class="mobile-carousel-controls" data-mobile-controls="projectGrid"></div>
     </div>
   </section>
 
@@ -403,6 +419,7 @@
       <h2 class="c-heading c-reveal" id="expTitle">Beyond the Classroom</h2>
       <p class="c-lead c-reveal">Turning Ideas Into Innovation Through Real-World Challenges.</p>
 
+      <div class="mobile-swipe-label">Swipe through the engineering exhibition</div>
       <div class="arena-stage c-reveal" id="arenaStage">
         <!-- Upper Left: Screen 01 — AI Thinkers -->
         <article class="arena-screen arena-screen--ul">
