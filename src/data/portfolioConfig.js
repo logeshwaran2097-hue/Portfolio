@@ -409,7 +409,7 @@ export const PORTFOLIO_CONFIG = {
     tagline: 'Beyond Innovation. Towards Excellence.',
     role: 'Founder — Logeshwaran G',
     websitePreview: 'https://altechnologies.online/',
-    officialSocials: [{"name":"WhatsApp Channel","url":"https://whatsapp.com/channel/0029VbDxieF9WtC06KDDQl3U"}],
+    officialSocials: [{"name":"Instagram","url":"https://www.instagram.com/al_technologies27/"},{"name":"WhatsApp Channel","url":"https://whatsapp.com/channel/0029VbDxieF9WtC06KDDQl3U"}],
     services: ['Software Development', 'AI & Automation', 'Education & Career'],
   },
 
