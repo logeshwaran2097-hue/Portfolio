@@ -1,18 +1,37 @@
 # Logeshwaran G — Cinematic AI & Software Engineering Portfolio
 
-A native JavaScript, HTML5, CSS3, and WebGL/GLSL cinematic portfolio built on the [`gireeshkumarreddy/cinematic-portofilo`](https://github.com/gireeshkumarreddy/cinematic-portofilo.git) foundation and personalized for **Logeshwaran G** (AI & Data Science Student | AI Developer | Backend Developer | Founder of LB Digital Creations).
+A native JavaScript, HTML5, CSS3, and WebGL/GLSL cinematic portfolio built on the [`gireeshkumarreddy/cinematic-portofilo`](https://github.com/gireeshkumarreddy/cinematic-portofilo.git) foundation and personalized for **Logeshwaran G** (AI & Data Science Student | AI Developer | Backend Developer | Founder of LB Digital Creations & AL Technologies).
 
 ---
+
+<p align="center"><strong>BUILDING INTELLIGENCE · ENGINEERING SOLUTIONS · FOUNDING DIGITAL VENTURES</strong></p>
+
+<p align="center">
+  <a href="https://logeshwaran-g.vercel.app/">Live Portfolio</a>
+  · <a href="https://lbdigitalcreations.in/">LB Digital Creations</a>
+  · <a href="https://al-technologies.corkyalder66.chatgpt.site">AL Technologies — Website Preview</a>
+</p>
+
+## Founder & Ventures
+
+| Venture | Focus |
+| --- | --- |
+| **LB Digital Creations** | Event websites, animated invitations, and personalized digital experiences |
+| **AL Technologies** | Software development, AI and automation, and education & career-focused learning |
+
+<p align="center">
+  <img src="public/assets/projects/al-technologies-venture.webp" alt="AL Technologies illustrative blue and silver technology brand artwork" width="700">
+</p>
 
 ## Project Overview
 
 - **Scene 01 — Cinematic Introduction**: WebGL compositor with mottled `#050505` plate, `#FF3030` crimson ember lighting, distressed `LOGESHWARAN` wordmark behind Logeshwaran's transparent portrait, animated role rotator, and quick action CTAs.
-- **About Me (`Beyond the Code`)**: Personal story, portrait, and animated counters (`100+` LeetCode Problems, `4` Featured Projects, `17` Core Technologies, `1` Entrepreneurial Venture).
+- **About Me (`Beyond the Code`)**: Personal story, portrait, and animated counters (`100+` LeetCode Problems, `8` Project Exhibits, `17` Core Technologies, `2` Entrepreneurial Ventures).
 - **Scene 02 — Technology Universe**: Procedural WebGL crimson particle canvas + Logeshwaran's portrait surrounded by 17 interactive 3D technology cards (Python, C, Java, SQL, FastAPI, Flask, React.js, Tailwind CSS, RAG, NLP, LLM Applications, Multi-Agent AI, PostgreSQL, Redis, Git/GitHub, Docker, Vercel).
 - **Scene 03 — Time Machine (`My Journey`)**: WebGL clock & illuminated timeline mapped to 6 academic and engineering milestones (`2025` to `2029 Goal`) with mouse, touch, and keyboard (`ArrowLeft`/`ArrowRight`) navigation.
 - **Education**: B.Tech in Artificial Intelligence & Data Science (`2025–2029`, V.S.B. Engineering College, Karur — Anna University, Chennai) with an animated academic timeline.
 - **Scene 04 — Floating Project Gallery & Ideas Into Reality**: WebGL amphitheatre + interactive project showcase with category filters (`All Projects`, `Artificial Intelligence`, `Web Development`, `Digital Twin`, `Education`), illustrative interface previews, and accessible detail modals for *QuantumMentor*, *Online Examination System*, *CX Intelligence & Autonomous Dispute Resolution*, and *AI Robo Twin*.
-- **Hackathons, Entrepreneurship & Problem Solving**: Experience cards (*AI Thinkers*, *Collaborative Development*, *Git/GitHub*, *AI-Assisted Development*), **LB Digital Creations** (`https://lbdigitalcreations.in`), `100+` LeetCode counter, and verified social profiles.
+- **Hackathons, Entrepreneurship & Problem Solving**: Experience cards (*AI Thinkers*, *Collaborative Development*, *Git/GitHub*, *AI-Assisted Development*), **LB Digital Creations** and **AL Technologies** venture exhibits, `100+` LeetCode counter, and verified social profiles.
 - **Contact & Resume**: Validated contact form with explicit `mailto:` composition fallback (no fake submission), configurable public phone number (`showPhone`), and working **View Resume** / **Download Resume** for `Logeshwaran_G_Premium_Resume.pdf`.
 - **Scene 06 — Closing Finale**: WebGL crimson closing stage (`LET'S BUILD SOMETHING INTELLIGENT.`) with action links and Back to Top.
 
@@ -49,7 +68,7 @@ python tools/process_assets.py
 
 ## Customization Instructions
 
-All personal info, roles, about paragraphs, 17 technologies, 6 journey milestones, education, 4 projects, experience cards, LB Digital Creations details, and social links are centralized in:
+All personal info, roles, about paragraphs, 17 technologies, 6 journey milestones, education, 4 projects, experience cards, LB Digital Creations and AL Technologies details, and social links are centralized in:
 
 - `src/data/portfolioConfig.js`
 

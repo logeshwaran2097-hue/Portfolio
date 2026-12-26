@@ -10,7 +10,7 @@ export const PORTFOLIO_CONFIG = {
     totalHackathons: offlineHackathons + onlineHackathons,
     leetcodeProblems: '100+',
     coreTechnologies: 17,
-    entrepreneurialVentures: 1,
+    entrepreneurialVentures: 2,
     teamName: 'AI Thinkers',
   },
   personal: {
@@ -22,14 +22,14 @@ export const PORTFOLIO_CONFIG = {
       'Software Developer',
       'AI Application Developer',
       'Aspiring AI Engineer',
-      'Founder of LB Digital Creations',
+      'Founder of LB Digital Creations & AL Technologies',
     ],
     animatedRoleLabels: [
       'AI Developer',
       'Backend Developer',
       'Software Developer',
       'Problem Solver',
-      'Founder — LBDC',
+      'Founder — LBDC & AL',
     ],
     heroSubtitle: 'Building Intelligence. Engineering Solutions.',
     heroDescription:
@@ -54,14 +54,14 @@ export const PORTFOLIO_CONFIG = {
       'I am Logeshwaran G, an Artificial Intelligence and Data Science student focused on building real-world software solutions.',
       'I have hands-on experience in Python, backend APIs, RAG and LLM applications, Natural Language Processing, databases and web development.',
       'Through academic projects, hackathons and collaborative development, I continuously explore how artificial intelligence can solve practical challenges.',
-      'I am also the founder and operator of LB Digital Creations, where I explore entrepreneurship through event-focused websites and interactive digital experiences.',
+      'I am the founder of LB Digital Creations and AL Technologies. At LB Digital Creations, I create event-focused websites and interactive digital experiences; AL Technologies focuses on software development, AI and automation, and education & career.',
       'My current focus is developing deeper expertise in AI engineering, backend systems and problem solving.',
     ],
     stats: [
       { value: '100+', label: 'LeetCode Problems', numeric: 100, suffix: '+' },
       { value: '4', label: 'Featured Projects', numeric: 4, suffix: '' },
       { value: '17', label: 'Core Technologies', numeric: 17, suffix: '' },
-      { value: '1', label: 'Entrepreneurial Venture', numeric: 1, suffix: '' },
+      { value: '2', label: 'Entrepreneurial Ventures', numeric: 2, suffix: '' },
     ],
   },
 
@@ -403,6 +403,14 @@ export const PORTFOLIO_CONFIG = {
     ],
   },
 
+  technologyVenture: {
+    brand: 'AL Technologies',
+    tagline: 'Beyond Innovation. Towards Excellence.',
+    role: 'Founder — Logeshwaran G',
+    websitePreview: 'https://al-technologies.corkyalder66.chatgpt.site',
+    services: ['Software Development', 'AI & Automation', 'Education & Career'],
+  },
+
   problemSolving: {
     heading: 'Engineering the Way I Think',
     count: 100,
@@ -442,6 +450,11 @@ export const PORTFOLIO_CONFIG = {
       name: 'LB Digital Creations (Startup)',
       handle: 'lbdigitalcreations.in',
       url: 'https://lbdigitalcreations.in',
+    },
+    {
+      name: 'AL Technologies (Website Preview)',
+      handle: 'AL Technologies',
+      url: 'https://al-technologies.corkyalder66.chatgpt.site',
     },
   ],
 };
