@@ -230,6 +230,24 @@
   @media(hover:hover){.venture-socials__links a.venture-socials__link:hover{border-color:var(--social-ink);transform:translateY(-2px)}}
   @media(prefers-reduced-motion:reduce){.venture-socials__links a.venture-socials__link{transition:none}.venture-socials__links a.venture-socials__link:hover{transform:none}}
   @media(max-width:350px){.venture-socials__links{display:grid;grid-template-columns:minmax(0,1fr)}.venture-socials__links a.venture-socials__link{width:100%}}
+
+  /* Real customer app screenshots in the existing venture media slots. */
+  .venture-app-visual{--device-line:#b99b6d80;--device-highlight:#e8c994;--device-bg:#121315;display:block;width:100%;min-width:0;max-width:540px;box-sizing:border-box;margin:0 auto;padding:clamp(12px,2.5vw,26px);border:1px solid var(--device-line);border-radius:15px;background:linear-gradient(140deg,#23201d,#111315);overflow:hidden;position:relative}
+  .venture-app-visual--al{--device-line:#527eaa9c;--device-highlight:#b6dcff;--device-bg:#111c2b;background:linear-gradient(140deg,#142439,#0a1526);margin:auto}
+  .venture-app-visual__screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,22px);align-items:start}
+  .venture-app-phone{min-width:0;display:grid;gap:.55rem}
+  .venture-app-phone img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;border:5px solid var(--device-bg);box-sizing:border-box;border-radius:clamp(12px,2vw,21px);box-shadow:0 0 0 1px var(--device-line),0 10px 18px #0006}
+  .al-venture .venture-app-phone img{aspect-ratio:auto;object-fit:contain}
+  .venture-app-phone__label{text-align:center;font:500 .72rem/1.4 system-ui,sans-serif;color:var(--device-highlight);}
+  .venture-app-visual figcaption{font:600 .72rem/1.45 system-ui,sans-serif;text-align:center;color:var(--device-highlight);padding:.8rem 0 0;margin:.4rem 0 0;border-top:1px solid var(--device-line)}
+  @media(max-width:400px){.venture-app-visual{padding:10px}.venture-app-visual__screens{gap:9px}.venture-app-phone img{border-width:3px;border-radius:12px}.venture-app-phone__label{font-size:.64rem}}
+
+  .venture-founder-portrait{display:grid;grid-template-columns:minmax(0,clamp(88px,11vw,130px)) minmax(0,1fr);gap:clamp(12px,2vw,20px);align-items:center;padding-bottom:clamp(12px,2.5vw,22px);margin:0 0 clamp(14px,2.5vw,24px);border-bottom:1px solid var(--device-line)}
+  .venture-app-visual .venture-founder-portrait img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:auto;border-radius:11px;border:1px solid var(--device-line)}
+  .venture-founder-portrait__copy{font:500 .78rem/1.6 system-ui,sans-serif;color:var(--device-highlight);min-width:0}
+  .venture-founder-portrait__copy strong{display:block;font:700 clamp(.9rem,1.65vw,1.15rem)/1.35 system-ui,sans-serif;color:#f8f4ea;margin-bottom:.35rem}
+  .venture-founder-portrait__copy span{display:block}
+  .venture-founder-portrait__copy small{display:block;color:var(--device-highlight);font-size:.65rem;margin-top:.3rem;opacity:.86}
 </style>
 </head>
 <body>
@@ -836,9 +854,9 @@
               <span>Interactive Digital Experiences</span>
               <span>WhatsApp Invitation Links</span>
               <span>QR-Based Access</span>
-              <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">3D Design &middot; Upcoming</span>
-              <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">Motion Graphics &middot; Upcoming</span>
-              <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">Motion Transformation &middot; Upcoming</span>
+              <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">3D Design &middot; Available</span>
+              <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">Motion Graphics &middot; Available</span>
+              <span style="border-color:rgba(212,175,55,0.4);color:#D4AF37;">Motion Transformation &middot; Available</span>
             </div>
 
             <div class="lbdc-enquiry" style="margin-top:1.5rem;">
@@ -857,11 +875,18 @@
             </div>
           </div>
 
-          <div class="lbdc-device-stage"><figure class="scene-pose scene-pose--startup" aria-label="AI-styled seated founder portrait of Logeshwaran G, black suit"><img src="public/media/poses/startup.webp" alt="AI-styled seated founder portrait of Logeshwaran G, black suit" loading="lazy" decoding="async"></figure>
+          <div class="lbdc-device-stage">
 
-            <figure class="lbdc-mockup world-art" id="startupWorldView" data-world-drag>
-              <img src="public/assets/projects/lb-digital-creations.webp" alt="LB Digital Creations illustrative laptop and smartphone event website preview" loading="lazy" decoding="async">
-              <figcaption>Illustrative Brand Preview &middot; Wedding &amp; Event Studio<br><small>ROTATE WITH YOUR POINTER OR TOUCH</small></figcaption>
+            <figure class="venture-app-visual venture-app-visual--lb" aria-label="LB Digital Creations founder and Android app screenshots">
+              <div class="venture-founder-portrait">
+                <img src="public/assets/projects/lbdc-founder-portrait.webp" width="454" height="788" alt="Approved AI-styled portrait of Logeshwaran G, founder of LB Digital Creations" loading="lazy" decoding="async">
+                <div class="venture-founder-portrait__copy"><strong>Logeshwaran G</strong><span>Founder of LB Digital Creations</span><small>AI-styled founder portrait</small></div>
+              </div>
+              <div class="venture-app-visual__screens">
+                <div class="venture-app-phone"><img src="public/assets/projects/lbdc-customer-home.webp" alt="LB Digital Creations Android customer app home, showing Explore services" width="480" height="1056" loading="lazy" decoding="async"><span class="venture-app-phone__label">Customer home</span></div>
+                <div class="venture-app-phone"><img src="public/assets/projects/lbdc-customer-feedback.webp" alt="LB Digital Creations Android app optional feedback and rating screen" width="480" height="1056" loading="lazy" decoding="async"><span class="venture-app-phone__label">Feedback &amp; rating</span></div>
+              </div>
+              <figcaption>Android app screenshots</figcaption>
             </figure>
           </div>
         </div>
@@ -888,9 +913,16 @@
             </div>
           </div>
         </div>
-        <figure class="al-venture__visual">
-          <img src="public/assets/projects/al-technologies-venture.webp" width="1000" height="563" alt="Illustrative silver technology architecture with flowing blue circuitry and software modules" loading="lazy" decoding="async">
-          <figcaption>Illustrative AL Technologies brand artwork</figcaption>
+        <figure class="al-venture__visual venture-app-visual venture-app-visual--al" aria-label="AL Technologies founder and customer app preview">
+          <div class="venture-founder-portrait">
+                <img src="public/assets/projects/al-founder-portrait.webp" width="455" height="744" alt="Approved AI-styled portrait of Logeshwaran G, founder of AL Technologies" loading="lazy" decoding="async">
+                <div class="venture-founder-portrait__copy"><strong>Logeshwaran G</strong><span>Founder of AL Technologies</span><small>AI-styled founder portrait</small></div>
+              </div>
+          <div class="venture-app-visual__screens">
+            <div class="venture-app-phone"><img src="public/assets/projects/al-customer-home.webp" alt="AL Technologies customer app home preview with launch offers and service navigation" width="585" height="1266" loading="lazy" decoding="async"><span class="venture-app-phone__label">Customer home</span></div>
+            <div class="venture-app-phone"><img src="public/assets/projects/al-customer-services.webp" alt="AL Technologies customer app service details preview" width="585" height="1266" loading="lazy" decoding="async"><span class="venture-app-phone__label">Service details</span></div>
+          </div>
+          <figcaption>Customer app preview</figcaption>
         </figure>
       </article>
     </div>

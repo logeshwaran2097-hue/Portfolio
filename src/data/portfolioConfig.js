@@ -398,9 +398,9 @@ export const PORTFOLIO_CONFIG = {
       'Interactive Digital Experiences',
       'WhatsApp Invitation Links',
       'QR-Based Access',
-      '3D Design (Upcoming)',
-      'Motion Graphics (Upcoming)',
-      'Motion Transformation (Upcoming)',
+      '3D Design (Available)',
+      'Motion Graphics (Available)',
+      'Motion Transformation (Available)',
     ],
   },
 
