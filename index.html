@@ -248,6 +248,13 @@
   .venture-founder-portrait__copy strong{display:block;font:700 clamp(.9rem,1.65vw,1.15rem)/1.35 system-ui,sans-serif;color:#f8f4ea;margin-bottom:.35rem}
   .venture-founder-portrait__copy span{display:block}
   .venture-founder-portrait__copy small{display:block;color:var(--device-highlight);font-size:.65rem;margin-top:.3rem;opacity:.86}
+
+  /* Udyam registration identifies two units of the same micro-enterprise. */
+  .venture-msme{--msme-ink:#f4dfaa;--msme-line:#b99b6d66;--msme-bg:#2d281e;display:grid;gap:.35rem;justify-items:start;margin:.85rem 0 1rem;max-width:100%;min-width:0}
+  .venture-msme--al{--msme-ink:#cae5ff;--msme-line:#76a9e066;--msme-bg:#162a40}
+  .venture-msme__badge{display:inline-flex;gap:.45rem;align-items:center;max-width:100%;box-sizing:border-box;border:1px solid var(--msme-line);background:var(--msme-bg);color:var(--msme-ink);padding:.48rem .7rem;border-radius:999px;font:700 .72rem/1.45 system-ui,sans-serif;letter-spacing:.015em}
+  .venture-msme__badge svg{flex:none}
+  .venture-msme__detail{display:block;color:var(--msme-ink);font:400 .72rem/1.55 system-ui,sans-serif;max-width:40ch;overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -847,6 +854,11 @@
               <strong style="color: #fff;">LB Digital Creations</strong> is my digital design studio focused on event websites, animated invitations, and personalized digital experiences.
             </p>
 
+            <div class="venture-msme venture-msme--lb">
+              <span class="venture-msme__badge"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Udyam Registered MSME</span>
+              <small class="venture-msme__detail">Registered micro-enterprise; LB Digital Creations and AL Technologies are listed units under the same Udyam registration.</small>
+            </div>
+
             <div class="lbdc-services" style="margin-top:1.25rem;">
               <span>Event Websites</span>
               <span>Animated Digital Invitations</span>
@@ -898,6 +910,10 @@
           <h3 id="alVentureTitle">AL Technologies</h3>
           <p class="al-venture__tagline">Beyond Innovation. Towards Excellence.</p>
           <p>My technology venture bringing together software development, practical AI and automation, and career-focused technical learning.</p>
+          <div class="venture-msme venture-msme--al">
+              <span class="venture-msme__badge"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Udyam Registered MSME</span>
+              <small class="venture-msme__detail">Listed unit of LB Digital Creations under the same Udyam micro-enterprise registration.</small>
+            </div>
           <ul class="al-venture__pillars">
             <li><strong>Software Development</strong><span>Web, mobile and custom software solutions</span></li>
             <li><strong>AI &amp; Automation</strong><span>Intelligent tools and connected business workflows</span></li>
