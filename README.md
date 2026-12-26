@@ -14,6 +14,13 @@ A native JavaScript, HTML5, CSS3, and WebGL/GLSL cinematic portfolio built on th
 
 ## Founder & Ventures
 
+<p align="center">
+  <img src="public/assets/brands/lb-digital-creations.jpg" alt="LB Digital Creations official logo" height="100"> &nbsp;
+  <img src="public/assets/brands/al-technologies.webp" alt="AL Technologies official logo" height="100">
+</p>
+
+**Official websites:** lbdigitalcreations.in · altechnologies.online (HTTPS activation pending; preview link above remains available).
+
 | Venture | Focus |
 | --- | --- |
 | **LB Digital Creations** | Event websites, animated invitations, and personalized digital experiences |

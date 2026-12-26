@@ -197,6 +197,23 @@
   @media(max-width:740px) { .al-venture { grid-template-columns:minmax(0,1fr); } .al-venture__visual { grid-row:1; }}
   @media(max-width:400px) { .lux-founder__ventures { column-gap:.5rem; } .profile-tile--al { grid-template-columns:auto minmax(0,1fr); gap:.75rem; } .profile-tile--al .profile-tile__cta { grid-column:2; }}
   @media(prefers-reduced-motion:no-preference) and (hover:hover) { .al-venture__visual img { transition:transform .65s cubic-bezier(.2,.8,.2,1); } .al-venture__visual:hover img { transform:scale(1.025); }}
+
+  /* Original venture brand marks, contained rather than cropped or recoloured. */
+  .venture-logo{display:block;flex:none;width:clamp(76px,11vw,132px);height:clamp(68px,9.8vw,116px);object-fit:contain;border-radius:10px;box-sizing:border-box;padding:5px;border:1px solid currentColor;}
+  .venture-logo--lb{color:#b39056;background:#090909;}
+  .venture-logo--al{color:#5791cd;background:#0b1526;}
+  #entrepreneurship .lbdc-crest{align-items:center;flex-wrap:wrap;}
+  .al-venture__brand{align-items:center;flex-wrap:wrap;}
+  .venture-domain{display:block;margin-top:.65rem;color:#e6c994;font:400 .83rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere;}
+  .al-venture__note strong{display:block;font-size:.9rem;overflow-wrap:anywhere;margin-bottom:.2rem;}
+  .profile-tile__brand-logo{display:flex;align-items:center;justify-content:center;width:68px;height:64px;border:1px solid #a7845260;border-radius:8px;background:#090909;padding:4px;box-sizing:border-box;flex:none;}
+  .profile-tile__brand-logo--al{background:#0b1526;border-color:#5895d37a;}
+  .profile-tile__brand-logo img{display:block;width:100%;height:100%;object-fit:contain;}
+  .lux-founder__ventures a{display:inline-flex;align-items:center;gap:.3em;max-width:100%;}
+  .founder-brand-icon{display:block;width:26px;height:26px;object-fit:contain;border-radius:4px;flex:none;background:#090909;}
+  .founder-brand-icon--al{background:transparent;width:32px;}
+  @media(max-width:400px){.founder-brand-icon{width:22px;height:22px}.founder-brand-icon--al{width:26px}.profile-tile__brand-logo{width:52px;height:50px}}
+  @media(prefers-reduced-motion:no-preference){#entrepreneurship.lux-chapter-entered .venture-logo{animation:venture-mark-in .6s cubic-bezier(.2,.75,.2,1) backwards;}@keyframes venture-mark-in{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -283,7 +300,7 @@
           <span class="fin-line"><span>I&rsquo;M</span></span>
           <span class="fin-line hero-bookend__name-line"><span class="fin-stage__gold hero-bookend__name">LOGESHWARAN G</span></span>
         </h2>
-        <div class="lux-founder hero-anim" style="--d:0.35s;"><span>FOUNDER OF</span><div class="lux-founder__ventures"><a href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">LB DIGITAL CREATIONS <i aria-hidden="true">↗</i></a><span class="lux-founder__join" aria-hidden="true">&amp;</span><a class="lux-founder__al" href="https://al-technologies.corkyalder66.chatgpt.site" target="_blank" rel="noopener noreferrer" aria-label="AL Technologies website preview">AL TECHNOLOGIES <i aria-hidden="true">↗</i></a></div></div>
+        <div class="lux-founder hero-anim" style="--d:0.35s;"><span>FOUNDER OF</span><div class="lux-founder__ventures"><a href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer"><img class="founder-brand-icon" src="public/assets/brands/lb-digital-creations.jpg" alt="" width="907" height="958">LB DIGITAL CREATIONS <i aria-hidden="true">↗</i></a><span class="lux-founder__join" aria-hidden="true">&amp;</span><a class="lux-founder__al" href="https://al-technologies.corkyalder66.chatgpt.site" target="_blank" rel="noopener noreferrer" aria-label="AL Technologies website preview"><img class="founder-brand-icon founder-brand-icon--al" src="public/assets/brands/al-technologies.webp" alt="" width="1448" height="1086">AL TECHNOLOGIES <i aria-hidden="true">↗</i></a></div></div>
         <p class="hero-bookend__roles hero-anim" style="--d:0.45s;">
           <span>AI DEVELOPER</span>
           <span>BACKEND DEVELOPER</span>
@@ -785,7 +802,7 @@
         <div class="lbdc-studio">
           <div>
             <div class="lbdc-crest">
-              <span class="lbdc-crest__mark" aria-hidden="true"><span style="--order:0">L</span><span style="--order:1">B</span><span style="--order:2">D</span><span style="--order:3">C</span></span>
+              <img class="venture-logo venture-logo--lb" src="public/assets/brands/lb-digital-creations.jpg" width="907" height="958" alt="LB Digital Creations official logo" loading="lazy" decoding="async">
               <p class="c-eyebrow" style="color: var(--accent-gold); margin: 0;">Scene 08 &middot; Founder: Logeshwaran G</p>
             </div>
             <h2 class="c-heading" id="lbdcTitle">Building Beyond Boundaries</h2>
@@ -813,6 +830,7 @@
               <a class="btn-cinematic btn-cinematic--gold" href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">
                 Visit LB Digital Creations &nearr;
               </a>
+              <small class="venture-domain">lbdigitalcreations.in</small>
             </div>
           </div>
 
@@ -828,7 +846,7 @@
 
       <article class="al-venture" aria-labelledby="alVentureTitle">
         <div class="al-venture__content">
-          <div class="al-venture__brand"><span class="al-venture__monogram" aria-hidden="true">AL</span><span>VENTURE 02 <i aria-hidden="true">/</i> FOUNDER</span></div>
+          <div class="al-venture__brand"><img class="venture-logo venture-logo--al" src="public/assets/brands/al-technologies.webp" width="1448" height="1086" alt="AL Technologies official logo" loading="lazy" decoding="async"><span>VENTURE 02 <i aria-hidden="true">/</i> FOUNDER</span></div>
           <h3 id="alVentureTitle">AL Technologies</h3>
           <p class="al-venture__tagline">Beyond Innovation. Towards Excellence.</p>
           <p>My technology venture bringing together software development, practical AI and automation, and career-focused technical learning.</p>
@@ -838,7 +856,7 @@
             <li><strong>Education &amp; Career</strong><span>Practical courses, mentoring and skills development</span></li>
           </ul>
           <a href="https://al-technologies.corkyalder66.chatgpt.site" class="al-venture__link" target="_blank" rel="noopener noreferrer">Explore AL Technologies <span aria-hidden="true">↗</span></a>
-          <small class="al-venture__note">Website preview</small>
+          <small class="al-venture__note"><strong>altechnologies.online</strong> <span>· HTTPS activation pending; the website preview is available</span></small>
         </div>
         <figure class="al-venture__visual">
           <img src="public/assets/projects/al-technologies-venture.webp" width="1000" height="563" alt="Illustrative silver technology architecture with flowing blue circuitry and software modules" loading="lazy" decoding="async">
@@ -884,13 +902,13 @@
             <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
           <a class="profile-tile profile-tile--studio" data-premium-tilt href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">
-            <span class="profile-tile__badge">LB</span>
+            <span class="profile-tile__brand-logo"><img src="public/assets/brands/lb-digital-creations.jpg" alt="" width="907" height="958" loading="lazy" decoding="async"></span>
             <strong>LB Digital Creations &nearr;</strong><span>lbdigitalcreations.in</span>
             <small class="profile-tile__cta">Explore Profile &rarr;</small>
           </a>
           <a class="profile-tile profile-tile--al" data-premium-tilt href="https://al-technologies.corkyalder66.chatgpt.site" target="_blank" rel="noopener noreferrer">
-            <span class="profile-tile__badge">AL</span>
-            <div><strong>AL Technologies &nearr;</strong><span class="profile-tile--al__description">Technology venture · Website preview</span></div>
+            <span class="profile-tile__brand-logo profile-tile__brand-logo--al"><img src="public/assets/brands/al-technologies.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></span>
+            <div><strong>AL Technologies &nearr;</strong><span class="profile-tile--al__description">altechnologies.online · Website preview</span></div>
             <small class="profile-tile__cta">Explore website &rarr;</small>
           </a>
         </div>
@@ -921,7 +939,7 @@
           <span class="fin-line"><span>SOMETHING</span></span>
           <span class="fin-line"><span class="fin-stage__gold">INTELLIGENT.</span></span>
         </h2>
-        <div class="lux-founder fin-anim"><span>FOUNDER OF</span><div class="lux-founder__ventures"><a href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer">LB DIGITAL CREATIONS <i aria-hidden="true">↗</i></a><span class="lux-founder__join" aria-hidden="true">&amp;</span><a class="lux-founder__al" href="https://al-technologies.corkyalder66.chatgpt.site" target="_blank" rel="noopener noreferrer" aria-label="AL Technologies website preview">AL TECHNOLOGIES <i aria-hidden="true">↗</i></a></div></div>
+        <div class="lux-founder fin-anim"><span>FOUNDER OF</span><div class="lux-founder__ventures"><a href="https://lbdigitalcreations.in" target="_blank" rel="noopener noreferrer"><img class="founder-brand-icon" src="public/assets/brands/lb-digital-creations.jpg" alt="" width="907" height="958">LB DIGITAL CREATIONS <i aria-hidden="true">↗</i></a><span class="lux-founder__join" aria-hidden="true">&amp;</span><a class="lux-founder__al" href="https://al-technologies.corkyalder66.chatgpt.site" target="_blank" rel="noopener noreferrer" aria-label="AL Technologies website preview"><img class="founder-brand-icon founder-brand-icon--al" src="public/assets/brands/al-technologies.webp" alt="" width="1448" height="1086">AL TECHNOLOGIES <i aria-hidden="true">↗</i></a></div></div>
         <p class="fin-stage__sub fin-anim">
           Open to internships, hackathons, collaborative projects and opportunities in AI and software development.
         </p>
