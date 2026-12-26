@@ -407,7 +407,7 @@ export const PORTFOLIO_CONFIG = {
     brand: 'AL Technologies',
     tagline: 'Beyond Innovation. Towards Excellence.',
     role: 'Founder — Logeshwaran G',
-    websitePreview: 'https://al-technologies.corkyalder66.chatgpt.site',
+    websitePreview: 'https://altechnologies.online/',
     services: ['Software Development', 'AI & Automation', 'Education & Career'],
   },
 
@@ -452,9 +452,9 @@ export const PORTFOLIO_CONFIG = {
       url: 'https://lbdigitalcreations.in',
     },
     {
-      name: 'AL Technologies (Website Preview)',
+      name: 'AL Technologies',
       handle: 'AL Technologies',
-      url: 'https://al-technologies.corkyalder66.chatgpt.site',
+      url: 'https://altechnologies.online/',
     },
   ],
 };

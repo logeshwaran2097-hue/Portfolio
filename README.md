@@ -9,7 +9,7 @@ A native JavaScript, HTML5, CSS3, and WebGL/GLSL cinematic portfolio built on th
 <p align="center">
   <a href="https://logeshwaran-g.vercel.app/">Live Portfolio</a>
   · <a href="https://lbdigitalcreations.in/">LB Digital Creations</a>
-  · <a href="https://al-technologies.corkyalder66.chatgpt.site">AL Technologies — Website Preview</a>
+  · <a href="https://altechnologies.online/">AL Technologies — Official Website</a>
 </p>
 
 ## Founder & Ventures
@@ -19,7 +19,7 @@ A native JavaScript, HTML5, CSS3, and WebGL/GLSL cinematic portfolio built on th
   <img src="public/assets/brands/al-technologies.webp" alt="AL Technologies official logo" height="100">
 </p>
 
-**Official websites:** lbdigitalcreations.in · altechnologies.online (HTTPS activation pending; preview link above remains available).
+**Official websites:** lbdigitalcreations.in · altechnologies.online.
 
 | Venture | Focus |
 | --- | --- |
