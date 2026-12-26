@@ -388,6 +388,7 @@ export const PORTFOLIO_CONFIG = {
     tagline: 'Turning Moments into Digital Memories.',
     role: 'Founder / Operator — Logeshwaran G',
     website: 'https://lbdigitalcreations.in',
+    officialSocials: [{"name":"Instagram","url":"https://www.instagram.com/lb_digital_creations"},{"name":"WhatsApp Channel","url":"https://whatsapp.com/channel/0029Vb7jTKl9sBIAWhoh383E"}],
     description:
       'LB Digital Creations focuses on building event-based websites, interactive invitations and personalized digital experiences.',
     services: [
@@ -408,6 +409,7 @@ export const PORTFOLIO_CONFIG = {
     tagline: 'Beyond Innovation. Towards Excellence.',
     role: 'Founder — Logeshwaran G',
     websitePreview: 'https://altechnologies.online/',
+    officialSocials: [{"name":"WhatsApp Channel","url":"https://whatsapp.com/channel/0029VbDxieF9WtC06KDDQl3U"}],
     services: ['Software Development', 'AI & Automation', 'Education & Career'],
   },
 
