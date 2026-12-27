@@ -103,11 +103,11 @@ export function makeSets(lib,environment){
       distance=8.2;fitWidth=5.7;
       const core=group(root,0,.05,-.35);const nucleus=mesh(core,new T.IcosahedronGeometry(.68,1),m.obsidian);geo.push(nucleus.geometry);
       const inner=torus(core,1.06,.032,m.gold);inner.rotation.y=.45;
-      const orbits=[];const orbitNodes=[];
+      const orbits=[];const orbitNodes=[];const technologyCount=document.querySelectorAll(".tech-node").length;
       for(let k=0;k<3;k++){
         const orbital=group(core);orbital.rotation.x=.96+k*.43;orbital.rotation.y=k*.65;
         const ring=torus(orbital,1.45+k*.48,.024,k===1?m.gold:m.brass);orbits.push(orbital);
-        const n=k===2?5:6;
+        const n=Math.max(1,Math.ceil((technologyCount-k)/3));
         for(let i=0;i<n;i++){const marker=group(orbital);const node=mesh(marker,new T.OctahedronGeometry(.11,0),m.gold);geo.push(node.geometry);orbitNodes.push({marker,node,k,i,n});}
       }
       platform(root,2.35,-2.35);

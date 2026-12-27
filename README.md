@@ -34,7 +34,7 @@ A native JavaScript, HTML5, CSS3, and WebGL/GLSL cinematic portfolio built on th
 
 - **Scene 01 — Cinematic Introduction**: WebGL compositor with mottled `#050505` plate, `#FF3030` crimson ember lighting, distressed `LOGESHWARAN` wordmark behind Logeshwaran's transparent portrait, animated role rotator, and quick action CTAs.
 - **About Me (`Beyond the Code`)**: Personal story, portrait, and animated counters (`100+` LeetCode Problems, `8` Project Exhibits, `17` Core Technologies, `2` Entrepreneurial Ventures).
-- **Scene 02 — Technology Universe**: Procedural WebGL crimson particle canvas + Logeshwaran's portrait surrounded by 17 interactive 3D technology cards (Python, C, Java, SQL, FastAPI, Flask, React.js, Tailwind CSS, RAG, NLP, LLM Applications, Multi-Agent AI, PostgreSQL, Redis, Git/GitHub, Docker, Vercel).
+- **Scene 02 — Technology Universe**: Accessible 44-tool responsive card grid, orbit portrait, GPU-independent mobile fallback, technology detail dialogs, and six separate Applied Engineering project capability cards.
 - **Scene 03 — Time Machine (`My Journey`)**: WebGL clock & illuminated timeline mapped to 6 academic and engineering milestones (`2025` to `2029 Goal`) with mouse, touch, and keyboard (`ArrowLeft`/`ArrowRight`) navigation.
 - **Education**: B.Tech in Artificial Intelligence & Data Science (`2025–2029`, V.S.B. Engineering College, Karur — Anna University, Chennai) with an animated academic timeline.
 - **Scene 04 — Floating Project Gallery & Ideas Into Reality**: WebGL amphitheatre + interactive project showcase with category filters (`All Projects`, `Artificial Intelligence`, `Web Development`, `Digital Twin`, `Education`), illustrative interface previews, and accessible detail modals for *QuantumMentor*, *Online Examination System*, *CX Intelligence & Autonomous Dispute Resolution*, and *AI Robo Twin*.
@@ -75,7 +75,7 @@ python tools/process_assets.py
 
 ## Customization Instructions
 
-All personal info, roles, about paragraphs, 17 technologies, 6 journey milestones, education, 4 projects, experience cards, LB Digital Creations and AL Technologies details, and social links are centralized in:
+All personal info, roles, about paragraphs, 44 technologies and tools, 6 journey milestones, education, 4 projects, experience cards, LB Digital Creations and AL Technologies details, and social links are centralized in:
 
 - `src/data/portfolioConfig.js`
 

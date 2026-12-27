@@ -41,7 +41,14 @@ async function main() {
   boot('chapter motion', () => initLuxuryChapters(reduced));
   boot('device navigation', initDeviceExperience);
   boot('3D project museum', initWorldMuseum);
-  boot('3D world', initCinematicWorld);
+  // Keep GPU initialization out of the first cinematic door/letter reveal.
+  // Direct chapter links and reduced motion still initialize independently.
+  const startWorld = () => {
+    if(root.classList.contains('lux-intro-active')){window.addEventListener('portfolio:intro-settled',startWorld,{once:true});return;}
+    boot('3D world',initCinematicWorld);
+  };
+  if(root.classList.contains('lux-intro-active')){window.addEventListener('portfolio:intro-settled',()=>requestAnimationFrame(()=>setTimeout(startWorld,150)),{once:true});}
+  else startWorld();
   for (const id of ['universe', 'chrono']) {
     const section = document.getElementById(id);
     section?.querySelectorAll('canvas').forEach(canvas => canvas.addEventListener('webglcontextlost', () => section.classList.add('is-fallback')));

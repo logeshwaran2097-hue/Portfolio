@@ -11,6 +11,7 @@ export async function initCinematicWorld(){
   let disposed=false,raf=0,frame=0,last=0,px=0,py=0,tx=0,ty=0,slow=0,quality=1;
   let width=0,height=0,ratio=1;
   const mobileQuery=matchMedia('(max-width:900px), (hover:none) and (pointer:coarse)');
+  const compactSkills=matchMedia('(max-width:950px), (max-height:650px), (hover:none) and (pointer:coarse)');
   const controller=new AbortController(), signal=controller.signal;
   const views=[
     ['identity','#about .about-figure'],
@@ -76,13 +77,14 @@ export async function initCinematicWorld(){
     const state={};
     function draw(now){
       raf=0;if(disposed||document.hidden)return;
+      if(html.classList.contains('lux-intro-active')){last=0;raf=requestAnimationFrame(draw);return;}
       const delta=last?now-last:16;if(mobileQuery.matches&&last&&delta<30){raf=requestAnimationFrame(draw);return;}
       last=now;const dt=Math.min(.075,delta/1000);
       if(delta>34)slow++;else slow=Math.max(0,slow-1);
       if(slow>45&&quality>.74){quality=.74;slow=0;resize();}
       px+=(tx-px)*Math.min(1,dt*5);py+=(ty-py)*Math.min(1,dt*5);
       const phase=home?.dataset.introPhase||'settled',introTime=Math.max(0,(now-Number(home?.dataset.introStarted||now))/1000);
-      const gateActive=['logo','doors','welcome'].includes(phase)&&!home.classList.contains('lux-intro-gentle');
+      const gateActive=['logo','doors','welcome'].includes(phase)&&!home.classList.contains('lux-intro-gentle')&&home.dataset.introRenderer!=='css-kinetic';
       const ctx={t:now/1000,dt,px,py,mobile:mobileQuery.matches,scrollY,progress:0,introTime,phase};
       try {
         renderer.setScissorTest(false);renderer.setViewport(0,0,width,height);renderer.clear(true,true,true);
@@ -94,12 +96,10 @@ export async function initCinematicWorld(){
           if(id==='home'&&gateActive)continue;
           if(id==='gallery'&&mobileQuery.matches)continue;
           let r=el.getBoundingClientRect();
-          // The phone skills stage stacks the cards below the portrait; frame
-          // the same 3D sculpture in the portrait region, not behind the cards.
-          if(mobileQuery.matches&&id==='skills'){
-            const portrait=el.querySelector('.tech-character')?.getBoundingClientRect();
-            if(portrait&&portrait.height>0){const top=portrait.top-12,height=portrait.height+24;r={left:r.left,right:r.right,top,bottom:top+height,width:r.width,height};}
-          }
+          // Technology cards are independent of the global GPU world on
+          // compact/touch screens, so a slow or missing context cannot hide
+          // or delay their static CSS composition and tap targets.
+          if(id==='skills'&&compactSkills.matches){el.classList.remove('world-drawn');continue;}
           if(r.width<10||r.height<10||r.bottom<0||r.top>height||r.right<0||r.left>width)continue;
           const left=Math.max(0,r.left),right=Math.min(width,r.right),top=Math.max(0,r.top),bottom=Math.min(height,r.bottom);
           if(right-left<5||bottom-top<5)continue;

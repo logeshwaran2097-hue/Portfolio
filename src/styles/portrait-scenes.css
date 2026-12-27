@@ -34,3 +34,116 @@
 .scene-pose > img{position:absolute;inset:0;max-width:100%;max-height:100%;min-width:0;min-height:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;}
 .scene-pose--journey > img{height:100%;max-height:100%;}
 #entrepreneurship .scene-pose--startup > img{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom;}
+
+/* Chapter 4, 6–9, 11: a real two-column editorial header, not a floating overlay.
+   These sections alone use the same image-left/text-right rhythm as About. */
+:is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading {
+  display:grid;grid-template-columns:minmax(0,clamp(150px,21vw,270px)) minmax(0,1fr);
+  gap:clamp(1.25rem,4vw,3.5rem);align-items:center;padding:0;min-height:0;
+}
+:is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading > .scene-pose {
+  position:relative;inset:auto;grid-column:1;grid-row:1;
+  width:100%;height:clamp(180px,25vw,350px);max-height:none;align-self:center;
+}
+:is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading__copy {
+  grid-column:2;grid-row:1;min-width:0;max-width:100%;
+}
+:is(#chrono,#experience,#research) .pose-heading__copy > p:last-child {
+  font:400 clamp(.94rem,1.2vw,1.15rem)/1.65 var(--studio-sans,sans-serif);
+  letter-spacing:0;color:var(--ed-muted);margin:1rem 0 0;
+}
+#gallery .pose-heading__copy .btn-cinematic {
+  display:inline-flex;max-width:100%;margin-top:1rem;white-space:normal;
+}
+
+/* Chapter 10: the approved portraits belong beside their venture introductions
+   and the separate app media cards continue to display full screenshots. */
+#entrepreneurship .venture-intro {
+  --device-line:#b99b6d80;--device-highlight:#e8c994;
+  display:grid;grid-template-columns:minmax(0,clamp(120px,16vw,230px)) minmax(0,1fr);
+  align-items:start;gap:clamp(.85rem,2vw,1.75rem);margin-bottom:1rem;
+  min-width:0;
+}
+#entrepreneurship .venture-intro--al {
+  --device-line:#527eaa9c;--device-highlight:#b6dcff;
+}
+#entrepreneurship .venture-intro .venture-founder-portrait {
+  display:block;grid-column:1;grid-row:1 / span 2;align-self:center;min-width:0;margin:0;padding:0;border:0;
+}
+#entrepreneurship .venture-intro .venture-founder-portrait img {
+  display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;
+  object-fit:contain;border-radius:11px;border:1px solid var(--device-line);
+}
+#entrepreneurship .venture-intro .venture-founder-portrait__copy {
+  margin-top:.65rem;overflow-wrap:anywhere;
+}
+#entrepreneurship .venture-intro__copy {grid-column:2;grid-row:1;align-self:center;min-width:0;max-width:100%}
+#entrepreneurship .venture-intro__description {grid-column:2;grid-row:2;min-width:0;margin:0}
+#entrepreneurship .venture-intro h2 {font-size:clamp(2.3rem,4.2vw,4rem);line-height:1.08;overflow-wrap:anywhere;}
+#entrepreneurship .venture-intro--al .venture-intro__description {
+  margin:0;font:400 clamp(.9rem,1.3vw,1rem)/1.7 system-ui,sans-serif;color:#c0ccda;
+}
+#entrepreneurship .venture-intro--al .venture-intro__copy > p:not(.al-venture__tagline) {
+  margin:1rem 0 0;font:400 clamp(.9rem,1.3vw,1rem)/1.7 system-ui,sans-serif;color:#c0ccda;
+}
+
+@media(max-width:780px) {
+  :is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading {
+    grid-template-columns:minmax(76px,28%) minmax(0,1fr);gap:clamp(.7rem,3vw,1.3rem);
+  }
+  :is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading > .scene-pose {
+    width:100%;height:clamp(128px,38vw,270px);max-height:none;
+  }
+  :is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading h2 {
+    font-size:clamp(1.55rem,6.2vw,3.6rem);line-height:1.08;overflow-wrap:anywhere;
+  }
+  :is(#chrono,#experience,#research) .pose-heading__copy > p:last-child {
+    font-size:clamp(.8rem,3.3vw,1rem);line-height:1.55;margin-top:.65rem;
+  }
+  :is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading__copy .c-eyebrow,
+  :is(#chrono,#experience,#research) .pose-heading__copy .editorial-kicker {
+    font-size:clamp(.58rem,2.25vw,.78rem);letter-spacing:.075em;overflow-wrap:anywhere;
+  }
+  :is(#projects-showcase,#professional-network) .pose-heading__copy .c-lead {
+    font-size:clamp(.8rem,3.3vw,1rem);line-height:1.55;
+  }
+  #gallery .pose-heading__copy .btn-cinematic {
+    min-height:44px;box-sizing:border-box;padding:.55rem .7rem;font-size:.65rem;margin-top:.7rem;
+  }
+  #entrepreneurship .venture-intro {
+    grid-template-columns:minmax(86px,34%) minmax(0,1fr);
+    gap:clamp(.7rem,2.8vw,1.2rem);align-items:start;
+  }
+  #entrepreneurship .lbdc-stage {padding:clamp(12px,3vw,24px);}
+  #entrepreneurship .venture-intro .venture-founder-portrait {grid-row:1;}
+  #entrepreneurship .venture-intro__description {grid-column:1 / -1;grid-row:2;}
+  #entrepreneurship .venture-intro .venture-founder-portrait__copy {font-size:.68rem;overflow-wrap:normal;word-break:normal;}
+  #entrepreneurship .venture-intro .venture-founder-portrait__copy strong {font-size:clamp(.6rem,2.5vw,.75rem);letter-spacing:-.015em;overflow-wrap:normal;word-break:normal;}
+  #entrepreneurship .venture-intro .venture-founder-portrait__copy small {font-size:.6rem;}
+  #entrepreneurship .venture-intro h2,
+  #entrepreneurship .venture-intro h3 {font-size:clamp(1.45rem,4vw,2.45rem);line-height:1.12;overflow-wrap:anywhere;}
+  #entrepreneurship .venture-intro .c-lead,
+  #entrepreneurship .venture-intro--al .venture-intro__copy > p {font-size:clamp(.8rem,3.1vw,1rem);line-height:1.55;}
+  #entrepreneurship .venture-intro .venture-logo {width:clamp(54px,16vw,96px);height:clamp(50px,14vw,86px);}
+  #entrepreneurship .al-venture__visual {grid-row:auto;}
+}
+
+/* Education: keep the academic portrait beside the degree on narrow screens;
+   the longer pathway uses full width below, retaining all original content. */
+@media(max-width:780px) {
+  #education.education-v3 .edu-stage {
+    grid-template-columns:minmax(86px,34%) minmax(0,1fr);gap:clamp(.7rem,3vw,1.25rem);
+    align-items:center;
+  }
+  #education.education-v3 .edu-stage__content {display:contents;}
+  #education.education-v3 .edu-portrait-v3 {grid-column:1;grid-row:1;min-width:0;align-self:center;}
+  #education.education-v3 .edu-portrait-v3__frame {height:clamp(135px,41vw,320px);}
+  #education.education-v3 .edu-portrait-v3 figcaption {padding:.5rem .3rem;gap:.25rem;overflow-wrap:anywhere;}
+  #education.education-v3 .edu-portrait-v3 figcaption strong {font-size:clamp(.95rem,3.9vw,2.1rem);line-height:1.2;}
+  #education.education-v3 .edu-portrait-v3 figcaption span,
+  #education.education-v3 .edu-portrait-v3 figcaption small {font-size:clamp(.58rem,2.25vw,.75rem);line-height:1.45;}
+  #education.education-v3 .edu-hero-card {grid-column:2;grid-row:1;min-width:0;margin:0;align-self:center;padding:clamp(.65rem,2.5vw,1.15rem);}
+  #education.education-v3 .edu-hero-card__deg {font-size:clamp(.95rem,3.6vw,1.45rem);overflow-wrap:anywhere;}
+  #education.education-v3 .edu-hero-card__meta {font-size:clamp(.6rem,2.3vw,.75rem);overflow-wrap:anywhere;}
+  #education.education-v3 .edu-pathway {grid-column:1 / -1;grid-row:2;min-width:0;margin-top:.5rem;}
+}
