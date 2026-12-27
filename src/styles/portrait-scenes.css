@@ -377,3 +377,31 @@
     height:clamp(420px,44.5vw,640px);
   }
 }
+
+/* Keep each founder caption aligned with the painted portrait rather than the
+   wider grid cell. Retain the approved image size on tall desktop displays. */
+@media(min-width:1000px) {
+  #entrepreneurship .venture-intro .venture-founder-portrait {
+    --founder-photo-height:clamp(420px,44.5vw,640px);
+    --founder-photo-ratio:.57614213;
+    width:min(100%,calc(var(--founder-photo-height) * var(--founder-photo-ratio)));
+    justify-self:center;
+  }
+  #entrepreneurship .venture-intro--al .venture-founder-portrait {--founder-photo-ratio:.61155914;}
+  #entrepreneurship .venture-intro .venture-founder-portrait img {
+    height:var(--founder-photo-height);
+  }
+}
+/* Short laptop screens: keep the complete portrait comfortably visible at the
+   section start without changing the existing tall desktop or mobile layout. */
+@media(min-width:1000px) and (max-height:820px) {
+  :is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading > .scene-pose {
+    height:min(clamp(520px,50vw,720px),max(380px,calc(100svh - 180px)));
+    margin-top:clamp(12px,2vw,28px);
+  }
+  #chrono .pose-heading.pose-heading > .scene-pose {margin-top:clamp(12px,1.5vw,22px);}
+  #entrepreneurship .venture-intro .venture-founder-portrait {
+    --founder-photo-height:min(clamp(420px,44.5vw,640px),max(340px,calc(100svh - 280px)));
+    margin-top:clamp(12px,2vw,28px);
+  }
+}
