@@ -358,3 +358,22 @@
   #entrepreneurship .venture-intro__description {grid-row:2;align-self:start;}
   #entrepreneurship .lbdc-device-stage,#entrepreneurship .al-venture__visual {grid-row:auto;align-self:start;}
 }
+
+/* A larger, vertically balanced portrait in the visible editorial composition.
+   The side column stays on the left; a bounded offset avoids burying portraits
+   halfway down long project lists. Images continue to use contain, never crop. */
+@media(min-width:1000px) {
+  :is(#chrono,#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading > .scene-pose {
+    height:clamp(520px,50vw,720px);
+    margin-top:clamp(35px,5.2vw,76px);
+  }
+  #chrono .pose-heading.pose-heading > .scene-pose {
+    margin-top:clamp(24px,2.8vw,42px);
+  }
+  #entrepreneurship .venture-intro .venture-founder-portrait {
+    margin-top:clamp(32px,4.2vw,60px);
+  }
+  #entrepreneurship .venture-intro .venture-founder-portrait img {
+    height:clamp(420px,44.5vw,640px);
+  }
+}
