@@ -12,24 +12,24 @@
 #home .lux-kinetic__beat>i{width:100%;height:1px;margin:6px 0;background:linear-gradient(90deg,#d0b78a,#8292896b 62%,transparent);transform-origin:left;animation:opening-kinetic-rule .8s 1.6s both}
 #home .lux-kinetic__beat--beyond{animation:opening-kinetic-beat 1.36s 1.65s both}
 #home .lux-kinetic__beat--beyond strong{animation:opening-kinetic-beyond 1.36s 1.6s cubic-bezier(.16,.8,.25,1) both}
-#home .lux-kinetic__beat--code{animation:opening-kinetic-beat 1.58s 2.99s both;align-items:center;}
+#home .lux-kinetic__beat--code{animation:opening-kinetic-beat 1.74s 2.83s both;align-items:center;}
 #home .lux-kinetic__beat--code strong{display:flex;gap:.025em;font-size:clamp(3.4rem,20vw,16rem);justify-content:center}
-#home .lux-kinetic__beat--code strong span{animation:opening-kinetic-code-left 1.20s 2.99s both}
-#home .lux-kinetic__beat--code strong em{font-style:normal;color:#b9af98;-webkit-text-stroke:1px #e1cba4;text-shadow:0 0 20px #e5cfaa28;animation:opening-kinetic-code-right 1.20s 2.99s both}
-#home .lux-kinetic__beat--code i{width:80%;animation-delay:2.99s}
-#home .lux-kinetic__beat--creation{animation:opening-kinetic-beat 1.66s 4.53s both}
+#home .lux-kinetic__beat--code strong span{animation:opening-kinetic-code-left 1.20s 2.83s both}
+#home .lux-kinetic__beat--code strong em{font-style:normal;color:#b9af98;-webkit-text-stroke:1px #e1cba4;text-shadow:0 0 20px #e5cfaa28;animation:opening-kinetic-code-right 1.20s 2.83s both}
+#home .lux-kinetic__beat--code i{width:80%;animation-delay:2.83s}
+#home .lux-kinetic__beat--creation{animation:opening-kinetic-beat 1.82s 4.37s both}
 #home .lux-kinetic__beat--creation strong{font-size:clamp(2rem,11.9vw,10.5rem);display:flex;flex-direction:column;gap:.13em;align-items:flex-start}
-#home .lux-kinetic__beat--creation strong span{font:italic 500 .52em/.9 Georgia,serif;color:#cebb9a;letter-spacing:-.055em;animation:opening-kinetic-into 1.10s 4.53s both}
-#home .lux-kinetic__beat--creation strong em{font-style:normal;animation:opening-kinetic-creation 1.12s 4.55s both}
-#home .lux-kinetic__beat--creation i{animation-delay:4.53s}
-#home[data-intro-renderer="css-kinetic"] .lux-opening__title{z-index:5;background:none;padding:clamp(16px,4vw,48px);opacity:0;visibility:visible;transform:none;animation:opening-kinetic-final 2.1s 6.07s both;pointer-events:none;perspective:800px}
+#home .lux-kinetic__beat--creation strong span{font:italic 500 .52em/.9 Georgia,serif;color:#cebb9a;letter-spacing:-.055em;animation:opening-kinetic-into 1.10s 4.37s both}
+#home .lux-kinetic__beat--creation strong em{font-style:normal;animation:opening-kinetic-creation 1.12s 4.39s both}
+#home .lux-kinetic__beat--creation i{animation-delay:4.37s}
+#home[data-intro-renderer="css-kinetic"] .lux-opening__title{z-index:5;background:none;padding:clamp(16px,4vw,48px);opacity:0;visibility:visible;transform:none;animation:opening-kinetic-final 2.27s 5.90s both;pointer-events:none;perspective:800px}
 #home[data-intro-renderer="css-kinetic"] .lux-opening__title strong{max-width:100%;font-size:clamp(2rem,7.3vw,7rem);font-weight:500;letter-spacing:-.03em;line-height:1.02;margin:.32em 0;color:#f1ede1;text-shadow:0 1px #535b57,0 3px #24292a,0 7px 25px #000;transform-style:preserve-3d}
 #home[data-intro-renderer="css-kinetic"] .lux-opening__title em{color:#d8b985}
 #home[data-intro-renderer="css-kinetic"] .lux-opening__title>span,#home[data-intro-renderer="css-kinetic"] .lux-opening__title>small{font-size:clamp(.55rem,1.1vw,.82rem);letter-spacing:.2em;line-height:1.5;color:#d3d9d2}
 #home[data-intro-renderer="css-kinetic"].lux-intro-running .lux-opening .lux-letter{opacity:1;transform:none;animation:none;filter:none}
-#home[data-intro-renderer="css-kinetic"] .lux-opening__title .lux-letter-line{animation:opening-kinetic-final-line .48s 6.08s both}
-#home[data-intro-renderer="css-kinetic"] .lux-opening__title em.lux-letter-line{animation-delay:6.15s}
-#home[data-intro-renderer="css-kinetic"] .lux-opening__title>small{animation:opening-kinetic-final-name .48s 6.38s both;font-weight:600;letter-spacing:.24em;margin-top:5px}
+#home[data-intro-renderer="css-kinetic"] .lux-opening__title .lux-letter-line{animation:opening-kinetic-final-line .48s 5.91s both}
+#home[data-intro-renderer="css-kinetic"] .lux-opening__title em.lux-letter-line{animation-delay:5.98s}
+#home[data-intro-renderer="css-kinetic"] .lux-opening__title>small{animation:opening-kinetic-final-name .48s 6.21s both;font-weight:600;letter-spacing:.24em;margin-top:5px}
 @keyframes opening-kinetic-backdrop{0%,82%{opacity:1}100%{opacity:0}}
 @keyframes opening-kinetic-stage{0%,23%{opacity:0}27%,96%{opacity:1}100%{opacity:0}}
 @keyframes opening-kinetic-light{0%{transform:translateX(-28%) rotate(-30deg)}100%{transform:translateX(28%) rotate(14deg)}}
