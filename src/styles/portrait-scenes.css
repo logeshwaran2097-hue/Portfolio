@@ -281,3 +281,80 @@
   #chrono .film-steps button {gap:5px;overflow-wrap:anywhere;}
   #chrono .editorial-meter,#chrono .film-live {margin-left:50px;margin-right:50px;}
 }
+
+/* Extend the approved Engineering Journey chapter composition only to the
+   exhibition, projects, hackathon, research, ventures and professional network.
+   Portraits are the existing exact approved assets; interactive detail cards
+   remain in document order. Tablets/phones keep readable full-width details. */
+@media(min-width:1000px) {
+  :is(#experience,#research) .editorial-wrap,
+  :is(#gallery,#projects-showcase,#professional-network) > .c-wrap {
+    display:grid;
+    grid-template-columns:minmax(0,min(42%,500px)) minmax(0,1fr);
+    column-gap:clamp(28px,4vw,64px);
+    row-gap:clamp(20px,2.4vw,36px);
+    align-items:start;
+  }
+  :is(#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading {display:contents;}
+  :is(#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading.pose-heading > .scene-pose {
+    grid-column:1;grid-row:1 / 3;align-self:start;
+    width:100%;height:clamp(480px,47vw,660px);margin:0;
+  }
+  #gallery .pose-heading.pose-heading > .scene-pose {grid-row:1 / 4;}
+  #projects-showcase .pose-heading.pose-heading > .scene-pose {grid-row:1 / 7;}
+  :is(#experience,#research) .editorial-wrap > :not(.pose-heading),
+  :is(#gallery,#projects-showcase,#professional-network) > .c-wrap > :not(.pose-heading),
+  :is(#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading__copy {
+    grid-column:2;min-width:0;max-width:100%;
+  }
+  :is(#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading__copy {
+    grid-row:1;align-self:end;margin:0;
+  }
+  :is(#gallery,#projects-showcase,#experience,#research,#professional-network) .pose-heading__copy h2 {
+    font-size:clamp(2.3rem,4.5vw,4.8rem);line-height:1.04;
+  }
+  #gallery .premium-gallery__deck {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #gallery .premium-gallery__nav {flex-wrap:wrap;}
+  #projects-showcase .world-museum {margin:0;}
+  #projects-showcase .world-museum__view {height:clamp(230px,29vw,420px);}
+  #projects-showcase .world-museum__info,#projects-showcase .world-museum__controls {flex-wrap:wrap;}
+  #projects-showcase .proj-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #experience .arena-v3__stage {grid-template-columns:minmax(0,1fr);}
+  #experience .arena-v3__feature {min-height:clamp(390px,37vw,520px);}
+  #experience .arena-v3__sidebar {display:grid;grid-template-columns:minmax(0,1fr);}
+  #experience .arena-v3__selector {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #experience .arena-v3__selector button {gap:7px;padding:10px;}
+  #research .research-v3__stage {grid-template-columns:minmax(0,1fr);}
+  #research .research-v3__vision {min-height:0;}
+  #professional-network .profile-directory__grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  /* Preserve separate LB/AL founder cards, studio brand identity, public links,
+     and the original Android screenshot figures on the content side. */
+  #entrepreneurship .lbdc-studio,
+  #entrepreneurship .al-venture {
+    display:grid;grid-template-columns:minmax(0,min(42%,500px)) minmax(0,1fr);
+    column-gap:clamp(28px,4vw,64px);row-gap:clamp(18px,2vw,30px);align-items:start;
+  }
+  #entrepreneurship .lbdc-studio > div:first-child,
+  #entrepreneurship .al-venture__content,
+  #entrepreneurship .venture-intro {display:contents;}
+  #entrepreneurship .venture-intro .venture-founder-portrait {
+    grid-column:1;grid-row:1 / span 7;align-self:start;
+  }
+  #entrepreneurship .venture-intro--al .venture-founder-portrait {grid-row:1 / span 8;}
+  #entrepreneurship .venture-intro__copy,
+  #entrepreneurship .venture-intro__description,
+  #entrepreneurship .venture-msme,
+  #entrepreneurship .lbdc-services,
+  #entrepreneurship .lbdc-enquiry,
+  #entrepreneurship .al-venture__pillars,
+  #entrepreneurship .al-venture__link,
+  #entrepreneurship .al-venture__note,
+  #entrepreneurship .venture-socials--al,
+  #entrepreneurship .lbdc-device-stage,
+  #entrepreneurship .al-venture__visual {
+    grid-column:2;min-width:0;max-width:100%;
+  }
+  #entrepreneurship .venture-intro__copy {grid-row:1;align-self:start;}
+  #entrepreneurship .venture-intro__description {grid-row:2;align-self:start;}
+  #entrepreneurship .lbdc-device-stage,#entrepreneurship .al-venture__visual {grid-row:auto;align-self:start;}
+}
