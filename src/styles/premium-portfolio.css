@@ -359,16 +359,20 @@ html.world-ready #professional-network,#professional-network{background:radial-g
 }
 @media(max-width:350px){#home .hdr{padding-inline:8px;gap:4px}#home .hdr__cta{font-size:.55rem;padding-inline:5px}#home .hdr__burger{min-width:36px}#home .hero-bookend__name-line>span{overflow-wrap:anywhere}}
 
-/* Finale phone composition: reserve a full-height portrait track and anchor
-   the existing architectural floor to its feet, not the entire footer height.
-   Desktop composition, original portrait and arrival animation stay intact. */
-@media(max-width:900px){
+/* All stacked finale layouts, including desktop-site mode on touch phones.
+   Reserve a full-height portrait track and anchor the original arch floor to
+   its feet. Keep wide fine-pointer desktop composition and animation intact. */
+@media(max-width:1100px),(hover:none) and (pointer:coarse){
   #fin.lux-finale{
-    --fin-mobile-portrait: min(clamp(280px,48svh,420px),calc((100vw - 40px)*1.499));
+    --fin-mobile-portrait: min(clamp(280px,48svh,clamp(420px,70vw,680px)),calc((100vw - 40px)*1.499));
     --fin-mobile-portal: calc(var(--fin-mobile-portrait)*1.22);
+    padding:3.5rem 1rem 1.25rem;
+  }
+  #fin.lux-finale .fin-stage__grid{
+    min-height:0;display:flex;flex-direction:column;gap:12px;align-items:stretch;
   }
   #fin.lux-finale .fin-stage__right{
-    min-height:var(--fin-mobile-portrait);
+    order:-1;min-height:var(--fin-mobile-portrait);
     display:flex;justify-content:center;align-items:flex-end;
   }
   #fin.lux-finale .fin-stage__char{
