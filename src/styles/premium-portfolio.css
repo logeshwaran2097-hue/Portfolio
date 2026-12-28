@@ -358,3 +358,27 @@ html.world-ready #professional-network,#professional-network{background:radial-g
   .world-museum__info .btn-cinematic{max-width:100%;white-space:normal;text-align:center}
 }
 @media(max-width:350px){#home .hdr{padding-inline:8px;gap:4px}#home .hdr__cta{font-size:.55rem;padding-inline:5px}#home .hdr__burger{min-width:36px}#home .hero-bookend__name-line>span{overflow-wrap:anywhere}}
+
+/* Finale phone composition: reserve a full-height portrait track and anchor
+   the existing architectural floor to its feet, not the entire footer height.
+   Desktop composition, original portrait and arrival animation stay intact. */
+@media(max-width:900px){
+  #fin.lux-finale{
+    --fin-mobile-portrait: min(clamp(280px,48svh,420px),calc((100vw - 40px)*1.499));
+    --fin-mobile-portal: calc(var(--fin-mobile-portrait)*1.22);
+  }
+  #fin.lux-finale .fin-stage__right{
+    min-height:var(--fin-mobile-portrait);
+    display:flex;justify-content:center;align-items:flex-end;
+  }
+  #fin.lux-finale .fin-stage__char{
+    width:auto;height:var(--fin-mobile-portrait);max-width:100%;max-height:var(--fin-mobile-portrait);
+    aspect-ratio:auto;object-fit:contain;object-position:center bottom;
+  }
+  html.world-ready #fin .lux-finale__stage,#fin .lux-finale__stage{
+    background:linear-gradient(180deg,#10141918 0%,#10141940 65%,#101419b0 88%,#101419 100%),url('../../public/assets/studio/architectural-portal.webp'),radial-gradient(ellipse at 65% 22%,#796957,#101419 52%)!important;
+    background-size:100% var(--fin-mobile-portal),auto var(--fin-mobile-portal),auto!important;
+    background-position:center top,calc(50% - var(--fin-mobile-portal)*.408) top,center!important;
+    background-repeat:no-repeat!important;
+  }
+}
