@@ -30,26 +30,27 @@
   intro.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key===' '){if(e.key==='Escape'){e.preventDefault();finishIntro();}}if(e.key==='Tab'){e.preventDefault();intro.querySelector('.book-intro-skip').focus();}});
 
 
-  // On the first visit to the cover, an automatic cinematic entry leads to the book.
+  // The first visit plays an actual cinematic film; the next step remains the interactive book.
   const arrival=document.createElement('div');
   arrival.className='reader-arrival';arrival.hidden=true;arrival.setAttribute('role','dialog');arrival.setAttribute('aria-modal','true');arrival.setAttribute('aria-label','The story begins: enter the study');
-  arrival.innerHTML='<div class="arrival-stage" aria-hidden="true"><div class="arrival-shot arrival-approach"></div><div class="arrival-shot arrival-pickup"></div><div class="arrival-shot arrival-reading"></div><div class="arrival-vignette"></div><div class="arrival-doorway"><div class="arrival-door arrival-door-left"><i></i><i></i><b></b></div><div class="arrival-door arrival-door-right"><i></i><i></i><b></b></div></div></div><button class="arrival-skip" type="button">Skip introduction ↗</button>';
+  arrival.innerHTML='<div class="arrival-stage"><video class="arrival-video" muted playsinline preload="none" aria-label="Cinematic introduction: a reader enters the study, picks up a book and reads"></video><div class="arrival-loading" role="status">Opening the study…</div></div><button class="arrival-skip" type="button">Skip introduction ↗</button>';
   document.body.append(arrival);
   let arrivalActive=false,arrivalTimer=null,arrivalLoadTimer=null;
-  const arrivalArt=new Image();arrivalArt.decoding='async';
+  const arrivalVideo=arrival.querySelector('video');
   function finishArrival(){
     if(!arrivalActive)return;arrivalActive=false;clearTimeout(arrivalTimer);clearTimeout(arrivalLoadTimer);
-    arrival.hidden=true;arrival.classList.remove('is-playing');document.body.classList.remove('arrival-playing');
+    arrivalVideo.pause();arrival.hidden=true;arrival.classList.remove('is-playing','is-leaving');document.body.classList.remove('arrival-playing');
     if(cursor===0)document.querySelector('#home [data-turn]')?.focus({preventScroll:true});
   }
   function playArrival(){
     if(reduce.matches||arrivalActive)return;arrivalActive=true;arrival.hidden=false;document.body.classList.add('arrival-playing');
-    arrival.querySelector('.arrival-skip').focus({preventScroll:true});
-    let started=false;
-    const start=()=>{if(!arrivalActive||started)return;started=true;clearTimeout(arrivalLoadTimer);arrival.classList.add('is-playing');arrivalTimer=setTimeout(finishArrival,7300);};
-    arrivalArt.onload=start;arrivalArt.onerror=finishArrival;arrivalArt.src='public/assets/book/reader-personal-story.webp';
-    if(arrivalArt.complete&&arrivalArt.naturalWidth)start();else arrivalLoadTimer=setTimeout(()=>{if(arrivalArt.naturalWidth)start();else finishArrival();},1800);
+    arrival.querySelector('.arrival-skip').focus({preventScroll:true});arrivalVideo.muted=true;
+    arrivalVideo.src='public/assets/book/reader-real-intro.mp4';arrivalVideo.preload='auto';
+    arrivalLoadTimer=setTimeout(finishArrival,6500);
+    arrivalVideo.play().catch(finishArrival);
   }
+  arrivalVideo.addEventListener('playing',()=>{if(!arrivalActive)return;clearTimeout(arrivalLoadTimer);arrival.classList.add('is-playing');if(!arrivalTimer){const length=Number.isFinite(arrivalVideo.duration)?arrivalVideo.duration:15;arrivalTimer=setTimeout(finishArrival,(length+5)*1000);}});
+  arrivalVideo.addEventListener('ended',()=>{if(!arrivalActive)return;arrival.classList.add('is-leaving');clearTimeout(arrivalTimer);arrivalTimer=setTimeout(finishArrival,520);});arrivalVideo.addEventListener('error',finishArrival);
   arrival.querySelector('.arrival-skip').addEventListener('click',finishArrival);
   arrival.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();finishArrival();}if(event.key==='Tab'){event.preventDefault();arrival.querySelector('.arrival-skip').focus();}});
 
