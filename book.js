@@ -15,18 +15,41 @@
   const chapterOf=n=>pages[n]?.querySelector('.running-head span')?.textContent.trim()||'';
   const firstPage=n=>{let i=n;while(i>1&&chapterOf(i-1)===chapterOf(n))i--;return i;};
   function resetOpening(){if(openingTimer){clearTimeout(openingTimer);openingTimer=null;}opening.hidden=true;opening.classList.remove('is-entering');}
-  function revealChapter(n){resetOpening();if(reduce.matches)return;const first=firstPage(n),label=chapterOf(n),title=pages[first].querySelector('h2')?.textContent||'Welcome to my world';opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+label;opening.querySelector('.chapter-opening__title').textContent=title;opening.dataset.chapter=label.split(' / ')[0];const brand=opening.querySelector('.chapter-opening__brand');const num=opening.dataset.chapter;brand.hidden=num!=='10'&&num!=='11';if(!brand.hidden){brand.src=num==='10'?'public/assets/brands/lb-digital-creations.jpg':'public/assets/brands/al-technologies.webp';brand.alt=num==='10'?'LB Digital Creations logo':'AL Technologies logo';}else{brand.removeAttribute('src');brand.alt='';}opening.hidden=false;opening.classList.add('is-entering');openingTimer=setTimeout(resetOpening,1250);}
+  const chapterVisuals={
+    '01':'public/assets/book/founder-opening.webp','02':'public/assets/editorial/coding.webp',
+    '03':'public/assets/editorial/engineering.webp','04':'public/assets/editorial/future.webp',
+    '05':'public/assets/editorial/campus.webp','06':'public/assets/editorial/software.webp',
+    '07':'public/assets/editorial/software.webp','08':'public/assets/editorial/team.webp',
+    '09':'public/assets/editorial/assistant.webp','10':'public/assets/brands/lb-digital-creations.jpg',
+    '11':'public/assets/brands/al-technologies.webp','12':'public/assets/book/founder-opening.webp',
+    '13':'public/assets/editorial/future.webp'
+  };
+  function revealChapter(n,isChapter){
+    resetOpening();if(reduce.matches)return;
+    const first=firstPage(n),label=chapterOf(n),num=label.split(' / ')[0];
+    const current=pages[n],title=current.querySelector('h2,h1')?.textContent.trim()||'Welcome to my world';
+    opening.querySelector('.chapter-opening__label').textContent=(isChapter?'CHAPTER '+label:'PAGE '+String(n+1).padStart(2,'0')+' · '+label.split(' / ')[1]);
+    opening.querySelector('.chapter-opening__title').textContent=title;
+    opening.dataset.chapter=num;opening.dataset.transition=isChapter?'chapter':'page';
+    const brand=opening.querySelector('.chapter-opening__brand');
+    const photo=current.querySelector('.case-photo img,.project-detail-visual img,.feature-photo img,.engineering-visual img,.portrait img,.support-photo img');
+    brand.hidden=false;
+    brand.src=(num==='10'||num==='11')?chapterVisuals[num]:(photo?.getAttribute('src')||chapterVisuals[num]||chapterVisuals['01']);
+    brand.alt=''; 
+    opening.hidden=false;opening.classList.add('is-entering');
+    openingTimer=setTimeout(resetOpening,isChapter?1450:1050);
+  }
   const hashPage=()=>{let key='';try{key=decodeURIComponent(location.hash.slice(1));}catch{}const index=pages.findIndex(p=>p.id===key);return index<0?0:index;};
   function group(i){if(i===0||mq.matches)return i;const first=firstPage(i);return first+Math.floor((i-first)/2)*2;}
   function clearAnimation(){ if(animation){animation.remove(); animation=null;} }
   function render(want, {animate=false, hash=true, direction=1}={}) {
     const i=Math.max(0,Math.min(total-1,want)); const start=group(i);
     const spread=start===0||mq.matches?[start]:[start,start+1].filter(v=>v<total&&chapterOf(v)===chapterOf(start));
-    const isChapterOpening=animate&&start>0&&(lastStart===0||chapterOf(cursor)!==chapterOf(i));
+    const isChapterOpening=animate&&start>0&&(lastStart<=0||chapterOf(cursor)!==chapterOf(i));
     const priorStart=lastStart;
     clearAnimation();resetOpening();
     let ghost=null;
-    if(animate&&!isChapterOpening&&!reduce.matches&&priorStart>0&&start>0&&priorStart!==start&&oldSpread.length){
+    if(animate&&start===0&&!reduce.matches&&priorStart>0&&priorStart!==start&&oldSpread.length){
       const source=pages[direction>0?oldSpread.at(-1):oldSpread[0]];
       ghost=source.cloneNode(true);ghost.classList.add('turning');if(direction<0)ghost.classList.add('back');
       ghost.setAttribute('aria-hidden','true');ghost.inert=true;ghost.removeAttribute('id');ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -38,7 +61,7 @@
     const singleChapter=start>0&&!mq.matches&&spread.length===1;
     book.classList.toggle('is-single',singleChapter);
     paintEndpaper(start,singleChapter);
-    if(isChapterOpening)revealChapter(i);
+    if(animate&&start>0&&(priorStart!==start||isChapterOpening))revealChapter(i,isChapterOpening);
     if(ghost){animation=ghost;pagesEl.append(ghost);ghost.addEventListener('animationend',()=>{if(animation===ghost)clearAnimation();},{once:true});setTimeout(()=>{if(animation===ghost)clearAnimation()},700);}
     document.getElementById('pageCount').textContent='PAGE '+String(start+1).padStart(2,'0')+(spread.length===2?'–'+String(spread.at(-1)+1).padStart(2,'0'):'')+' / '+total;
     document.getElementById('chapterName').textContent=pages[cursor].querySelector('.running-head span').textContent.split(' / ')[1];
@@ -68,10 +91,11 @@
   pagesEl.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY};},{passive:true});
   pagesEl.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],x=t.clientX-touch.x,y=t.clientY-touch.y;touch=null;if(Math.abs(x)>68&&Math.abs(x)>Math.abs(y)*1.6)move(x<0?1:-1);},{passive:true});
   pagesEl.addEventListener('touchcancel',()=>touch=null,{passive:true});
-  window.addEventListener('popstate',()=>render(hashPage(),{hash:false}));
+  window.addEventListener('popstate',()=>render(hashPage(),{hash:false,animate:true}));
   window.addEventListener('hashchange',()=>{if(hashPage()!==cursor)render(hashPage(),{hash:false})});
   mq.addEventListener('change',()=>render(cursor,{hash:false}));reduce.addEventListener('change',()=>resetOpening());
   document.documentElement.classList.add('js');
-  render(hashPage(),{hash:false});
+  render(hashPage(),{hash:false,animate:hashPage()>0});
 })();
+
 

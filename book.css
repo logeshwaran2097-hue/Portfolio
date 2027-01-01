@@ -120,3 +120,31 @@ dialog{max-width:min(440px,calc(100vw - 28px));border:1px solid #9f8250;border-r
 .curated-gallery .project-index-card figure img{height:clamp(110px,17vh,175px);object-fit:cover}
 .curated-gallery .index-card-text{padding:9px 8px}.curated-gallery .index-card-text strong{font-size:clamp(.78rem,1.15vw,.93rem)}
 @media(max-width:760px){.chapter-preview-leaf{display:none!important}.curated-gallery .project-index-card figure img{height:100px}.curated-gallery .index-card-text{padding:6px}}
+
+
+/* V5: illustrated page openings and balanced editorial spreads. */
+.chapter-opening__brand{width:clamp(90px,24vw,220px);height:clamp(66px,15vh,140px);padding:0;object-fit:cover;border-color:var(--opening-accent,#a7834d);box-shadow:0 12px 40px #0003;}
+.chapter-opening[data-chapter="10"] .chapter-opening__brand,.chapter-opening[data-chapter="11"] .chapter-opening__brand{object-fit:contain;width:clamp(70px,12vw,135px);height:clamp(70px,12vw,135px);padding:7px}
+.chapter-opening:not([data-chapter="10"]):not([data-chapter="11"]) .chapter-opening__paper{background:radial-gradient(ellipse at 50% 25%,var(--opening-light,#f3e4ca),var(--opening-dark,#d0b88b) 95%);}
+.chapter-opening[data-chapter="02"]{--opening-light:#e9e4d9;--opening-dark:#b6c1bd;--opening-accent:#526d6b}
+.chapter-opening[data-chapter="03"]{--opening-light:#e9f2f0;--opening-dark:#8eafb7;--opening-accent:#466f80}
+.chapter-opening[data-chapter="04"]{--opening-light:#f9ead2;--opening-dark:#c6a77b;--opening-accent:#986931}
+.chapter-opening[data-chapter="05"]{--opening-light:#f7eddd;--opening-dark:#bfb18b;--opening-accent:#7c7747}
+.chapter-opening[data-chapter="06"],.chapter-opening[data-chapter="07"]{--opening-light:#e9eefa;--opening-dark:#95b2ca;--opening-accent:#466d94}
+.chapter-opening[data-chapter="08"]{--opening-light:#e7eddf;--opening-dark:#a4bc9e;--opening-accent:#587952}
+.chapter-opening[data-chapter="09"]{--opening-light:#eee8f6;--opening-dark:#b8a8c9;--opening-accent:#76588f}
+.chapter-opening[data-chapter="12"]{--opening-light:#f1eadd;--opening-dark:#c6baa5;--opening-accent:#a4794b}
+.chapter-opening[data-chapter="13"]{--opening-light:#f8eacf;--opening-dark:#ba9360;--opening-accent:#8d5e2c}
+.chapter-opening[data-transition="chapter"].is-entering,.chapter-opening[data-transition="chapter"].is-entering .chapter-opening__paper{animation-duration:1.45s}
+.chapter-opening[data-transition="page"].is-entering,.chapter-opening[data-transition="page"].is-entering .chapter-opening__paper{animation-duration:1.05s}
+.chapter-opening[data-transition="page"].is-entering .chapter-opening__panel{animation-duration:.85s}
+.chapter-opening[data-transition="page"] .chapter-opening__title{font-size:clamp(1.9rem,3.9vw,3.7rem)}
+.chapter-opening:not([data-chapter="10"]):not([data-chapter="11"]).is-entering .chapter-opening__brand{animation:brand-gold-rise .7s .12s both}
+.support-photo,.engineering-visual{margin:8px 0 13px;border:1px solid #c5ad87;border-radius:6px;overflow:hidden;background:#202326}
+.support-photo img,.engineering-visual img{width:100%;height:clamp(78px,15vh,145px);display:block;object-fit:cover}
+.support-photo figcaption,.engineering-visual figcaption{margin:0;background:#242320;color:#ded1b9;font:400 .64rem/1.4 system-ui,sans-serif;padding:4px 7px;text-align:left}
+.project-detail-visual img{height:clamp(70px,11vh,105px);object-fit:contain}
+.engineering-four .applied-grid{gap:8px}.engineering-four .applied-grid article{padding:10px 8px}
+.engineering-four .engineering-visual{margin:10px 0 0}.engineering-four .engineering-visual img{height:clamp(66px,13vh,130px)}
+@media(max-width:760px){.chapter-opening__brand{width:clamp(72px,45vw,170px);height:clamp(62px,12vh,105px)}.chapter-opening[data-transition="page"] .chapter-opening__title{font-size:clamp(1.7rem,7vw,2.7rem)}.support-photo img,.engineering-visual img{height:90px}.project-detail-visual img{height:76px}.engineering-four .applied-grid article{padding:7px 5px}.engineering-four .engineering-visual img{height:80px}}
+@media(prefers-reduced-motion:reduce){.chapter-opening{display:none!important}}
