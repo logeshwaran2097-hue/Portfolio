@@ -12,6 +12,16 @@
   function paintEndpaper(start,show){endpaper.hidden=!show;if(!show)return;const upcoming=pages[start+1]||pages[0],chapter=upcoming.querySelector('.running-head span')?.textContent.trim()||'THE PORTFOLIO',title=upcoming.querySelector('h2,h1')?.textContent.trim()||'Back to the cover';endpaper.querySelector('.next-chapter-kicker').textContent=upcoming===pages[0]?'THE END':'CHAPTER '+chapter;endpaper.querySelector('.next-chapter-title').textContent=title;const photo=upcoming.querySelector('.leaf-body img');const figure=endpaper.querySelector('.next-chapter-figure'),image=endpaper.querySelector('.next-chapter-image');figure.hidden=!photo;if(photo){image.src=photo.getAttribute('src');image.alt=photo.alt||'Next chapter illustration';}else image.removeAttribute('src');const desc=upcoming.querySelector('.deck,.large-lead,.case-intro p');endpaper.querySelector('.next-chapter-copy').textContent=desc?.textContent.trim()||'Turn the page to explore the next chapter in my journey.';const link=endpaper.querySelector('.next-chapter-button');link.href='#'+upcoming.id;link.textContent=upcoming===pages[0]?'Return to cover ↗':'Open next chapter ↗';}
   let cursor=0, lastStart=-1, oldSpread=[], animation=null, openingTimer=null;
   const opening=document.getElementById('chapterOpening');
+  const openingPaper=opening.querySelector('.chapter-opening__paper');
+  const cinematicStage=document.createElement('div');
+  cinematicStage.className='cinematic-visuals';cinematicStage.setAttribute('aria-hidden','true');cinematicStage.hidden=true;
+  for(let index=0;index<2;index++){
+    const frame=document.createElement('div');frame.className='cinematic-visual';
+    const img=document.createElement('img');img.alt='';img.decoding='async';img.className='cinematic-visual__image';
+    frame.append(img);cinematicStage.append(frame);
+  }
+  openingPaper.prepend(cinematicStage);
+  const visualFrames=Array.from(cinematicStage.children);
   const chapterOf=n=>pages[n]?.querySelector('.running-head span')?.textContent.trim()||'';
   const firstPage=n=>{let i=n;while(i>1&&chapterOf(i-1)===chapterOf(n))i--;return i;};
   function resetOpening(){if(openingTimer){clearTimeout(openingTimer);openingTimer=null;}opening.hidden=true;opening.classList.remove('is-entering');}
@@ -30,7 +40,40 @@
   };
   // Prime only the two existing venture logos so the cinematic reveal stays smooth.
   for(const key of Object.keys(brandProfiles)){const logo=new Image();logo.src=chapterVisuals[key];}
-  function revealChapter(n,isChapter){
+  const technologyVisuals=['coding','software','engineering','assistant','git','studio','safety','future'];
+  function visualFor(page){
+    if(!page)return null;
+    const image=page.querySelector('.case-photo img,.project-detail-visual img,.feature-photo img,.engineering-visual img,.portrait img,.support-photo img,.venture-app-phone img,.project-image img,.milestones img,.venture-app-visual img');
+    const num=page.querySelector('.running-head span')?.textContent.trim().split(' / ')[0];
+    let src=image?.getAttribute('src');
+    if(!src&&/^skills-\d+$/.test(page.id)){const k=Number(page.id.split('-')[1])-1;src='public/assets/editorial/'+technologyVisuals[k%technologyVisuals.length]+'.webp';}
+    if(!src&&num==='10')src='public/assets/projects/lb-digital-creations.webp';
+    if(!src&&num==='11')src='public/assets/projects/al-technologies-venture.webp';
+    if(!src)src=chapterVisuals[num]||chapterVisuals['01'];
+    const title=page.querySelector('h2,h1')?.textContent.trim()||'The portfolio';
+    const projectName=page.querySelector('.case-number span')?.textContent.trim().replace(/^\/\s*/,'');
+    const caption=projectName&&title==='Inside the build'?projectName+' · Inside the build':title;
+    const portrait=Boolean(image?.closest('.portrait,.venture-app-phone')||src.includes('/poses/')||src.includes('portrait')||src.includes('customer-home')||src.includes('customer-feedback')||src.includes('customer-services')||src.includes('founder-opening'));
+    return {src,caption,portrait};
+  }
+  function setVisuals(n,spread){
+    const main=visualFor(pages[n]);
+    const other=spread.find(i=>i!==n);
+    const secondary=other===undefined?null:visualFor(pages[other]);
+    const dual=Boolean(secondary&&secondary.src!==main.src);
+    cinematicStage.hidden=false;cinematicStage.classList.toggle('is-dual',dual);
+    for(const [i,frame] of visualFrames.entries()){
+      const visual=i===0?main:dual?secondary:null;
+      frame.hidden=!visual;
+      if(!visual)continue;
+      const img=frame.querySelector('img');img.src=visual.src;img.alt='';
+      frame.style.setProperty('--visual-bg','url("'+visual.src+'")');
+      frame.dataset.portrait=String(visual.portrait);
+      frame.dataset.caption=visual.caption;
+    }
+    return main;
+  }
+  function revealChapter(n,isChapter,spread=[n]){
     resetOpening();if(reduce.matches)return;
     const first=firstPage(n),label=chapterOf(n),num=label.split(' / ')[0];
     const current=pages[n],title=current.querySelector('h2,h1')?.textContent.trim()||'Welcome to my world';
@@ -48,12 +91,18 @@
       opening.querySelector('.chapter-opening__title').textContent=profile.name;
     }
     const brand=opening.querySelector('.chapter-opening__brand');
-    const photo=current.querySelector('.case-photo img,.project-detail-visual img,.feature-photo img,.engineering-visual img,.portrait img,.support-photo img');
-    brand.hidden=false;
-    brand.src=(num==='10'||num==='11')?chapterVisuals[num]:(photo?.getAttribute('src')||chapterVisuals[num]||chapterVisuals['01']);
-    brand.alt=''; 
+    if(isBrandOpening){
+      cinematicStage.hidden=true;
+      brand.hidden=false;brand.src=chapterVisuals[num];brand.alt='';
+      opening.dataset.mode='brand';
+    }else{
+      brand.hidden=true;
+      const main=setVisuals(n,spread);
+      opening.dataset.mode='cinematic';
+      opening.querySelector('.chapter-opening__title').textContent=main.caption;
+    }
     opening.hidden=false;opening.classList.add('is-entering');
-    openingTimer=setTimeout(resetOpening,isBrandOpening?2600:profile?1350:isChapter?1450:1050);
+    openingTimer=setTimeout(resetOpening,isBrandOpening?2600:isChapter?2300:1900);
   }
   const hashPage=()=>{let key='';try{key=decodeURIComponent(location.hash.slice(1));}catch{}const index=pages.findIndex(p=>p.id===key);return index<0?0:index;};
   function group(i){if(i===0||mq.matches)return i;const first=firstPage(i);return first+Math.floor((i-first)/2)*2;}
@@ -77,7 +126,7 @@
     const singleChapter=start>0&&!mq.matches&&spread.length===1;
     book.classList.toggle('is-single',singleChapter);
     paintEndpaper(start,singleChapter);
-    if(animate&&start>0&&(priorStart!==start||isChapterOpening))revealChapter(i,isChapterOpening);
+    if(animate&&start>0&&(priorStart!==start||isChapterOpening))revealChapter(i,isChapterOpening,spread);
     if(ghost){animation=ghost;pagesEl.append(ghost);ghost.addEventListener('animationend',()=>{if(animation===ghost)clearAnimation();},{once:true});setTimeout(()=>{if(animation===ghost)clearAnimation()},700);}
     document.getElementById('pageCount').textContent='PAGE '+String(start+1).padStart(2,'0')+(spread.length===2?'–'+String(spread.at(-1)+1).padStart(2,'0'):'')+' / '+total;
     document.getElementById('chapterName').textContent=pages[cursor].querySelector('.running-head span').textContent.split(' / ')[1];
