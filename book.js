@@ -15,7 +15,7 @@
   // A physical book on a desk, lifted into reading position before the prologue.
   const intro=document.createElement('div');
   intro.className='book-intro-stage';intro.hidden=true;intro.setAttribute('role','dialog');intro.setAttribute('aria-label','Cinematic book opening');
-  intro.innerHTML='<div class="book-intro-desk"></div><div class="book-intro-light"></div><div class="book-intro-object"><div class="book-intro-shadow"></div><div class="book-intro-volume"><div class="book-intro-back"></div><div class="book-intro-pages"></div><div class="book-intro-open-page"><span>01 / PROLOGUE</span><strong>Welcome to<br>my world.</strong><small>LOGESHWARAN G</small></div><div class="book-intro-fan">'+Array.from({length:7},(_,i)=>'<span style="--sheet:'+i+'"><i></i><i></i><i></i></span>').join('')+'</div><div class="book-intro-cover"><div class="book-intro-cover-inset"><span class="book-intro-cover-seal">LG.</span><small>THE PORTFOLIO</small><strong>Logeshwaran<br>G.</strong><i></i><small>BEYOND CODE INTO CREATION</small></div></div><div class="book-intro-spine"></div></div></div><div class="book-intro-heading"><span>THE DIGITAL EXPERIENCE / 2027</span><strong>A book of creation</strong><small>Every page, a new story.</small></div><button type="button" class="book-intro-skip">Skip intro ↗</button>';
+  intro.innerHTML='<div class="book-intro-desk"></div><div class="book-intro-light"></div><div class="book-intro-object"><div class="book-intro-shadow"></div><div class="book-intro-volume"><div class="book-intro-back"></div><div class="book-intro-pages"></div><div class="book-intro-open-page"><span>01 / PROLOGUE</span><strong>Welcome to<br>my world.</strong><small>LOGESHWARAN G</small></div><div class="book-intro-fan">'+Array.from({length:7},(_,i)=>'<span style="--sheet:'+i+'"><i></i><i></i><i></i></span>').join('')+'</div><div class="book-intro-cover"><div class="book-intro-cover-inset"><span class="book-intro-cover-seal">LG.</span><small>THE PORTFOLIO</small><strong><span class="intro-cover-name">Logeshwaran</span>G.</strong><i></i><small>BEYOND CODE INTO CREATION</small></div></div><div class="book-intro-spine"></div></div></div><div class="book-intro-heading"><span>THE DIGITAL EXPERIENCE / 2027</span><strong>A book of creation</strong><small>Every page, a new story.</small></div><button type="button" class="book-intro-skip">Skip intro ↗</button>';
   document.body.append(intro);
   let introTimer=null,introTarget=null,priorFocus=null;
   function cancelIntro(){if(introTimer!==null)clearTimeout(introTimer);introTimer=null;introTarget=null;intro.hidden=true;intro.classList.remove('is-playing');document.body.classList.remove('book-intro-playing');}
@@ -39,7 +39,7 @@
   const arrivalVideo=arrival.querySelector('video');
   function finishArrival(){
     if(!arrivalActive)return;arrivalActive=false;clearTimeout(arrivalTimer);clearTimeout(arrivalLoadTimer);
-    arrivalVideo.pause();arrival.hidden=true;arrival.classList.remove('is-playing','is-leaving');document.body.classList.remove('arrival-playing');
+    arrivalVideo.pause();arrival.hidden=true;arrival.classList.remove('is-playing','is-leaving','is-revealing');document.body.classList.remove('arrival-playing','cover-reveal');
     if(cursor===0)document.querySelector('#home [data-turn]')?.focus({preventScroll:true});
   }
   function playArrival(){
@@ -50,7 +50,7 @@
     arrivalVideo.play().catch(finishArrival);
   }
   arrivalVideo.addEventListener('playing',()=>{if(!arrivalActive)return;clearTimeout(arrivalLoadTimer);arrival.classList.add('is-playing');if(!arrivalTimer){const length=Number.isFinite(arrivalVideo.duration)?arrivalVideo.duration:15;arrivalTimer=setTimeout(finishArrival,(length+5)*1000);}});
-  arrivalVideo.addEventListener('ended',()=>{if(!arrivalActive)return;arrival.classList.add('is-leaving');clearTimeout(arrivalTimer);arrivalTimer=setTimeout(finishArrival,520);});arrivalVideo.addEventListener('error',finishArrival);
+  arrivalVideo.addEventListener('ended',()=>{if(!arrivalActive)return;clearTimeout(arrivalTimer);if(reduce.matches){finishArrival();return;}arrival.classList.add('is-revealing');document.body.classList.add('cover-reveal');arrivalTimer=setTimeout(finishArrival,1900);});arrivalVideo.addEventListener('error',finishArrival);
   arrival.querySelector('.arrival-skip').addEventListener('click',finishArrival);
   arrival.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();finishArrival();}if(event.key==='Tab'){event.preventDefault();arrival.querySelector('.arrival-skip').focus();}});
 
