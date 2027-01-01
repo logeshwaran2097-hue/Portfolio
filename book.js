@@ -8,17 +8,23 @@
   const mq = matchMedia('(max-width:760px)'); 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const total = pages.length;
-  let cursor=0, lastStart=-1, oldSpread=[], animation=null;
-  const hashPage=()=>{const key=decodeURIComponent(location.hash.slice(1));const index=pages.findIndex(p=>p.id===key); return index<0?0:index;};
-  function group(i){return i===0||mq.matches?i:1+Math.floor((i-1)/2)*2;}
+  let cursor=0, lastStart=-1, oldSpread=[], animation=null, openingTimer=null;
+  const opening=document.getElementById('chapterOpening');
+  const chapterOf=n=>pages[n]?.querySelector('.running-head span')?.textContent.trim()||'';
+  const firstPage=n=>{let i=n;while(i>1&&chapterOf(i-1)===chapterOf(n))i--;return i;};
+  function resetOpening(){if(openingTimer){clearTimeout(openingTimer);openingTimer=null;}opening.hidden=true;opening.classList.remove('is-entering');}
+  function revealChapter(n){resetOpening();if(reduce.matches)return;const first=firstPage(n),label=chapterOf(n),title=pages[first].querySelector('h2')?.textContent||'Welcome to my world';opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+label;opening.querySelector('.chapter-opening__title').textContent=title;opening.dataset.chapter=label.split(' / ')[0];opening.hidden=false;opening.classList.add('is-entering');openingTimer=setTimeout(resetOpening,1250);}
+  const hashPage=()=>{let key='';try{key=decodeURIComponent(location.hash.slice(1));}catch{}const index=pages.findIndex(p=>p.id===key);return index<0?0:index;};
+  function group(i){if(i===0||mq.matches)return i;const first=firstPage(i);return first+Math.floor((i-first)/2)*2;}
   function clearAnimation(){ if(animation){animation.remove(); animation=null;} }
   function render(want, {animate=false, hash=true, direction=1}={}) {
     const i=Math.max(0,Math.min(total-1,want)); const start=group(i);
-    const spread=start===0||mq.matches?[start]:[start,start+1].filter(v=>v<total);
+    const spread=start===0||mq.matches?[start]:[start,start+1].filter(v=>v<total&&chapterOf(v)===chapterOf(start));
+    const isChapterOpening=animate&&start>0&&(lastStart===0||chapterOf(cursor)!==chapterOf(i));
     const priorStart=lastStart;
-    clearAnimation();
+    clearAnimation();resetOpening();
     let ghost=null;
-    if(animate&&!reduce.matches&&priorStart>0&&start>0&&priorStart!==start&&oldSpread.length){
+    if(animate&&!isChapterOpening&&!reduce.matches&&priorStart>0&&start>0&&priorStart!==start&&oldSpread.length){
       const source=pages[direction>0?oldSpread.at(-1):oldSpread[0]];
       ghost=source.cloneNode(true);ghost.classList.add('turning');if(direction<0)ghost.classList.add('back');
       ghost.setAttribute('aria-hidden','true');ghost.inert=true;ghost.removeAttribute('id');ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -27,6 +33,8 @@
     cursor=i;lastStart=start;oldSpread=spread;
     pages.forEach((p,n)=>{p.hidden=!spread.includes(n);if(!p.hidden){p.inert=false;p.querySelector('.leaf-body').scrollTop=0;}else p.inert=true;});
     book.classList.toggle('is-closed',start===0);
+    book.classList.toggle('is-single',start>0&&!mq.matches&&spread.length===1);
+    if(isChapterOpening)revealChapter(i);
     if(ghost){animation=ghost;pagesEl.append(ghost);ghost.addEventListener('animationend',()=>{if(animation===ghost)clearAnimation();},{once:true});setTimeout(()=>{if(animation===ghost)clearAnimation()},700);}
     document.getElementById('pageCount').textContent='PAGE '+String(start+1).padStart(2,'0')+(spread.length===2?'–'+String(spread.at(-1)+1).padStart(2,'0'):'')+' / '+total;
     document.getElementById('chapterName').textContent=pages[cursor].querySelector('.running-head span').textContent.split(' / ')[1];
@@ -58,7 +66,7 @@
   pagesEl.addEventListener('touchcancel',()=>touch=null,{passive:true});
   window.addEventListener('popstate',()=>render(hashPage(),{hash:false}));
   window.addEventListener('hashchange',()=>{if(hashPage()!==cursor)render(hashPage(),{hash:false})});
-  mq.addEventListener('change',()=>render(cursor,{hash:false}));
+  mq.addEventListener('change',()=>render(cursor,{hash:false}));reduce.addEventListener('change',()=>resetOpening());
   document.documentElement.classList.add('js');
   render(hashPage(),{hash:false});
 })();
