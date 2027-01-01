@@ -296,3 +296,19 @@ dialog{max-width:min(440px,calc(100vw - 28px));border:1px solid #9f8250;border-r
 .js .leaf:not(.turning)[hidden]{display:none!important}
 @media(max-width:760px){.book-intro-object{--bw:clamp(132px,40vw,235px);top:42%}.book-intro-heading{bottom:10%}.book-intro-skip{top:15px;right:15px}.book-intro-cover-inset{inset:10px;gap:7px;padding:8px}.book-intro-cover-seal{width:46px;font-size:1.7rem}.book-intro-cover-inset strong{font-size:1.55rem}.book-intro-cover-inset small{font-size:.47rem}.js .leaf.turning{width:100%}}
 @media(prefers-reduced-motion:reduce){.book-intro-stage{display:none!important}.chapter-opening{display:none!important}}
+
+/* Cinematic two-shot reader prelude: approach, grip the book, match cut into physical 3D cover. */
+.book-intro-stage.is-playing{animation-duration:6.7s}
+.book-intro-reader{position:absolute;inset:0;overflow:hidden;z-index:3;background:#100c09;isolation:isolate;animation:reader-scene-exit 3.2s cubic-bezier(.4,0,.25,1) both}
+.book-reader-shot{position:absolute;inset:-2%;background-image:url('public/assets/book/reader-approach-pickup.png');background-repeat:no-repeat;background-size:max(104vw,calc(104vh * var(--reader-frame-ratio,1.829268))) auto;will-change:opacity,transform;filter:saturate(.84) contrast(1.035)}
+.book-reader-approach{background-position:center top;animation:reader-approach 1.9s cubic-bezier(.18,.55,.35,1) both}
+.book-reader-pickup{background-position:center bottom;animation:reader-pickup 1.9s 1.18s cubic-bezier(.2,.5,.3,1) both}
+.book-reader-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#05030285 100%),linear-gradient(0deg,#09060455,transparent 35%);pointer-events:none}
+@keyframes reader-approach{0%{transform:scale(1.02) translateX(-1%);opacity:0}12%,67%{opacity:1}100%{transform:scale(1.12) translateX(1%);opacity:0}}
+@keyframes reader-pickup{0%{opacity:0;transform:scale(1.02) translateY(1%)}24%,100%{opacity:1}100%{transform:scale(1.13) translateY(-2%)}}
+@keyframes reader-scene-exit{0%,84%{opacity:1}100%{opacity:0;visibility:hidden}}
+.book-intro-desk,.book-intro-light,.book-intro-object,.book-intro-volume,.book-intro-shadow,.book-intro-cover,.book-intro-heading{animation-delay:3s}
+.book-intro-fan>span{animation-delay:calc(4.62s + var(--sheet)*.105s)}
+.book-intro-cover-inset{backface-visibility:hidden}
+.book-intro-cover::after{content:"";position:absolute;inset:6px;border:1px solid #9d795347;background:linear-gradient(100deg,#292016,#47402d);transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+@media(max-width:760px){.book-reader-shot{background-position-x:58%}}
