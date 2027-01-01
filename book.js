@@ -12,6 +12,23 @@
   function paintEndpaper(start,show){endpaper.hidden=!show;if(!show)return;const upcoming=pages[start+1]||pages[0],chapter=upcoming.querySelector('.running-head span')?.textContent.trim()||'THE PORTFOLIO',title=upcoming.querySelector('h2,h1')?.textContent.trim()||'Back to the cover';endpaper.querySelector('.next-chapter-kicker').textContent=upcoming===pages[0]?'THE END':'CHAPTER '+chapter;endpaper.querySelector('.next-chapter-title').textContent=title;const photo=upcoming.querySelector('.leaf-body img');const figure=endpaper.querySelector('.next-chapter-figure'),image=endpaper.querySelector('.next-chapter-image');figure.hidden=!photo;if(photo){image.src=photo.getAttribute('src');image.alt=photo.alt||'Next chapter illustration';}else image.removeAttribute('src');const desc=upcoming.querySelector('.deck,.large-lead,.case-intro p');endpaper.querySelector('.next-chapter-copy').textContent=desc?.textContent.trim()||'Turn the page to explore the next chapter in my journey.';const link=endpaper.querySelector('.next-chapter-button');link.href='#'+upcoming.id;link.textContent=upcoming===pages[0]?'Return to cover ↗':'Open next chapter ↗';}
   let cursor=0, lastStart=-1, oldSpread=[], animation=null, openingTimer=null;
   const opening=document.getElementById('chapterOpening');
+  // A physical book on a desk, lifted into reading position before the prologue.
+  const intro=document.createElement('div');
+  intro.className='book-intro-stage';intro.hidden=true;intro.setAttribute('role','dialog');intro.setAttribute('aria-label','Cinematic book opening');
+  intro.innerHTML='<div class="book-intro-desk"></div><div class="book-intro-light"></div><div class="book-intro-object"><div class="book-intro-shadow"></div><div class="book-intro-volume"><div class="book-intro-back"></div><div class="book-intro-pages"></div><div class="book-intro-open-page"><span>01 / PROLOGUE</span><strong>Welcome to<br>my world.</strong><small>LOGESHWARAN G</small></div><div class="book-intro-fan">'+Array.from({length:7},(_,i)=>'<span style="--sheet:'+i+'"><i></i><i></i><i></i></span>').join('')+'</div><div class="book-intro-cover"><div class="book-intro-cover-inset"><span class="book-intro-cover-seal">LG.</span><small>THE PORTFOLIO</small><strong>Logeshwaran<br>G.</strong><i></i><small>BEYOND CODE INTO CREATION</small></div></div><div class="book-intro-spine"></div></div></div><div class="book-intro-heading"><span>THE DIGITAL EXPERIENCE / 2027</span><strong>A book of creation</strong><small>Every page, a new story.</small></div><button type="button" class="book-intro-skip">Skip intro ↗</button>';
+  document.body.append(intro);
+  let introTimer=null,introTarget=null,priorFocus=null;
+  function cancelIntro(){if(introTimer!==null)clearTimeout(introTimer);introTimer=null;introTarget=null;intro.hidden=true;intro.classList.remove('is-playing');document.body.classList.remove('book-intro-playing');}
+  function finishIntro(){if(introTarget===null)return;const target=introTarget;cancelIntro();render(target,{animate:true,direction:1,skipIntro:true});next.focus({preventScroll:true});}
+  function playBookIntro(target){
+    if(reduce.matches){render(target,{animate:false,direction:1,skipIntro:true});return;}
+    if(introTarget!==null)return;introTarget=target;priorFocus=document.activeElement;intro.hidden=false;intro.classList.add('is-playing');document.body.classList.add('book-intro-playing');
+    intro.querySelector('.book-intro-skip').focus({preventScroll:true});
+    introTimer=setTimeout(finishIntro,3700);
+  }
+  intro.querySelector('.book-intro-skip').addEventListener('click',finishIntro);
+  intro.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key===' '){if(e.key==='Escape'){e.preventDefault();finishIntro();}}if(e.key==='Tab'){e.preventDefault();intro.querySelector('.book-intro-skip').focus();}});
+
   const openingPaper=opening.querySelector('.chapter-opening__paper');
   const cinematicStage=document.createElement('div');
   cinematicStage.className='cinematic-visuals';cinematicStage.setAttribute('aria-hidden','true');cinematicStage.hidden=true;
@@ -73,6 +90,19 @@
     }
     return main;
   }
+  const chapterThemes={
+    '01':{short:'PROLOGUE',tagline:'The story begins.',accent:'#e2ba76',motion:'dolly'},
+    '02':{short:'ABOUT ME',tagline:'The person behind the code.',accent:'#e7bd86',motion:'iris'},
+    '03':{short:'TECHNOLOGY',tagline:'A universe of tools and ideas.',accent:'#7de0e9',motion:'scan'},
+    '04':{short:'JOURNEY',tagline:'Every milestone tells a story.',accent:'#f0c97e',motion:'dolly'},
+    '05':{short:'EDUCATION',tagline:'Building a foundation for the future.',accent:'#b8e0b0',motion:'iris'},
+    '06':{short:'PROJECTS',tagline:'Ideas into reality.',accent:'#9ccaff',motion:'scan'},
+    '07':{short:'PROJECT FILES',tagline:'Inside the engineering.',accent:'#b2d7ff',motion:'scan'},
+    '08':{short:'EXPERIENCE',tagline:'Learning through collaboration.',accent:'#bee2ae',motion:'iris'},
+    '09':{short:'RESEARCH',tagline:'Intelligence in action.',accent:'#d8b9ff',motion:'scan'},
+    '12':{short:'NETWORK',tagline:'Beyond the portfolio.',accent:'#c9deeb',motion:'iris'},
+    '13':{short:'FINALE',tagline:'The next chapter is unwritten.',accent:'#f5dba4',motion:'dolly'}
+  };
   function revealChapter(n,isChapter,spread=[n]){
     resetOpening();if(reduce.matches)return;
     const first=firstPage(n),label=chapterOf(n),num=label.split(' / ')[0];
@@ -82,10 +112,13 @@
     const profile=brandProfiles[num];
     const isBrandOpening=Boolean(profile&&isChapter);
     opening.dataset.chapter=num;
-    opening.dataset.transition=isBrandOpening?'brand':isChapter?'chapter':'page';
-    opening.querySelector('.chapter-opening__panel--left span').textContent=profile?.left||'LG.';
-    opening.querySelector('.chapter-opening__panel--right span').textContent=profile?.right||'PORTFOLIO';
-    opening.querySelector('.chapter-opening__paper small').textContent=profile?.tagline||'LOGESHWARAN G · THE PORTFOLIO';
+    opening.dataset.transition=isBrandOpening?'brand':'chapter';
+    const theme=chapterThemes[num];
+    opening.dataset.chapterMotion=theme?.motion||'dolly';
+    opening.style.setProperty('--chapter-glow',theme?.accent||'#d7b578');
+    opening.querySelector('.chapter-opening__panel--left span').textContent=profile?.left||num;
+    opening.querySelector('.chapter-opening__panel--right span').textContent=profile?.right||theme?.short||'PORTFOLIO';
+    opening.querySelector('.chapter-opening__paper small').textContent=profile?.tagline||theme?.tagline||'LOGESHWARAN G · THE PORTFOLIO';
     if(isBrandOpening){
       opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+num+' · FOUNDER STORY';
       opening.querySelector('.chapter-opening__title').textContent=profile.name;
@@ -97,24 +130,29 @@
       opening.dataset.mode='brand';
     }else{
       brand.hidden=true;
-      const main=setVisuals(n,spread);
+      // Chapter divider: the first page supplies a full-bleed editorial visual.
+      const main=setVisuals(first,[first]);
       opening.dataset.mode='cinematic';
+      opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+num+' · '+(theme?.short||label.split(' / ')[1]);
       opening.querySelector('.chapter-opening__title').textContent=main.caption;
     }
     opening.hidden=false;opening.classList.add('is-entering');
-    openingTimer=setTimeout(resetOpening,isBrandOpening?2600:isChapter?2300:1900);
+    openingTimer=setTimeout(resetOpening,isBrandOpening?2600:2600);
   }
   const hashPage=()=>{let key='';try{key=decodeURIComponent(location.hash.slice(1));}catch{}const index=pages.findIndex(p=>p.id===key);return index<0?0:index;};
   function group(i){if(i===0||mq.matches)return i;const first=firstPage(i);return first+Math.floor((i-first)/2)*2;}
   function clearAnimation(){ if(animation){animation.remove(); animation=null;} }
-  function render(want, {animate=false, hash=true, direction=1}={}) {
-    const i=Math.max(0,Math.min(total-1,want)); const start=group(i);
+  function render(want, {animate=false, hash=true, direction=1,skipIntro=false}={}) {
+    const i=Math.max(0,Math.min(total-1,want));
+    if(introTarget!==null)return;
+    if(animate&&i===1&&lastStart===0&&!skipIntro&&!reduce.matches){playBookIntro(i);return;}
+    const start=group(i);
     const spread=start===0||mq.matches?[start]:[start,start+1].filter(v=>v<total&&chapterOf(v)===chapterOf(start));
     const isChapterOpening=animate&&start>0&&(lastStart<=0||chapterOf(cursor)!==chapterOf(i));
     const priorStart=lastStart;
     clearAnimation();resetOpening();
     let ghost=null;
-    if(animate&&start===0&&!reduce.matches&&priorStart>0&&priorStart!==start&&oldSpread.length){
+    if(animate&&!isChapterOpening&&!reduce.matches&&priorStart>0&&start>0&&priorStart!==start&&oldSpread.length){
       const source=pages[direction>0?oldSpread.at(-1):oldSpread[0]];
       ghost=source.cloneNode(true);ghost.classList.add('turning');if(direction<0)ghost.classList.add('back');
       ghost.setAttribute('aria-hidden','true');ghost.inert=true;ghost.removeAttribute('id');ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -126,7 +164,7 @@
     const singleChapter=start>0&&!mq.matches&&spread.length===1;
     book.classList.toggle('is-single',singleChapter);
     paintEndpaper(start,singleChapter);
-    if(animate&&start>0&&(priorStart!==start||isChapterOpening))revealChapter(i,isChapterOpening,spread);
+    if(isChapterOpening)revealChapter(i,true,spread);
     if(ghost){animation=ghost;pagesEl.append(ghost);ghost.addEventListener('animationend',()=>{if(animation===ghost)clearAnimation();},{once:true});setTimeout(()=>{if(animation===ghost)clearAnimation()},700);}
     document.getElementById('pageCount').textContent='PAGE '+String(start+1).padStart(2,'0')+(spread.length===2?'–'+String(spread.at(-1)+1).padStart(2,'0'):'')+' / '+total;
     document.getElementById('chapterName').textContent=pages[cursor].querySelector('.running-head span').textContent.split(' / ')[1];
@@ -148,7 +186,7 @@
   document.getElementById('contentsButton').addEventListener('click',()=>contents.showModal());
   document.getElementById('closeContents').addEventListener('click',()=>contents.close());
   contents.addEventListener('click',event=>{if(event.target===contents)contents.close()});
-  document.addEventListener('keydown',event=>{if(contents.open||event.altKey||event.ctrlKey||event.metaKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
+  document.addEventListener('keydown',event=>{if(introTarget!==null||contents.open||event.altKey||event.ctrlKey||event.metaKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
     if(event.key==='ArrowRight'){event.preventDefault();move(1)}
     else if(event.key==='ArrowLeft'){event.preventDefault();move(-1)}
   });
@@ -158,7 +196,7 @@
   pagesEl.addEventListener('touchcancel',()=>touch=null,{passive:true});
   window.addEventListener('popstate',()=>render(hashPage(),{hash:false,animate:true}));
   window.addEventListener('hashchange',()=>{if(hashPage()!==cursor)render(hashPage(),{hash:false})});
-  mq.addEventListener('change',()=>render(cursor,{hash:false}));reduce.addEventListener('change',()=>resetOpening());
+  mq.addEventListener('change',()=>render(cursor,{hash:false}));reduce.addEventListener('change',()=>{resetOpening();if(reduce.matches&&introTarget!==null)finishIntro();});
   document.documentElement.classList.add('js');
   render(hashPage(),{hash:false,animate:hashPage()>0});
 })();
