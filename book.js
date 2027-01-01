@@ -13,7 +13,7 @@
   const chapterOf=n=>pages[n]?.querySelector('.running-head span')?.textContent.trim()||'';
   const firstPage=n=>{let i=n;while(i>1&&chapterOf(i-1)===chapterOf(n))i--;return i;};
   function resetOpening(){if(openingTimer){clearTimeout(openingTimer);openingTimer=null;}opening.hidden=true;opening.classList.remove('is-entering');}
-  function revealChapter(n){resetOpening();if(reduce.matches)return;const first=firstPage(n),label=chapterOf(n),title=pages[first].querySelector('h2')?.textContent||'Welcome to my world';opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+label;opening.querySelector('.chapter-opening__title').textContent=title;opening.dataset.chapter=label.split(' / ')[0];opening.hidden=false;opening.classList.add('is-entering');openingTimer=setTimeout(resetOpening,1250);}
+  function revealChapter(n){resetOpening();if(reduce.matches)return;const first=firstPage(n),label=chapterOf(n),title=pages[first].querySelector('h2')?.textContent||'Welcome to my world';opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+label;opening.querySelector('.chapter-opening__title').textContent=title;opening.dataset.chapter=label.split(' / ')[0];const brand=opening.querySelector('.chapter-opening__brand');const num=opening.dataset.chapter;brand.hidden=num!=='10'&&num!=='11';if(!brand.hidden){brand.src=num==='10'?'public/assets/brands/lb-digital-creations.jpg':'public/assets/brands/al-technologies.webp';brand.alt=num==='10'?'LB Digital Creations logo':'AL Technologies logo';}else{brand.removeAttribute('src');brand.alt='';}opening.hidden=false;opening.classList.add('is-entering');openingTimer=setTimeout(resetOpening,1250);}
   const hashPage=()=>{let key='';try{key=decodeURIComponent(location.hash.slice(1));}catch{}const index=pages.findIndex(p=>p.id===key);return index<0?0:index;};
   function group(i){if(i===0||mq.matches)return i;const first=firstPage(i);return first+Math.floor((i-first)/2)*2;}
   function clearAnimation(){ if(animation){animation.remove(); animation=null;} }
@@ -70,3 +70,4 @@
   document.documentElement.classList.add('js');
   render(hashPage(),{hash:false});
 })();
+
