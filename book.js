@@ -24,20 +24,36 @@
     '11':'public/assets/brands/al-technologies.webp','12':'public/assets/book/founder-opening.webp',
     '13':'public/assets/editorial/future.webp'
   };
+  const brandProfiles={
+    '10':{name:'LB Digital Creations',tagline:'Turning moments into memories.',left:'LB',right:'DIGITAL CREATIONS'},
+    '11':{name:'AL Technologies',tagline:'Beyond Innovation. Towards Excellence.',left:'AL',right:'TECHNOLOGIES'}
+  };
+  // Prime only the two existing venture logos so the cinematic reveal stays smooth.
+  for(const key of Object.keys(brandProfiles)){const logo=new Image();logo.src=chapterVisuals[key];}
   function revealChapter(n,isChapter){
     resetOpening();if(reduce.matches)return;
     const first=firstPage(n),label=chapterOf(n),num=label.split(' / ')[0];
     const current=pages[n],title=current.querySelector('h2,h1')?.textContent.trim()||'Welcome to my world';
     opening.querySelector('.chapter-opening__label').textContent=(isChapter?'CHAPTER '+label:'PAGE '+String(n+1).padStart(2,'0')+' · '+label.split(' / ')[1]);
     opening.querySelector('.chapter-opening__title').textContent=title;
-    opening.dataset.chapter=num;opening.dataset.transition=isChapter?'chapter':'page';
+    const profile=brandProfiles[num];
+    const isBrandOpening=Boolean(profile&&isChapter);
+    opening.dataset.chapter=num;
+    opening.dataset.transition=isBrandOpening?'brand':isChapter?'chapter':'page';
+    opening.querySelector('.chapter-opening__panel--left span').textContent=profile?.left||'LG.';
+    opening.querySelector('.chapter-opening__panel--right span').textContent=profile?.right||'PORTFOLIO';
+    opening.querySelector('.chapter-opening__paper small').textContent=profile?.tagline||'LOGESHWARAN G · THE PORTFOLIO';
+    if(isBrandOpening){
+      opening.querySelector('.chapter-opening__label').textContent='CHAPTER '+num+' · FOUNDER STORY';
+      opening.querySelector('.chapter-opening__title').textContent=profile.name;
+    }
     const brand=opening.querySelector('.chapter-opening__brand');
     const photo=current.querySelector('.case-photo img,.project-detail-visual img,.feature-photo img,.engineering-visual img,.portrait img,.support-photo img');
     brand.hidden=false;
     brand.src=(num==='10'||num==='11')?chapterVisuals[num]:(photo?.getAttribute('src')||chapterVisuals[num]||chapterVisuals['01']);
     brand.alt=''; 
     opening.hidden=false;opening.classList.add('is-entering');
-    openingTimer=setTimeout(resetOpening,isChapter?1450:1050);
+    openingTimer=setTimeout(resetOpening,isBrandOpening?2600:profile?1350:isChapter?1450:1050);
   }
   const hashPage=()=>{let key='';try{key=decodeURIComponent(location.hash.slice(1));}catch{}const index=pages.findIndex(p=>p.id===key);return index<0?0:index;};
   function group(i){if(i===0||mq.matches)return i;const first=firstPage(i);return first+Math.floor((i-first)/2)*2;}

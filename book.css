@@ -148,3 +148,38 @@ dialog{max-width:min(440px,calc(100vw - 28px));border:1px solid #9f8250;border-r
 .engineering-four .engineering-visual{margin:10px 0 0}.engineering-four .engineering-visual img{height:clamp(66px,13vh,130px)}
 @media(max-width:760px){.chapter-opening__brand{width:clamp(72px,45vw,170px);height:clamp(62px,12vh,105px)}.chapter-opening[data-transition="page"] .chapter-opening__title{font-size:clamp(1.7rem,7vw,2.7rem)}.support-photo img,.engineering-visual img{height:90px}.project-detail-visual img{height:76px}.engineering-four .applied-grid article{padding:7px 5px}.engineering-four .engineering-visual img{height:80px}}
 @media(prefers-reduced-motion:reduce){.chapter-opening{display:none!important}}
+
+/* V6: distinct founder-brand reveals. All motion uses only the approved logos. */
+.chapter-opening[data-chapter="10"],.chapter-opening[data-chapter="11"]{isolation:isolate}
+.chapter-opening[data-transition="brand"].is-entering,.chapter-opening[data-transition="brand"].is-entering .chapter-opening__paper{animation-duration:2.6s}
+.chapter-opening[data-transition="brand"].is-entering .chapter-opening__panel{animation-duration:1.25s}
+.chapter-opening[data-transition="brand"] .chapter-opening__paper{overflow:hidden}
+.chapter-opening[data-transition="brand"] .chapter-opening__paper> *{position:relative;z-index:2}
+.chapter-opening[data-transition="brand"] .chapter-opening__brand{width:clamp(106px,21vw,235px);height:clamp(106px,24vh,196px);max-width:65%;padding:9px;margin:0 auto 22px;object-fit:contain;border-radius:14px}
+.chapter-opening[data-transition="brand"] .chapter-opening__title{font-size:clamp(2.1rem,5vw,5.25rem);line-height:1.04;letter-spacing:-.05em;max-width:90%;margin:13px 0}
+.chapter-opening[data-transition="brand"] .chapter-opening__paper small{font:500 clamp(.82rem,1.5vw,1.08rem)/1.5 system-ui,sans-serif;letter-spacing:.06em;max-width:90%}
+.chapter-opening[data-transition="brand"] .chapter-opening__panel span{max-width:75%;text-align:center;font-size:clamp(.72rem,1.9vw,1.4rem)}
+/* LB: opening invitation folio, engraved gold border and warm spotlight */
+.chapter-opening[data-chapter="10"][data-transition="brand"] .chapter-opening__paper{background:radial-gradient(ellipse at 50% 37%,#443018 0%,#1a140d 44%,#080707 90%);color:#fff3d0}
+.chapter-opening[data-chapter="10"][data-transition="brand"] .chapter-opening__paper::before{content:"";position:absolute;inset:21px;border:1px solid #d6ae64;box-shadow:inset 0 0 0 4px #cf9d3b14,inset 0 0 45px #8a5d291f;z-index:0;pointer-events:none;animation:lb-border-reveal 2.05s .12s both}
+.chapter-opening[data-chapter="10"][data-transition="brand"] .chapter-opening__paper::after{content:"";position:absolute;inset:-35%;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#c48c2924 48%,#fef0b938 50%,transparent 60%);animation:lb-gold-sweep 2.2s .12s both}
+.chapter-opening[data-chapter="10"][data-transition="brand"].is-entering .chapter-opening__brand{background:#100b06;border-color:#e6c578;animation:lb-logo-unfold 1.6s .28s both}
+.chapter-opening[data-chapter="10"][data-transition="brand"].is-entering .chapter-opening__title,.chapter-opening[data-chapter="10"][data-transition="brand"].is-entering .chapter-opening__paper small{animation:lb-copy-reveal 1.3s .65s both}
+@keyframes lb-border-reveal{0%{opacity:0;transform:scale(.94)}45%,100%{opacity:1;transform:scale(1)}}
+@keyframes lb-gold-sweep{0%,12%{transform:translateX(-110%);opacity:0}32%{opacity:1}85%,100%{transform:translateX(110%);opacity:0}}
+@keyframes lb-logo-unfold{0%{transform:perspective(800px) rotateY(-75deg) scale(.72);opacity:0;filter:brightness(.75)}65%{transform:perspective(800px) rotateY(7deg) scale(1.05);opacity:1;filter:drop-shadow(0 0 22px #d4a75099)}100%{transform:perspective(800px) rotateY(0) scale(1);opacity:1;filter:drop-shadow(0 5px 18px #c49b4055)}}
+@keyframes lb-copy-reveal{0%{opacity:0;transform:translateY(16px);letter-spacing:.17em}70%,100%{opacity:1;transform:translateY(0)}}
+/* AL: a separate cobalt-and-silver orbital technology reveal */
+.chapter-opening[data-chapter="11"][data-transition="brand"] .chapter-opening__paper{background:radial-gradient(ellipse at 50% 37%,#104c83 0%,#0a2342 42%,#030b16 89%);color:#eaf5ff}
+.chapter-opening[data-chapter="11"][data-transition="brand"] .chapter-opening__paper::before{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;background-image:linear-gradient(#78b6ed10 1px,transparent 1px),linear-gradient(90deg,#78b6ed10 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,#000 25%,transparent 67%);animation:al-grid-activate 2.2s both}
+.chapter-opening[data-chapter="11"][data-transition="brand"] .chapter-opening__paper::after{content:"";position:absolute;top:27%;left:50%;width:clamp(165px,40vw,480px);height:clamp(165px,40vw,480px);border:1px solid #74c9f977;border-top:2px solid #b6edff;border-bottom:2px solid #3499ff;border-radius:50%;box-shadow:0 0 22px #3da2ff55,inset 0 0 21px #4b9fff33;z-index:1;pointer-events:none;animation:al-orbit-launch 2.2s .14s both}
+.chapter-opening[data-chapter="11"][data-transition="brand"].is-entering .chapter-opening__brand{background:#07172d;border-color:#a1d7ff;animation:al-logo-launch 1.65s .27s both}
+.chapter-opening[data-chapter="11"][data-transition="brand"].is-entering .chapter-opening__title,.chapter-opening[data-chapter="11"][data-transition="brand"].is-entering .chapter-opening__paper small{animation:al-text-lock 1.25s .72s both}
+@keyframes al-grid-activate{0%{opacity:0;transform:perspective(400px) rotateX(36deg) scale(.6)}48%,100%{opacity:1;transform:perspective(400px) rotateX(0) scale(1)}}
+@keyframes al-orbit-launch{0%{transform:translate(-50%,-50%) rotate(-35deg) scale(.45) rotateX(68deg);opacity:0}40%{opacity:.9}85%,100%{transform:translate(-50%,-50%) rotate(165deg) scale(1.1) rotateX(56deg);opacity:.65}}
+@keyframes al-logo-launch{0%{transform:perspective(800px) rotateY(88deg) scale(.65);filter:blur(6px);opacity:0}63%{transform:perspective(800px) rotateY(-9deg) scale(1.06);filter:drop-shadow(0 0 22px #46afffc0);opacity:1}100%{transform:perspective(800px) rotateY(0) scale(1);filter:drop-shadow(0 5px 18px #39a0ff88);opacity:1}}
+@keyframes al-text-lock{0%{clip-path:inset(0 100% 0 0);opacity:0;transform:translateY(9px)}80%,100%{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+/* Short but distinctive transitions for the other two-page venture spreads. */
+.chapter-opening[data-chapter="10"][data-transition="page"].is-entering,.chapter-opening[data-chapter="10"][data-transition="page"].is-entering .chapter-opening__paper,.chapter-opening[data-chapter="11"][data-transition="page"].is-entering,.chapter-opening[data-chapter="11"][data-transition="page"].is-entering .chapter-opening__paper{animation-duration:1.35s}
+@media(max-width:760px){.chapter-opening[data-transition="brand"] .chapter-opening__brand{width:clamp(90px,43vw,168px);height:clamp(90px,20vh,150px);margin-bottom:13px}.chapter-opening[data-transition="brand"] .chapter-opening__title{font-size:clamp(2rem,8vw,3.2rem)}.chapter-opening[data-chapter="10"][data-transition="brand"] .chapter-opening__paper::before{inset:11px}.chapter-opening[data-chapter="11"][data-transition="brand"] .chapter-opening__paper::after{top:32%}}
+@media(prefers-reduced-motion:reduce){.chapter-opening[data-transition="brand"]{display:none!important}}
