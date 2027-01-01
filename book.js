@@ -8,6 +8,8 @@
   const mq = matchMedia('(max-width:760px)'); 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const total = pages.length;
+  const endpaper=document.createElement('aside');endpaper.className='leaf chapter-preview-leaf';endpaper.hidden=true;endpaper.setAttribute('aria-label','Next chapter preview');endpaper.innerHTML='<div class="leaf-inner"><div class="running-head"><span>THE NEXT CHAPTER</span><span>LG / 2027</span></div><div class="chapter-preview-content"><span class="next-chapter-kicker"></span><h2 class="next-chapter-title"></h2><figure class="next-chapter-figure" hidden><img class="next-chapter-image" alt="" decoding="async"></figure><p class="next-chapter-copy"></p><a class="next-chapter-button" href="#home">Open next chapter <span>↗</span></a></div><div class="folio"><span>LOGESHWARAN G</span><span>CONTINUE</span></div></div>';pagesEl.append(endpaper);
+  function paintEndpaper(start,show){endpaper.hidden=!show;if(!show)return;const upcoming=pages[start+1]||pages[0],chapter=upcoming.querySelector('.running-head span')?.textContent.trim()||'THE PORTFOLIO',title=upcoming.querySelector('h2,h1')?.textContent.trim()||'Back to the cover';endpaper.querySelector('.next-chapter-kicker').textContent=upcoming===pages[0]?'THE END':'CHAPTER '+chapter;endpaper.querySelector('.next-chapter-title').textContent=title;const photo=upcoming.querySelector('.leaf-body img');const figure=endpaper.querySelector('.next-chapter-figure'),image=endpaper.querySelector('.next-chapter-image');figure.hidden=!photo;if(photo){image.src=photo.getAttribute('src');image.alt=photo.alt||'Next chapter illustration';}else image.removeAttribute('src');const desc=upcoming.querySelector('.deck,.large-lead,.case-intro p');endpaper.querySelector('.next-chapter-copy').textContent=desc?.textContent.trim()||'Turn the page to explore the next chapter in my journey.';const link=endpaper.querySelector('.next-chapter-button');link.href='#'+upcoming.id;link.textContent=upcoming===pages[0]?'Return to cover ↗':'Open next chapter ↗';}
   let cursor=0, lastStart=-1, oldSpread=[], animation=null, openingTimer=null;
   const opening=document.getElementById('chapterOpening');
   const chapterOf=n=>pages[n]?.querySelector('.running-head span')?.textContent.trim()||'';
@@ -33,7 +35,9 @@
     cursor=i;lastStart=start;oldSpread=spread;
     pages.forEach((p,n)=>{p.hidden=!spread.includes(n);if(!p.hidden){p.inert=false;p.querySelector('.leaf-body').scrollTop=0;}else p.inert=true;});
     book.classList.toggle('is-closed',start===0);
-    book.classList.toggle('is-single',start>0&&!mq.matches&&spread.length===1);
+    const singleChapter=start>0&&!mq.matches&&spread.length===1;
+    book.classList.toggle('is-single',singleChapter);
+    paintEndpaper(start,singleChapter);
     if(isChapterOpening)revealChapter(i);
     if(ghost){animation=ghost;pagesEl.append(ghost);ghost.addEventListener('animationend',()=>{if(animation===ghost)clearAnimation();},{once:true});setTimeout(()=>{if(animation===ghost)clearAnimation()},700);}
     document.getElementById('pageCount').textContent='PAGE '+String(start+1).padStart(2,'0')+(spread.length===2?'–'+String(spread.at(-1)+1).padStart(2,'0'):'')+' / '+total;

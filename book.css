@@ -103,3 +103,20 @@ dialog{max-width:min(440px,calc(100vw - 28px));border:1px solid #9f8250;border-r
 @media(max-width:760px){.skill-list:has(.skill-card--atlas){grid-template-columns:1fr;gap:7px}.skill-card--atlas{display:grid;grid-template-columns:37px 1fr;gap:7px;padding:8px}.skill-icon{flex-direction:column;align-items:center;gap:3px}.skill-copy h3{font-size:.96rem}.skill-copy p:last-child{margin:2px 0;font-size:.79rem}.skill-copy .skill-category{margin:1px 0}.skill-icon span{font-size:.8rem}.feature-photo img,.case-photo img{max-height:225px}.case-cover .case-photo img{max-height:235px}.curated-gallery{gap:8px}.index-card-text{padding:5px;grid-template-columns:16px minmax(0,1fr) 8px;gap:4px}.project-index-card figure img{height:87px}.network-atlas .network-atlas-grid{grid-template-columns:1fr}.network-atlas .profile-tile{padding:8px}.workflow-strip span{font-size:.65rem}.chapter-opening__brand{width:64px;height:64px}.milestone-date,.case-number{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.chapter-opening__brand{animation:none!important}.skill-card--atlas,.network-atlas .profile-tile{transition:none!important}}
 
+
+/* Fill the final unpaired spread with an editorial invitation to the next chapter. */
+.book-frame.is-single .book-pages::before{display:none}
+.book-frame.is-single .book-pages>.chapter-preview-leaf{grid-column:2;grid-row:1;box-shadow:inset 10px 0 18px -10px #4e392c53;border-radius:1px 4px 4px 1px;background:radial-gradient(ellipse at 64% 25%,#faf3e5,#e8d8bc 86%)}
+.chapter-preview-leaf .leaf-inner{display:flex;min-height:0}
+.chapter-preview-content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(12px,3vw,35px) 0;overflow:auto}
+.next-chapter-kicker{font:500 .84rem Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8b602e}
+.chapter-preview-content h2{font:500 clamp(2rem,3.5vw,3.45rem)/1.03 Bodoni,Georgia,serif;letter-spacing:-.05em;color:#372b1f;margin:10px 0 14px}
+.next-chapter-figure{margin:5px auto 14px;border:1px solid #a08253;border-radius:6px;overflow:hidden;width:100%;max-width:280px;background:#151718}
+.next-chapter-figure[hidden]{display:none!important}
+.next-chapter-image{width:100%;height:clamp(145px,26vh,245px);object-fit:contain;display:block}
+.next-chapter-copy{font-size:.87rem;line-height:1.5;color:#5c4a34;max-width:37ch;margin:5px 0 17px}
+.next-chapter-button{display:inline-flex;align-items:center;padding:11px 16px;border:1px solid #a5834d;color:#241b10;background:linear-gradient(145deg,#edddba,#ceb17b);border-radius:5px;font-size:.82rem;font-weight:700}
+.chapter-preview-content .next-chapter-button:hover{background:#e5ca91}
+.curated-gallery .project-index-card figure img{height:clamp(110px,17vh,175px);object-fit:cover}
+.curated-gallery .index-card-text{padding:9px 8px}.curated-gallery .index-card-text strong{font-size:clamp(.78rem,1.15vw,.93rem)}
+@media(max-width:760px){.chapter-preview-leaf{display:none!important}.curated-gallery .project-index-card figure img{height:100px}.curated-gallery .index-card-text{padding:6px}}
